@@ -1,0 +1,14 @@
+<?php
+header('Content-Type: application/xml; charset=utf-8');
+$tools = json_decode(file_get_contents(__DIR__ . '/tools_meta.json'), true);
+$now = date('Y-m-d');
+echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
+?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://tools.elnemer-ai.com/dev/</loc><lastmod><?= $now ?></lastmod><priority>1.0</priority></url>
+  <url><loc>https://tools.elnemer-ai.com/dev/?lang=en</loc><lastmod><?= $now ?></lastmod><priority>0.9</priority></url>
+  <?php foreach ($tools as $t): ?>
+  <url><loc>https://tools.elnemer-ai.com/dev/tool.php?id=<?= urlencode($t['id']) ?></loc><lastmod><?= $now ?></lastmod><priority>0.85</priority></url>
+  <url><loc>https://tools.elnemer-ai.com/dev/tool.php?id=<?= urlencode($t['id']) ?>&amp;lang=en</loc><lastmod><?= $now ?></lastmod><priority>0.85</priority></url>
+  <?php endforeach; ?>
+</urlset>

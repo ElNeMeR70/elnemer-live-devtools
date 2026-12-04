@@ -1,0 +1,182 @@
+[
+  {
+    "id": "json-to-types",
+    "icon": "🧬",
+    "cat": "Codegen",
+    "en": "JSON to TypeScript, Pydantic & Go",
+    "ar": "محول JSON إلى TypeScript و Pydantic و Go",
+    "desc_en": "Instantly generate strict TypeScript interfaces, Zod schemas, Python Pydantic v2 models, and Go structs from raw JSON.",
+    "desc_ar": "حوّل أي كود JSON فوراً داخل المتصفح إلى واجهات TypeScript ومخططات Zod ونماذج Pydantic v2 وهياكل Go."
+  },
+  {
+    "id": "jwt-debugger",
+    "icon": "🔐",
+    "cat": "Security",
+    "en": "Offline JWT Decoder & Security Auditor",
+    "ar": "فاحص ومفكك تذاكر JWT الأمني بدون إنترنت",
+    "desc_en": "Decode JWT headers and payload claims 100% client-side in your browser, check expiration, and detect alg:none vulnerabilities.",
+    "desc_ar": "فك تشفير وفحص رموز JWT محلياً داخل متصفحك بخصوصية تامة مع كشف انتهاء الصلاحية وثغرات التوقيع."
+  },
+  {
+    "id": "curl-translator",
+    "icon": "🔄",
+    "cat": "API",
+    "en": "cURL to Python httpx & JS Fetch Converter",
+    "ar": "مترجم أوامر cURL إلى Python و JavaScript Fetch",
+    "desc_en": "Convert terminal cURL commands with headers and JSON bodies into clean async Python httpx and JavaScript fetch() snippets.",
+    "desc_ar": "حوّل أوامر cURL المعقدة بجميع ترويساتها إلى أكواد Python httpx و JavaScript Fetch جاهزة للنسخ."
+  },
+  {
+    "id": "sql-advisor",
+    "icon": "🗄️",
+    "cat": "Database",
+    "en": "SQL Anti-Pattern Linter & Index Advisor",
+    "ar": "محلل استعلامات SQL ومقترح الفهارس الذكي",
+    "desc_en": "Analyze slow SQL queries for full-table scan anti-patterns and generate optimal composite CREATE INDEX statements.",
+    "desc_ar": "افحص استعلامات SQL البطيئة واكتشف أخطاء الأداء واحصل على كود إنشاء الفهرس المركب CREATE INDEX تلقائياً."
+  },
+  {
+    "id": "uuid-ulid-gen",
+    "icon": "🆔",
+    "cat": "Backend",
+    "en": "UUIDv7, UUIDv4 & ULID Bulk Generator",
+    "ar": "مولد المعرفات الزمنية المرتبة UUIDv7 و ULID",
+    "desc_en": "Generate RFC 9562 time-sortable UUIDv7 and Crockford Base32 ULIDs optimized for database B-Tree primary keys.",
+    "desc_ar": "ولّد معرفات UUIDv7 و ULID المرتبة زمنياً والمثالية لمفاتيح قواعد البيانات عالية السرعة."
+  },
+  {
+    "id": "llm-token-calc",
+    "icon": "🤖",
+    "cat": "AI / LLM",
+    "en": "LLM Token Counter & API Cost Calculator",
+    "ar": "حاسبة التوكنز وتكلفة نماذج الذكاء الاصطناعي",
+    "desc_en": "Estimate prompt token usage and compare API costs across Gemini, GPT, and Claude models in real time.",
+    "desc_ar": "احسب عدد التوكنز المتوقع وتكلفة استدعاء الـ API عبر مختلف نماذج الذكاء الاصطناعي لحظياً."
+  },
+  {
+    "id": "env-doctor",
+    "icon": "🛡️",
+    "cat": "DevSecOps",
+    "en": "DotEnv Validator, Masker & K8s ConfigMap Gen",
+    "ar": "مدقق ملفات البيئة .env ومولد Kubernetes ConfigMap",
+    "desc_en": "Detect exposed secrets in .env files, generate masked .env.example templates, and export Kubernetes YAML manifests.",
+    "desc_ar": "افحص ملفات .env لكشف المفاتيح الحساسة وتوليد ملفات .env.example الآمنة وملفات Kubernetes ConfigMap."
+  },
+  {
+    "id": "cron-explainer",
+    "icon": "⏱️",
+    "cat": "DevOps",
+    "en": "Cron Expression Humanizer & Next Runs",
+    "ar": "مفسر ومحاكي جداول التشغيل الزمنية Cron",
+    "desc_en": "Validate 5-field cron schedules, read human explanations, and preview upcoming execution timestamps.",
+    "desc_ar": "تحقق من صحة تعبيرات الجدولة الزمنية Cron واعرض أوقات التشغيل القادمة بدقة."
+  },
+  {
+    "id": "regex-tester",
+    "icon": "🎯",
+    "cat": "Testing",
+    "en": "Live Regex Tester & ReDoS Vulnerability Guard",
+    "ar": "مختبر التعبيرات النمطية Regex وكاشف ثغرات ReDoS",
+    "desc_en": "Test regular expressions against sample text, inspect capture groups, and detect catastrophic backtracking risks.",
+    "desc_ar": "اختبر التعبيرات النمطية مباشرة واستخرج المجموعات المطابقة مع فحص الأمان ضد ثغرات ReDoS."
+  },
+  {
+    "id": "hash-codec",
+    "icon": "🔑",
+    "cat": "Crypto",
+    "en": "SHA-256 / SHA-512 / Base64URL & URL Codec",
+    "ar": "محرك التشفير SHA-256 و Base64URL والترميز",
+    "desc_en": "Compute cryptographic WebCrypto SHA-256/SHA-512 digests and encode/decode Base64, Base64URL, and URI components.",
+    "desc_ar": "احسب بصمات التشفير SHA-256 و SHA-512 وحوّل النصوص بين Base64 و Base64URL وروابط الويب."
+  },
+  {
+    "id": "dockerfile-linter",
+    "icon": "🐳",
+    "cat": "Containers",
+    "en": "Dockerfile Security & Layer Slimming Auditor",
+    "ar": "مدقق أمان وحجم ملفات Dockerfile",
+    "desc_en": "Score your Dockerfile from 0 to 100 by detecting unpinned :latest tags, missing non-root USER, and apt cache bloat.",
+    "desc_ar": "قيّم ملف Dockerfile من 100 واكتشف مخاطر تشغيل root وعدم تثبيت الإصدارات وتضخم الطبقات."
+  },
+  {
+    "id": "semver-checker",
+    "icon": "📦",
+    "cat": "Packages",
+    "en": "SemVer Range & Version Constraint Solver",
+    "ar": "فاحص توافق إصدارات الحزم البرمجية SemVer",
+    "desc_en": "Test candidate package versions against caret (^), tilde (~), and inequality SemVer constraints.",
+    "desc_ar": "اختبر توافق إصدارات المكتبات مع قيود ^ و ~ و >= وحل تعارض الاعتماديات."
+  },
+  {
+    "id": "diff-analyzer",
+    "icon": "📊",
+    "cat": "Git",
+    "en": "Code Diff Line Comparer & PR Risk Scorer",
+    "ar": "مقارن الأكواد ومحلل مخاطر تعديلات Git",
+    "desc_en": "Compare two text/code blocks line-by-line and compute insertions, deletions, and PR review risk.",
+    "desc_ar": "قارن بين نسختين من الكود سطراً بسطر واحسب الإضافات والحذف ومستوى مخاطر المراجعة."
+  },
+  {
+    "id": "cidr-calculator",
+    "icon": "🌐",
+    "cat": "Networking",
+    "en": "IPv4 CIDR Subnet Mask & Host Range Calculator",
+    "ar": "حاسبة نطاقات الشبكات الفرعية IPv4 CIDR",
+    "desc_en": "Compute network address, broadcast IP, netmask, and usable host counts from any IPv4 CIDR block.",
+    "desc_ar": "احسب عنوان الشبكة وقناع الشبكة الفرعية وعدد الأجهزة المتاحة لأي نطاق CIDR."
+  },
+  {
+    "id": "json-formatter",
+    "icon": "✨",
+    "cat": "Data",
+    "en": "JSON Formatter, Minifier & Key Sorter",
+    "ar": "منسق ومصغر ومرتب مفاتيح ملفات JSON",
+    "desc_en": "Validate, pretty-print, minify, and recursively sort keys in complex JSON documents with exact syntax error pinpointing.",
+    "desc_ar": "نسّق وضغط ورتّب مفاتيح ملفات JSON أبجدياً مع تحديد موقع الأخطاء النحوية بدقة."
+  },
+  {
+    "id": "chmod-calc",
+    "icon": "🐧",
+    "cat": "Linux",
+    "en": "Linux chmod Octal & Symbolic Calculator",
+    "ar": "حاسبة صلاحيات ملفات لينكس chmod",
+    "desc_en": "Convert between octal permissions (e.g. 0755, 0640) and symbolic rwxr-xr-x representations with security warnings.",
+    "desc_ar": "حوّل بين الصلاحيات الرقمية (755, 644) والرمزية (rwxr-xr-x) لأوامر لينكس مع تنبيهات الأمان."
+  },
+  {
+    "id": "headers-grader",
+    "icon": "🛡️",
+    "cat": "WebSec",
+    "en": "HTTP Security Headers & CORS Policy Grader",
+    "ar": "مقيّم ترويسات الأمان HTTP وسياسات CORS",
+    "desc_en": "Paste raw HTTP response headers to get an instant A+ to F security grade for HSTS, CSP, XFO, and CORS rules.",
+    "desc_ar": "الصق ترويسات استجابة السيرفر للحصول على تقييم أمني فوري من A+ إلى F وكشف أخطاء CORS."
+  },
+  {
+    "id": "epoch-converter",
+    "icon": "📅",
+    "cat": "Time",
+    "en": "Unix Epoch Sec/Ms <-> ISO-8601 & UTC Converter",
+    "ar": "محول التوقيت الزمني Unix Epoch و ISO-8601",
+    "desc_en": "Convert Unix timestamps (seconds or milliseconds) to ISO-8601, UTC, local time, and relative human time.",
+    "desc_ar": "حوّل الطوابع الزمنية Unix بالثواني أو الملي ثانية إلى التوقيت العالمي والمحلي وصيغة ISO-8601."
+  },
+  {
+    "id": "markdown-slug-toc",
+    "icon": "📝",
+    "cat": "Docs",
+    "en": "Markdown Table of Contents & GitHub Slug Gen",
+    "ar": "مولد فهرس المحتويات والروابط المرجعية لـ Markdown",
+    "desc_en": "Extract headings from any README/Markdown document and generate a clickable GitHub-compatible Table of Contents.",
+    "desc_ar": "استخرج العناوين من ملفات التوثيق README وولّد جدول محتويات جاهزاً متوافقاً مع GitHub."
+  },
+  {
+    "id": "graphql-guard",
+    "icon": "⚡",
+    "cat": "GraphQL",
+    "en": "GraphQL Query Depth & Complexity Analyzer",
+    "ar": "محلل عمق وتكلفة استعلامات GraphQL",
+    "desc_en": "Measure GraphQL nesting depth, alias amplification counts, and introspection queries before deploying to production.",
+    "desc_ar": "احسب عمق التداخل وعدد الأسماء المستعارة وتكلفة استعلامات GraphQL لحماية خادمك من الاستنزاف."
+  }
+]
