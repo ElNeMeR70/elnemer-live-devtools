@@ -178,5 +178,365 @@
     "ar": "محلل عمق وتكلفة استعلامات GraphQL",
     "desc_en": "Measure GraphQL nesting depth, alias amplification counts, and introspection queries before deploying to production.",
     "desc_ar": "احسب عمق التداخل وعدد الأسماء المستعارة وتكلفة استعلامات GraphQL لحماية خادمك من الاستنزاف."
+  },
+  {
+    "id": "sql-to-orm",
+    "icon": "🏗️",
+    "cat": "Database",
+    "en": "SQL CREATE TABLE to Prisma & Drizzle ORM",
+    "ar": "محول جداول SQL إلى مخططات Prisma و Drizzle ORM",
+    "desc_en": "Transform SQL DDL CREATE TABLE statements into Prisma models, Drizzle pgTable schemas, and TypeScript types.",
+    "desc_ar": "حوّل جمل إنشاء الجداول SQL CREATE TABLE فوراً إلى نماذج Prisma ومخططات Drizzle ORM وواجهات TypeScript."
+  },
+  {
+    "id": "nginx-config-gen",
+    "icon": "🚦",
+    "cat": "DevOps",
+    "en": "Nginx Reverse Proxy, SSL & Rate-Limit Generator",
+    "ar": "مولد إعدادات Nginx Reverse Proxy وشهادات SSL",
+    "desc_en": "Generate hardened Nginx server blocks with HTTP/2, TLS 1.3, WebSocket upgrades, Gzip, and rate-limiting.",
+    "desc_ar": "ولّد ملف إعدادات Nginx احترافي يدعم التوجيه العكسي وWebSocket وTLS 1.3 وتحديد معدل الطلبات."
+  },
+  {
+    "id": "docker-compose-gen",
+    "icon": "🐙",
+    "cat": "Containers",
+    "en": "Production Docker Compose Stack Generator",
+    "ar": "مولد ملفات Docker Compose الجاهزة للإنتاج",
+    "desc_en": "Build production-ready docker-compose.yml manifests with healthchecks, memory limits, volumes, and restart policies.",
+    "desc_ar": "أنشئ ملفات docker-compose.yml متكاملة مع فحوصات الصحة وحدود الذاكرة والشبكات المعزولة."
+  },
+  {
+    "id": "csp-builder",
+    "icon": "🧱",
+    "cat": "WebSec",
+    "en": "Content-Security-Policy (CSP) Auditor & Builder",
+    "ar": "مدقق وباني سياسة أمان المحتوى CSP",
+    "desc_en": "Inspect CSP headers for unsafe-inline/unsafe-eval XSS weaknesses and generate strict nonce-ready directives.",
+    "desc_ar": "افحص ترويسة Content-Security-Policy لكشف ثغرات XSS مثل unsafe-inline وتوليد سياسة حماية صارمة."
+  },
+  {
+    "id": "svg-optimizer",
+    "icon": "🎨",
+    "cat": "Frontend",
+    "en": "SVG Minifier & React JSX Component Converter",
+    "ar": "مصغر ملفات SVG ومحولها إلى مكون React JSX",
+    "desc_en": "Strip editor metadata and comments from raw SVG markup, calculate byte savings, and export a typed React TSX component.",
+    "desc_ar": "نظّف وصغّر أكواد SVG مع حساب نسبة التوفير وتحويلها مباشرة إلى مكوّن React/TypeScript جاهز."
+  },
+  {
+    "id": "json-to-csv",
+    "icon": "📑",
+    "cat": "Data",
+    "en": "JSON Array to RFC-4180 CSV & Markdown Table",
+    "ar": "محول مصفوفات JSON إلى ملف CSV وجدول Markdown",
+    "desc_en": "Flatten JSON object arrays into properly escaped CSV spreadsheets and clean Markdown documentation tables.",
+    "desc_ar": "حوّل مصفوفات بيانات JSON فوراً إلى صيغة CSV المتوافقة مع Excel وجداول Markdown المنسقة."
+  },
+  {
+    "id": "yaml-json-conv",
+    "icon": "🔀",
+    "cat": "Data",
+    "en": "YAML <-> JSON Bi-Directional Config Converter",
+    "ar": "محول ملفات الإعدادات YAML و JSON ثنائي الاتجاه",
+    "desc_en": "Convert Kubernetes/CI YAML manifests to JSON or transform JSON objects into clean 2-space indented YAML.",
+    "desc_ar": "حوّل ملفات الإعدادات بين صيغتي YAML و JSON في الاتجاهين بدقة وسرعة داخل المتصفح."
+  },
+  {
+    "id": "toml-json-conv",
+    "icon": "🦀",
+    "cat": "Packages",
+    "en": "TOML (Cargo / pyproject) to JSON Parser",
+    "ar": "محول ملفات pyproject.toml و Cargo.toml إلى JSON",
+    "desc_en": "Parse TOML configuration sections, arrays, booleans, and key-value pairs into structured JSON.",
+    "desc_ar": "افحص وحوّل ملفات إعدادات بايثون ورست TOML إلى كائنات JSON منظمة وسهلة القراءة."
+  },
+  {
+    "id": "html-entity-codec",
+    "icon": "🔤",
+    "cat": "WebSec",
+    "en": "HTML Entity, Unicode & XSS Safe Escaper",
+    "ar": "مرمّز ومفكك كيانات HTML ورموز Unicode الآمن",
+    "desc_en": "Escape and unescape HTML special characters, numeric entities, and \\uXXXX Unicode sequences to prevent XSS.",
+    "desc_ar": "قم بترميز وفك ترميز رموز HTML الخاصة وتسلسلات Unicode لحماية القوالب من ثغرات حقن الأكواد."
+  },
+  {
+    "id": "color-contrast-wcag",
+    "icon": "👁️",
+    "cat": "Frontend",
+    "en": "HEX/RGB/HSL & WCAG 2.1 Contrast Accessibility",
+    "ar": "فاحص تباين الألوان WCAG 2.1 ومحول HEX و HSL",
+    "desc_en": "Calculate exact luminance contrast ratio between foreground and background colors and verify WCAG AA/AAA compliance.",
+    "desc_ar": "احسب نسبة التباين البصري بين لون النص والخلفية وتحقق من توافق التصميم مع معايير الوصول العالمية WCAG."
+  },
+  {
+    "id": "px-rem-clamp",
+    "icon": "📐",
+    "cat": "Frontend",
+    "en": "CSS Fluid clamp() Typography & REM Calculator",
+    "ar": "حاسبة الخطوط المتجاوبة CSS clamp() و وحدات REM",
+    "desc_en": "Generate zero-media-query fluid CSS clamp() formulas that scale smoothly between mobile and desktop viewports.",
+    "desc_ar": "ولّد معادلات CSS clamp() الدقيقة لتكبير وتصغير الخطوط والمسافات تلقائياً بين الموبايل والشاشات الكبيرة."
+  },
+  {
+    "id": "git-conventional-gen",
+    "icon": "🌿",
+    "cat": "Git",
+    "en": "Conventional Commits Linter & Changelog Builder",
+    "ar": "مدقق رسائل Git القياسية ومولد سجل الإصدارات",
+    "desc_en": "Validate commit logs against Conventional Commits 1.0, determine SemVer bump level, and build grouped Markdown release notes.",
+    "desc_ar": "افحص سجل رسائل Git واستخرج نوع التحديث التلقائي SemVer مع توليد ملف CHANGELOG مقسم حسب المزايا والإصلاحات."
+  },
+  {
+    "id": "gitignore-builder",
+    "icon": "🙈",
+    "cat": "Git",
+    "en": "Multi-Stack .gitignore Template Composer",
+    "ar": "مولد ملفات .gitignore الشامل لمختلف لغات البرمجة",
+    "desc_en": "Compose clean .gitignore rules for Python, Node, Go, Rust, Flutter, Unity, Docker, macOS, Windows, and IDEs.",
+    "desc_ar": "اجمع قواعد .gitignore الاحترافية لمشاريع Python وNode وGo وRust وFlutter وUnity بضغطة واحدة."
+  },
+  {
+    "id": "openapi-to-ts",
+    "icon": "📡",
+    "cat": "API",
+    "en": "OpenAPI 3.x Spec to Typed TypeScript Client",
+    "ar": "مولد عميل TypeScript مهيكل من مواصفات OpenAPI 3",
+    "desc_en": "Parse OpenAPI 3.x JSON paths and generate zero-dependency typed TypeScript fetch wrapper functions.",
+    "desc_ar": "استخرج مسارات الـ API من ملف OpenAPI 3 وولّد دوال TypeScript جاهزة للاستدعاء بدون مكتبات خارجية."
+  },
+  {
+    "id": "har-waterfall-audit",
+    "icon": "📉",
+    "cat": "API",
+    "en": "HAR Network Bottleneck & Payload Analyzer",
+    "ar": "محلل ملفات الشبكة HAR وكاشف بطء الطلبات",
+    "desc_en": "Analyze browser HTTP Archive (.har) JSON exports to rank slowest endpoints, uncompressed assets, and 4xx/5xx errors.",
+    "desc_ar": "حلل ملفات الشبكة المستخرجة من المتصفح HAR لاكتشاف أبطأ الروابط والملفات غير المضغوطة وأخطاء السيرفر."
+  },
+  {
+    "id": "jwt-hmac-signer",
+    "icon": "✍️",
+    "cat": "Crypto",
+    "en": "WebCrypto HS256 JWT Signer & Token Minter",
+    "ar": "موقّع ومولّد رموز JWT المحلية بخوارزمية HS256",
+    "desc_en": "Sign custom JSON claims with an HMAC-SHA256 secret locally via browser WebCrypto API to mint valid test JWTs.",
+    "desc_ar": "ولّد ووقّع تذاكر JWT حقيقية لأغراض الاختبار محلياً داخل المتصفح عبر WebCrypto بدون إرسال مفتاحك السري."
+  },
+  {
+    "id": "hmac-webhook-verif",
+    "icon": "🪝",
+    "cat": "Security",
+    "en": "Webhook HMAC-SHA256 Signature Generator",
+    "ar": "حاسبة ومولّد توقيعات الـ Webhooks (HMAC-SHA256)",
+    "desc_en": "Compute hex and Base64 HMAC-SHA256 signatures for testing GitHub, Stripe, Shopify, and Slack webhook handlers.",
+    "desc_ar": "احسب توقيع HMAC-SHA256 لاختبار مستلمات الـ Webhook الخاصة بـ GitHub وStripe وSlack بدقة."
+  },
+  {
+    "id": "password-entropy",
+    "icon": "🎲",
+    "cat": "Security",
+    "en": "Cryptographic Secret Minter & Entropy Scorer",
+    "ar": "مولد المفاتيح العشوائية وحاسبة قوة التشفير Entropy",
+    "desc_en": "Assess password/API-key entropy in bits, estimate offline GPU brute-force time, and mint CSPRNG secrets.",
+    "desc_ar": "احسب قوة كلمات المرور والمفاتيح بالـ Bits مع تقدير زمن الكسر وتوليد مفاتيح عشوائية آمنة تشفيرياً."
+  },
+  {
+    "id": "k8s-deployment-gen",
+    "icon": "☸️",
+    "cat": "Containers",
+    "en": "Hardened Kubernetes Deployment & Service YAML",
+    "ar": "مولد ملفات Kubernetes Deployment و Service الآمنة",
+    "desc_en": "Generate Kubernetes Deployment, Service, and HPA manifests with non-root securityContext, probes, and CPU/RAM quotas.",
+    "desc_ar": "ولّد ملفات نشر Kubernetes متكاملة مع إعدادات الأمان وفحوصات الجاهزية وحدود المعالج والذاكرة."
+  },
+  {
+    "id": "systemd-unit-gen",
+    "icon": "⚙️",
+    "cat": "Linux",
+    "en": "Sandboxed Linux systemd Service Unit Builder",
+    "ar": "مولد خدمات لينكس systemd المحمية والتلقائية",
+    "desc_en": "Create hardened Linux .service files with automatic restarts, ProtectSystem=strict, NoNewPrivileges, and journald logging.",
+    "desc_ar": "أنشئ ملفات تشغيل خلفية systemd لخوادم لينكس مع إعادة التشغيل التلقائي وعزل الصلاحيات الأمنية."
+  },
+  {
+    "id": "robots-meta-gen",
+    "icon": "🔍",
+    "cat": "Docs",
+    "en": "Technical SEO Meta, OpenGraph & robots.txt Gen",
+    "ar": "مولد وسوم السيو التقني OpenGraph وملف robots.txt",
+    "desc_en": "Generate complete HTML <head> SEO tags, OpenGraph/Twitter cards, and AI-crawler-aware robots.txt rules.",
+    "desc_ar": "ولّد وسوم الميتا الاحترافية وبطاقات المشاركة الاجتماعية وملف robots.txt المتوافق مع محركات البحث."
+  },
+  {
+    "id": "url-parser-builder",
+    "icon": "🔗",
+    "cat": "Networking",
+    "en": "URL Query Inspector & Tracking Parameter Stripper",
+    "ar": "مفكك الروابط ومنظف معاملات التتبع UTM",
+    "desc_en": "Deconstruct complex URLs into protocol, host, path, and decoded query parameters while stripping tracking noise.",
+    "desc_ar": "فكك الروابط المعقدة واعرض جميع المعاملات بوضوح مع إزالة رموز التتبع الإعلانية تلقائياً."
+  },
+  {
+    "id": "number-base-ieee",
+    "icon": "🧮",
+    "cat": "Backend",
+    "en": "Radix Base (Bin/Oct/Dec/Hex) & Bitmask Inspector",
+    "ar": "محول الأنظمة العددية (ثنائي/سادس عشري) وفاحص البتات",
+    "desc_en": "Convert arbitrary-precision BigInt numbers across base 2, 8, 10, 16, and 36 and list active bit positions.",
+    "desc_ar": "حوّل الأرقام الكبيرة بدقة تامة بين النظام الثنائي والعشري والسادس عشري مع كشف مواقع البتات المفعّلة."
+  },
+  {
+    "id": "byte-throughput-calc",
+    "icon": "⚡",
+    "cat": "Networking",
+    "en": "Bandwidth Transfer Time & IEC/SI Byte Converter",
+    "ar": "حاسبة أحجام البيانات وزمن النقل عبر الشبكة",
+    "desc_en": "Convert between MB/MiB/GB/GiB/TB and compute exact file transfer times across 100Mbps, 1Gbps, and 10Gbps links.",
+    "desc_ar": "حوّل بين وحدات التخزين القياسية واحسب الزمن الفعلي لنقل الملفات الضخمة عبر سرعات الشبكة المختلفة."
+  },
+  {
+    "id": "log-json-prettifier",
+    "icon": "📜",
+    "cat": "DevOps",
+    "en": "NDJSON Structured Log Analyzer & Error Filter",
+    "ar": "محلل سجلات السيرفر المنظمة NDJSON ومستخرج الأخطاء",
+    "desc_en": "Parse newline-delimited JSON server logs, count severity levels, and isolate error stack traces instantly.",
+    "desc_ar": "افحص سجلات الخوادم بصيغة JSON السطرية واعرض إحصائيات المستويات واستخرج رسائل الخطأ فوراً."
+  },
+  {
+    "id": "cron-to-systemd",
+    "icon": "⏲️",
+    "cat": "Linux",
+    "en": "Cron Schedule to Linux systemd.timer Converter",
+    "ar": "محول جداول Cron إلى مؤقتات لينكس systemd.timer",
+    "desc_en": "Translate classic crontab entries into modern systemd .timer and .service unit pairs with Persistent=true.",
+    "desc_ar": "حوّل أوامر الجدولة التقليدية Crontab إلى ملفات مؤقتات systemd الحديثة والدقيقة."
+  },
+  {
+    "id": "cors-preflight-sim",
+    "icon": "🛰️",
+    "cat": "WebSec",
+    "en": "CORS Preflight Simulator & Header Troubleshooter",
+    "ar": "محاكي طلبات CORS ومصلح أخطاء المتصفح",
+    "desc_en": "Diagnose why browser fetch() requests fail CORS checks with credentials, custom headers, and origin rules.",
+    "desc_ar": "شخّص أسباب فشل طلبات المتصفح بسبب سياسة CORS واحصل على الترويسات الصحيحة للسيرفر فوراً."
+  },
+  {
+    "id": "sql-in-formatter",
+    "icon": "📋",
+    "cat": "Database",
+    "en": "Column List to SQL IN (...), JSON & CSV Formatter",
+    "ar": "محول القوائم النصية إلى جمل SQL IN ومصفوفات JSON",
+    "desc_en": "Turn raw newline-separated IDs or emails into deduplicated SQL IN clauses, JSON arrays, and quoted CSV lists.",
+    "desc_ar": "حوّل أي قائمة معرفات أو إيميلات مع إزالة التكرار إلى جملة SQL IN جاهزة أو مصفوفة JSON."
+  },
+  {
+    "id": "text-case-transformer",
+    "icon": "🔠",
+    "cat": "Codegen",
+    "en": "Identifier Case Converter (camel / snake / Pascal)",
+    "ar": "محول تسميات المتغيرات البرمجية (camel / snake / kebab)",
+    "desc_en": "Batch-convert variable names into camelCase, PascalCase, snake_case, SCREAMING_SNAKE_CASE, and kebab-case.",
+    "desc_ar": "حوّل أسماء المتغيرات والدوال دفعة واحدة بين جميع أنماط التسمية القياسية في لغات البرمجة."
+  },
+  {
+    "id": "slug-transliterator",
+    "icon": "🌐",
+    "cat": "Docs",
+    "en": "Multilingual & Arabic SEO URL Slug Generator",
+    "ar": "مولد الروابط الصديقة لمحركات البحث (عربي وإنجليزي)",
+    "desc_en": "Generate clean URL slugs from Arabic and English article/product titles with optional phonetic transliteration.",
+    "desc_ar": "ولّد روابط نظيفة ومهيأة لمحركات البحث من العناوين العربية والإنجليزية مع خيار التعريب الصوتي."
+  },
+  {
+    "id": "env-diff-checker",
+    "icon": "🔍",
+    "cat": "DevSecOps",
+    "en": ".env vs .env.example Missing Keys Comparator",
+    "ar": "مقارن ملفات البيئة .env لكشف المتغيرات الناقصة",
+    "desc_en": "Compare two .env files side-by-side (ignoring secret values) to spot missing production keys before deployment.",
+    "desc_ar": "قارن بين ملفي .env و .env.example لاكتشاف المتغيرات المفقودة قبل رفع المشروع للإنتاج ومنع الأعطال."
+  },
+  {
+    "id": "package-json-auditor",
+    "icon": "📦",
+    "cat": "Packages",
+    "en": "package.json Hygiene, Engines & Pinning Auditor",
+    "ar": "مدقق جودة وأمان ملفات المشاريع package.json",
+    "desc_en": "Audit Node.js package.json files for wildcard versions, missing engines/files fields, and lifecycle script risks.",
+    "desc_ar": "افحص ملف package.json لاكتشاف الإصدارات غير المثبتة والحقول الناقصة ومخاطر سكريبتات التثبيت."
+  },
+  {
+    "id": "tsconfig-doctor",
+    "icon": "📘",
+    "cat": "Testing",
+    "en": "TypeScript tsconfig.json Strictness Doctor",
+    "ar": "فاحص ومطور إعدادات TypeScript (tsconfig.json)",
+    "desc_en": "Check tsconfig.json compilerOptions for strict safety flags like noUncheckedIndexedAccess and verbatimModuleSyntax.",
+    "desc_ar": "حلل ملف tsconfig.json وتعرّف على خيارات الأمان الصارمة المفقودة لمنع أخطاء وقت التشغيل."
+  },
+  {
+    "id": "github-actions-gen",
+    "icon": "🚀",
+    "cat": "DevOps",
+    "en": "GitHub Actions CI/CD Matrix Workflow Generator",
+    "ar": "مولد مسارات العمل التلقائية GitHub Actions YAML",
+    "desc_en": "Generate cached, least-privilege GitHub Actions CI workflows for Python, Node.js, Go, and Rust repositories.",
+    "desc_ar": "ولّد ملفات التشغيل التلقائي GitHub Actions سريعة ومؤمّنة مع التخزين المؤقت لمشاريع Python وNode وGo وRust."
+  },
+  {
+    "id": "redis-key-sizer",
+    "icon": "🧠",
+    "cat": "Database",
+    "en": "Redis Keyspace RAM Footprint & TTL Estimator",
+    "ar": "حاسبة استهلاك ذاكرة Redis وتخطيط المفاتيح",
+    "desc_en": "Estimate total Redis RAM consumption including per-key hashtable/jemalloc overhead across millions of keys.",
+    "desc_ar": "احسب حجم الذاكرة العشوائية الفعلي المطلوب لخادم Redis شاملاً العبء الهيكلي لكل مفتاح وTTL."
+  },
+  {
+    "id": "dynamo-rcu-wcu",
+    "icon": "☁️",
+    "cat": "Backend",
+    "en": "Cloud Database Read/Write Throughput & FinOps",
+    "ar": "حاسبة وحدات القراءة والكتابة وتكلفة قواعد البيانات السحابية",
+    "desc_en": "Compute DynamoDB RCU/WCU capacity units and compare Provisioned vs On-Demand monthly cloud costs.",
+    "desc_ar": "احسب وحدات السعة RCU/WCU وقارن التكلفة الشهرية بين الوضع المخصص والطلب الفوري السحابي."
+  },
+  {
+    "id": "sla-downtime-calc",
+    "icon": "📈",
+    "cat": "DevOps",
+    "en": "SRE Availability SLA & Error Budget Calculator",
+    "ar": "حاسبة موثوقية الأنظمة SLA وميزانية التوقف المسموح",
+    "desc_en": "Compute permitted daily, monthly, and yearly downtime and error budgets for 99.9%, 99.95%, 99.99%, and 99.999% SLAs.",
+    "desc_ar": "احسب دقائق وثواني التوقف المسموح بها يومياً وشهرياً وسنوياً لمستويات توافر الخدمة القياسية SRE."
+  },
+  {
+    "id": "http-status-lookup",
+    "icon": "📡",
+    "cat": "API",
+    "en": "HTTP Status & gRPC Error Code Reference Mapper",
+    "ar": "مرجع ومقارن أكواد حالة HTTP وما يقابلها في gRPC",
+    "desc_en": "Look up any HTTP status code (100-511) to view RFC semantics, idempotency retry safety, and matching gRPC status.",
+    "desc_ar": "ابحث عن أي رمز حالة HTTP لمعرفة معناه الدقيق وهل يُنصح بإعادة المحاولة وما يقابله في بروتوكول gRPC."
+  },
+  {
+    "id": "ascii-table-gen",
+    "icon": "▦",
+    "cat": "Codegen",
+    "en": "JSON / TSV to CLI Box-Drawing & Markdown Table",
+    "ar": "مولد الجداول النصية للطرفية CLI و Markdown",
+    "desc_en": "Render tabular TSV/CSV or JSON rows as aligned Unicode CLI box tables and GitHub Flavored Markdown tables.",
+    "desc_ar": "حوّل البيانات الجدولية إلى جداول نصية مرسومة بحدود أنيقة للطرفية وتعليقات الكود وجداول Markdown."
+  },
+  {
+    "id": "prompt-compressor",
+    "icon": "✂️",
+    "cat": "AI / LLM",
+    "en": "LLM Prompt Context Minifier & Token Saver",
+    "ar": "ضاغط ومقلص أوامر الذكاء الاصطناعي لتوفير التوكنز",
+    "desc_en": "Normalize redundant whitespace, strip decorative comments, and calculate exact token/cost savings before LLM calls.",
+    "desc_ar": "قلّص حجم النصوص والأكواد المرسلة لنماذج الذكاء الاصطناعي بدون فقدان المعنى واحسب نسبة توفير التوكنز."
   }
 ]

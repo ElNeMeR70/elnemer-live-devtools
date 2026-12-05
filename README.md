@@ -1,3 +1,3 @@
-# elnemer-live-devtools
+# elnemer-live-devtools (60 Instant Browser DevTools)
 
-> Live Interactive In-Browser Software Engineering & Developer Tools Studio (`https://tools.elnemer-ai.com/dev/`).
+> 60 zero-latency, 100% client-side developer utilities deployed live at **[https://tools.elnemer-ai.com/dev/](https://tools.elnemer-ai.com/dev/)**.
