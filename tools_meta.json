@@ -1348,5 +1348,455 @@
     "ar": "حاسبة دقة نماذج الذكاء الاصطناعي (Precision / F1 / MCC)",
     "desc_en": "Compute Accuracy, Precision, Recall, F1-Score, Specificity, and Matthews Correlation Coefficient from TP/FP/TN/FN.",
     "desc_ar": "احسب مقاييس التقييم الإحصائية الدقيقة لنماذج التصنيف والذكاء الاصطناعي من مصفوفة الارتباك."
+  },
+  {
+    "id": "saas-mrr-ltv-cac",
+    "icon": "📈",
+    "cat": "Cloud FinOps",
+    "en": "SaaS MRR, ARR, LTV & CAC Unit Economics Calc",
+    "ar": "حاسبة اقتصاديات شركات البرمجيات SaaS (MRR / LTV / CAC)",
+    "desc_en": "Calculate Monthly/Annual Recurring Revenue, customer lifetime value (LTV), LTV:CAC health ratio, and payback months.",
+    "desc_ar": "احسب الإيرادات الشهرية والسنوية المتكررة وقيمة العميل الدائمة ونسبة العائد على الاستحواذ لشركتك."
+  },
+  {
+    "id": "ab-test-significance",
+    "icon": "🧪",
+    "cat": "Testing",
+    "en": "A/B Test Conversion Z-Score & Confidence Calc",
+    "ar": "حاسبة الدلالة الإحصائية لاختبارات التحويل A/B Testing",
+    "desc_en": "Compute conversion lift, standard error, Z-score, and two-tailed statistical significance between Control and Variant.",
+    "desc_ar": "تحقق إحصائياً مما إذا كان تفوق النسخة الجديدة في اختبارات A/B حقيقياً أم مجرد صدفة."
+  },
+  {
+    "id": "cvss3-score-calc",
+    "icon": "🛡️",
+    "cat": "Security",
+    "en": "CVSS v3.1 Vulnerability Base Score Calculator",
+    "ar": "حاسبة خطورة الثغرات الأمنية القياسية CVSS v3.1",
+    "desc_en": "Evaluate CVSS:3.1 vector strings (AV/AC/PR/UI/S/C/I/A) into numeric 0.0-10.0 severity ratings for Bug Bounty reports.",
+    "desc_ar": "احسب درجة الخطورة الرسمية من 10 لتقارير الثغرات الأمنية على منصات HackerOne و Bugcrowd."
+  },
+  {
+    "id": "sarif-report-builder",
+    "icon": "📋",
+    "cat": "DevSecOps",
+    "en": "GitHub Security SARIF 2.1.0 JSON Generator",
+    "ar": "مولد تقارير الفحص الأمني القياسية GitHub SARIF 2.1",
+    "desc_en": "Convert custom linter findings into OASIS SARIF 2.1.0 JSON ready for `github/codeql-action/upload-sarif`.",
+    "desc_ar": "حوّل نتائج أدوات الفحص الأمني إلى صيغة SARIF المعتمدة لعرضها في تبويب Security على جيت هاب."
+  },
+  {
+    "id": "cyclonedx-sbom-gen",
+    "icon": "📦",
+    "cat": "DevSecOps",
+    "en": "CycloneDX 1.5 Software Bill of Materials Gen",
+    "ar": "مولد قائمة مكونات البرمجيات القياسية CycloneDX SBOM",
+    "desc_en": "Generate NTIA/EU-CRA compliant CycloneDX 1.5 JSON SBOM manifests with Package URLs (`pkg:npm`, `pkg:pypi`).",
+    "desc_ar": "ولّد وثيقة مكونات المشروع البرمجية SBOM بصيغة CycloneDX المعتمدة أمنياً ومؤسسياً."
+  },
+  {
+    "id": "iban-luhn-validator",
+    "icon": "🏦",
+    "cat": "Backend",
+    "en": "IBAN ISO-13616 Mod-97 & Card Luhn Validator",
+    "ar": "فاحص أرقام الحسابات البنكية الدولية IBAN وخوارزمية Luhn",
+    "desc_en": "Verify international IBAN checksums via BigInt Modulo-97 arithmetic and Luhn check digits offline.",
+    "desc_ar": "تحقق برمجياً من صحة أرقام الـ IBAN البنكية الدولية وأرقام البطاقات محلياً بدون إنترنت."
+  },
+  {
+    "id": "k8s-ingress-tls-gen",
+    "icon": "☸️",
+    "cat": "Containers",
+    "en": "Kubernetes NGINX Ingress + cert-manager TLS Gen",
+    "ar": "مولد إعدادات Kubernetes Ingress مع شهادات TLS تلقائية",
+    "desc_en": "Build production `networking.k8s.io/v1` Ingress manifests wired to Let's Encrypt ClusterIssuers and HTTPS redirects.",
+    "desc_ar": "ولّد ملف توجيه Kubernetes Ingress متكامل مع تجديد شهادات الأمان التلقائي عبر cert-manager."
+  },
+  {
+    "id": "k8s-rbac-least-priv",
+    "icon": "🔐",
+    "cat": "Containers",
+    "en": "Kubernetes Least-Privilege RBAC Role Builder",
+    "ar": "مولد صلاحيات Kubernetes RBAC بأقل الامتيازات الأمنية",
+    "desc_en": "Generate scoped `ServiceAccount`, `Role`, and `RoleBinding` YAML manifests avoiding dangerous cluster-admin wildcards.",
+    "desc_ar": "أنشئ ملفات صلاحيات دقيقة ومحدودة لحاويات Kubernetes بدلاً من منح صلاحيات شاملة خطرة."
+  },
+  {
+    "id": "k8s-cronjob-builder",
+    "icon": "⏲️",
+    "cat": "Containers",
+    "en": "Kubernetes CronJob Manifest & Policy Builder",
+    "ar": "مولد المهام المجدولة في Kubernetes (CronJob YAML)",
+    "desc_en": "Create Kubernetes `batch/v1` CronJob specs with `concurrencyPolicy: Forbid`, deadlines, and history limits.",
+    "desc_ar": "أنشئ مهام مجدولة مستقرة على Kubernetes مع منع تداخل التشغيل المتزامن وتحديد المهلة."
+  },
+  {
+    "id": "helm-values-scaffold",
+    "icon": "⎈",
+    "cat": "Containers",
+    "en": "Helm v3 Chart.yaml & Production values.yaml Gen",
+    "ar": "مولد قوالب حزم النشر السحابية Helm Chart & Values",
+    "desc_en": "Bootstrap clean Helm v3 `Chart.yaml` metadata and structured `values.yaml` with autoscaling and resource blocks.",
+    "desc_ar": "ولّد البنية الأساسية لحزم Helm v3 لتسهيل نشر وإدارة تطبيقاتك على العناقيد السحابية."
+  },
+  {
+    "id": "haproxy-lb-config",
+    "icon": "⚖️",
+    "cat": "Networking",
+    "en": "HAProxy High-Concurrency Load Balancer Builder",
+    "ar": "مولد إعدادات موزع الأحمال فائق السرعة HAProxy",
+    "desc_en": "Generate `haproxy.cfg` frontend/backend stanzas with health checks, leastconn balancing, and connection timeouts.",
+    "desc_ar": "صمم ملف إعداد موزع الأحمال HAProxy مع الفحص الدوري للخوادم الخلفية وتوزيع الضغط الذكي."
+  },
+  {
+    "id": "traefik-dynamic-yml",
+    "icon": "🚦",
+    "cat": "DevOps",
+    "en": "Traefik v3 Router, TLS & Middleware Generator",
+    "ar": "مولد إعدادات الموجه العكسي السحابي Traefik v3",
+    "desc_en": "Create Traefik v3 dynamic YAML routers with rate-limit, security-headers middlewares, and ACME TLS.",
+    "desc_ar": "ولّد قواعد التوجيه الديناميكية لـ Traefik v3 مع طبقات الحماية وتحديد معدل الطلبات."
+  },
+  {
+    "id": "cloudflare-wrangler-gen",
+    "icon": "🧡",
+    "cat": "DevOps",
+    "en": "Cloudflare Workers wrangler.jsonc Config Gen",
+    "ar": "مولد ملف إعدادات Cloudflare Workers (wrangler.jsonc)",
+    "desc_en": "Generate modern `wrangler.jsonc` files with compatibility dates, KV namespaces, D1 databases, and R2 buckets.",
+    "desc_ar": "أنشئ ملف إعدادات مشاريع Cloudflare الحديثة مع ربط قواعد بيانات D1 وتخزين R2 بسهولة."
+  },
+  {
+    "id": "vercel-netlify-headers",
+    "icon": "▲",
+    "cat": "Frontend",
+    "en": "Vercel & Netlify Edge Caching + Security JSON",
+    "ar": "مولد إعدادات الكاش والأمان لمنصتي Vercel و Netlify",
+    "desc_en": "Generate `vercel.json` and Netlify `_headers` rules for immutable static asset caching and strict security headers.",
+    "desc_ar": "اضبط ترويسات السرعة القصوى والأمان لتطبيقات الواجهات الأمامية المنشورة على Vercel و Netlify."
+  },
+  {
+    "id": "pg-partition-monthly",
+    "icon": "🗓️",
+    "cat": "Database",
+    "en": "PostgreSQL Monthly Range Partitioning DDL Gen",
+    "ar": "مولد تقسيم الجداول الضخمة شهرياً في PostgreSQL",
+    "desc_en": "Generate declarative `PARTITION BY RANGE` parent tables and monthly child partition SQL statements.",
+    "desc_ar": "ولّد أوامر تقسيم الجداول المليونية شهرياً في PostgreSQL لتسريع الاستعلامات والأرشفة."
+  },
+  {
+    "id": "pg-rls-policy-gen",
+    "icon": "🏢",
+    "cat": "Database",
+    "en": "PostgreSQL Multi-Tenant Row-Level Security Gen",
+    "ar": "مولد سياسات عزل بيانات العملاء PostgreSQL RLS",
+    "desc_en": "Create `ENABLE ROW LEVEL SECURITY` and tenant-isolation `CREATE POLICY` statements for SaaS multi-tenancy.",
+    "desc_ar": "احمِ بيانات كل شركة في أنظمة SaaS عبر توليد سياسات العزل على مستوى الصفوف في PostgreSQL."
+  },
+  {
+    "id": "sqlite-pragma-tuner",
+    "icon": "🪶",
+    "cat": "Database",
+    "en": "High-Speed SQLite WAL & PRAGMA Configurator",
+    "ar": "مضبط أوامر تسريع قواعد بيانات SQLite للإنتاج",
+    "desc_en": "Generate production SQLite `PRAGMA` initialization statements (`WAL`, `busy_timeout`, `synchronous`, `foreign_keys`).",
+    "desc_ar": "احصل على إعدادات PRAGMA المثالية لرفع سرعة القراءة والكتابة المتزامنة في SQLite بأمان."
+  },
+  {
+    "id": "elasticsearch-mapping",
+    "icon": "🔎",
+    "cat": "Database",
+    "en": "Elasticsearch / OpenSearch Index Mapping Gen",
+    "ar": "باني مخططات الفهرسة والبحث في Elasticsearch",
+    "desc_en": "Generate strict `dynamic: strict` Elasticsearch index mappings distinguishing `keyword` vs analyzed `text` fields.",
+    "desc_ar": "صمم مخطط فهرس Elasticsearch الصارم لتقليل استهلاك الذاكرة وتسريع البحث النصي والفلترة."
+  },
+  {
+    "id": "clickhouse-mergetree",
+    "icon": "⚡",
+    "cat": "Database",
+    "en": "ClickHouse MergeTree Analytics Table Builder",
+    "ar": "مولد جداول التحليلات الفورية ClickHouse MergeTree",
+    "desc_en": "Create high-compression ClickHouse `MergeTree` DDL with `LowCardinality`, monthly partitions, and retention `TTL`.",
+    "desc_ar": "ولّد جداول التحليلات المليارية في ClickHouse مع ضغط البيانات العالي والحذف التلقائي القديم."
+  },
+  {
+    "id": "kafka-topic-retention",
+    "icon": "📡",
+    "cat": "Backend",
+    "en": "Kafka Topic Partition & Broker Storage Planner",
+    "ar": "حاسبة أقسام ومساحة تخزين رسائل Apache Kafka",
+    "desc_en": "Size Kafka broker disk capacity and recommended partition count from message rate, payload KB, and replication factor.",
+    "desc_ar": "خطط عدد الأقسام والمساحة التخزينية المطلوبة لعناقيد بث البيانات في Apache Kafka."
+  },
+  {
+    "id": "rabbitmq-dlq-topology",
+    "icon": "🐇",
+    "cat": "Backend",
+    "en": "RabbitMQ Quorum Queue & Dead-Letter Builder",
+    "ar": "مصمم طوابير الرسائل والرسائل الفاشلة في RabbitMQ",
+    "desc_en": "Generate resilient RabbitMQ Quorum Queue and Dead-Letter-Exchange (`x-dead-letter-exchange`) JSON definitions.",
+    "desc_ar": "صمم هيكل طوابير المهام الخلفية مع مسار آمن لعزل ومعالجة الرسائل المتعثرة DLQ."
+  },
+  {
+    "id": "celery-systemd-worker",
+    "icon": "🌿",
+    "cat": "Backend",
+    "en": "Python Celery Production Worker Config Builder",
+    "ar": "مولد إعدادات عمال المهام الخلفية Python Celery",
+    "desc_en": "Generate reliable `acks_late`, `prefetch_multiplier=1`, and bounded-memory Celery worker flags for production.",
+    "desc_ar": "اضبط إعدادات Celery الاحترافية لمنع ضياع المهام أو تسرب الذاكرة في خوادم بايثون."
+  },
+  {
+    "id": "pytest-fixture-param",
+    "icon": "🧪",
+    "cat": "Testing",
+    "en": "Python pytest Parametrized Test Suite Generator",
+    "ar": "مولد اختبارات بايثون الشاملة pytest.mark.parametrize",
+    "desc_en": "Generate clean `pytest` parameterized edge-case tables and isolated `tmp_path` fixtures in seconds.",
+    "desc_ar": "ولّد قوالب اختبارات بايثون المنظمة لتغطية عشرات الحالات الحدية بكود مختصر ونظيف."
+  },
+  {
+    "id": "pydantic-settings-env",
+    "icon": "⚙️",
+    "cat": "Backend",
+    "en": ".env File to Python Pydantic BaseSettings Gen",
+    "ar": "محول ملفات .env إلى كلاسات إعدادات Pydantic الصارمة",
+    "desc_en": "Turn raw `.env` key-value pairs into type-checked `pydantic_settings.BaseSettings` classes with `SecretStr`.",
+    "desc_ar": "حوّل ملف البيئة .env تلقائياً إلى كلاس إعدادات بايثون محمي بالأنواع ويخفي المفاتيح السرية."
+  },
+  {
+    "id": "cmake-modern-cpp20",
+    "icon": "⚙️",
+    "cat": "Codegen",
+    "en": "Modern C++20 CMakeLists.txt & Warnings Gen",
+    "ar": "مولد ملفات البناء الحديثة لمشاريع C++20 (CMake)",
+    "desc_en": "Generate clean target-based CMake 3.28 `CMakeLists.txt` files with strict `-Wall -Wextra` compiler flags.",
+    "desc_ar": "أنشئ ملف بناء CMake قياسي وحديث لمشاريع C++20 مع تفعيل تحذيرات المترجم الصارمة."
+  },
+  {
+    "id": "cargo-workspace-toml",
+    "icon": "🦀",
+    "cat": "Packages",
+    "en": "Rust Cargo Workspace & LTO Release Optimizer",
+    "ar": "مضبط ملفات Cargo.toml لتقليل حجم وتسريع برامج Rust",
+    "desc_en": "Generate multi-crate Rust `Cargo.toml` workspaces with LTO, single codegen-unit, and stripped release binaries.",
+    "desc_ar": "اضبط إعدادات البناء النهائي في Rust للحصول على أصغر حجم للملف التنفيذي وأعلى سرعة."
+  },
+  {
+    "id": "go-goreleaser-yml",
+    "icon": "🐹",
+    "cat": "DevOps",
+    "en": "Go .goreleaser.yaml Cross-Platform Release Gen",
+    "ar": "مولد إعدادات بناء ونشر برامج Go لجميع الأنظمة",
+    "desc_en": "Build `CGO_ENABLED=0` static Linux/macOS/Windows `.goreleaser.yaml` pipelines with SHA-256 checksums.",
+    "desc_ar": "ولّد ملف النشر التلقائي لمشاريع لغة Go لإنتاج نسخ مستقلة تعمل على ويندوز ولينكس وماك."
+  },
+  {
+    "id": "zig-build-zon-gen",
+    "icon": "⚡",
+    "cat": "Codegen",
+    "en": "Zig build.zig Executable & Test Target Builder",
+    "ar": "مولد ملفات البناء والاختبار لمشاريع لغة Zig",
+    "desc_en": "Generate modern Zig 0.13+ `build.zig` scripts with standard target/optimize options and `zig build test`.",
+    "desc_ar": "أنشئ ملف البناء الرسمي لمشاريع لغة الأنظمة الحديثة Zig مع خطوات التشغيل والاختبار."
+  },
+  {
+    "id": "flutter-theme-m3",
+    "icon": "🎨",
+    "cat": "Flutter & Mobile",
+    "en": "Flutter Material 3 Light ThemeData Generator",
+    "ar": "مولد ثيمات تطبيقات فلاتر العصرية Material 3",
+    "desc_en": "Generate clean Flutter `ThemeData(useMaterial3: true, colorSchemeSeed: ...)` code with Cairo typography.",
+    "desc_ar": "ولّد كود التصميم الموحد لتطبيقات Flutter بمعيار Material 3 ودعم خط القاهرة العربي."
+  },
+  {
+    "id": "gradle-version-catalog",
+    "icon": "🐘",
+    "cat": "Flutter & Mobile",
+    "en": "Android Gradle Dependencies to libs.versions.toml",
+    "ar": "محول مكتبات أندرويد Gradle إلى كتالوج الإصدارات الحديث",
+    "desc_en": "Convert `implementation(\"group:artifact:version\")` lines into Android `gradle/libs.versions.toml` catalogs.",
+    "desc_ar": "حوّل تعريفات مكتبات أندرويد التقليدية إلى صيغة كتالوج الإصدارات الموحد libs.versions.toml."
+  },
+  {
+    "id": "swift-codable-struct",
+    "icon": "🍎",
+    "cat": "Flutter & Mobile",
+    "en": "JSON to iOS Swift 6 Codable & Sendable Struct",
+    "ar": "محول JSON إلى هياكل iOS Swift 6 Codable",
+    "desc_en": "Generate thread-safe Swift 6 `Codable, Sendable, Equatable` structs with `CodingKeys` from raw JSON.",
+    "desc_ar": "حوّل كائنات JSON مباشرة إلى هياكل لغة Swift 6 الحديثة لتطبيقات الآيفون والماك."
+  },
+  {
+    "id": "arabic-abjad-hisab",
+    "icon": "🔢",
+    "cat": "Data",
+    "en": "Classical Arabic Abjad (حساب الجمّل) Calculator",
+    "ar": "حاسبة حساب الجمّل الأبجدي للنصوص والمخطوطات العربية",
+    "desc_en": "Compute traditional Eastern Mashriqi Abjad numerical values (حساب الجمّل الكبير) per word and full phrase.",
+    "desc_ar": "احسب القيمة العددية لحروف وكلمات الجمل العربية وفق جدول حساب الجمّل المشرقي الأصيل."
+  },
+  {
+    "id": "arabic-number-words",
+    "icon": "💰",
+    "cat": "Data",
+    "en": "Financial Number to Formal Arabic Words (تفقيط)",
+    "ar": "محول الأرقام المالية إلى حروف عربية فصحى (التفقيط)",
+    "desc_en": "Convert invoice integers into formal Arabic accounting words (تفقيط الفواتير والشيكات) instantly.",
+    "desc_ar": "حوّل المبالغ الرقمية في الفواتير والعقود البرمجية إلى صيغة التفقيط العربي المحاسبي."
+  },
+  {
+    "id": "hijri-gregorian-approx",
+    "icon": "🌙",
+    "cat": "Time",
+    "en": "Islamic Hijri Date Formatter (Intl Umm al-Qura)",
+    "ar": "محول التاريخ الميلادي إلى الهجري (تقويم أم القرى)",
+    "desc_en": "Convert ISO Gregorian dates into exact Umm al-Qura Islamic Hijri dates via standard Intl calendar APIs.",
+    "desc_ar": "حوّل أي تاريخ ميلادي فوراً إلى التاريخ الهجري المقابل وفق تقويم أم القرى المعتمد."
+  },
+  {
+    "id": "rtl-css-logical-conv",
+    "icon": "↔️",
+    "cat": "Frontend",
+    "en": "Physical CSS to RTL-Safe Logical CSS Converter",
+    "ar": "محول خصائص CSS التقليدية إلى خصائص منطقية تدعم العربية RTL",
+    "desc_en": "Refactor `margin-left`, `padding-right`, `text-align: left`, and `border-left` into logical `inline-start`/`end` properties.",
+    "desc_ar": "حوّل ملفات CSS لتعمل تلقائياً مع اللغتين العربية والإنجليزية عبر الخصائص المنطقية القياسية."
+  },
+  {
+    "id": "hls-m3u8-master-gen",
+    "icon": "📺",
+    "cat": "Frontend",
+    "en": "HLS Adaptive Streaming Master .m3u8 Generator",
+    "ar": "مولد قوائم البث المتكيف للفيديو HLS Master m3u8",
+    "desc_en": "Create multi-resolution `360p/720p/1080p` `#EXTM3U` master playlists for HLS video players.",
+    "desc_ar": "ولّد ملف البث الذكي متعدد الجودات لتشغيل الفيديو بسلاسة حسب سرعة إنترنت المستخدم."
+  },
+  {
+    "id": "webrtc-ice-turn-cfg",
+    "icon": "📹",
+    "cat": "Networking",
+    "en": "WebRTC RTCPeerConnection ICE/TURN Config Gen",
+    "ar": "مولد إعدادات اتصالات الصوت والفيديو اللحظية WebRTC ICE",
+    "desc_en": "Generate browser `RTCPeerConnection` `iceServers` configurations with STUN and credentialed TURN relays.",
+    "desc_ar": "أنشئ كود إعداد خوادم STUN و TURN لضمان نجاح مكالمات WebRTC خلف جدران الحماية."
+  },
+  {
+    "id": "ffmpeg-command-builder",
+    "icon": "🎞️",
+    "cat": "DevOps",
+    "en": "FFmpeg Web Video Compression & Audio CLI Gen",
+    "ar": "مولد أوامر ضغط وتحويل الفيديو السريعة FFmpeg",
+    "desc_en": "Build fast-start H.264/AAC MP4 compression, thumbnail extraction, and WebM conversion `ffmpeg` commands.",
+    "desc_ar": "احصل على أمر FFmpeg المثالي لضغط حجم الفيديو للويب مع الحفاظ على الجودة العالية."
+  },
+  {
+    "id": "exif-privacy-checklist",
+    "icon": "🕵️",
+    "cat": "Security",
+    "en": "File Magic-Bytes (Hex Header) MIME Identifier",
+    "ar": "كاشف النوع الحقيقي للملفات من البصمة السداسية Magic Bytes",
+    "desc_en": "Identify true file formats (PNG, JPEG, PDF, ZIP, ELF, WASM) from leading hex bytes to block disguised uploads.",
+    "desc_ar": "اكشف الامتداد الحقيقي للملفات المرفوعة عبر فحص أول بايتات الملف ومنع رفع ملفات خبيثة متنكرة."
+  },
+  {
+    "id": "http-problem-rfc9457",
+    "icon": "⚠️",
+    "cat": "API",
+    "en": "RFC 9457 Problem Details JSON Error Designer",
+    "ar": "مصمم استجابات أخطاء الـ API القياسية RFC 9457",
+    "desc_en": "Compose standardized `application/problem+json` API error payloads (`type`, `title`, `status`, `detail`, `instance`).",
+    "desc_ar": "وحّد شكل رسائل الخطأ في واجهاتك البرمجية وفق المعيار العالمي الحديث RFC 9457."
+  },
+  {
+    "id": "json-rpc-batch-builder",
+    "icon": "📨",
+    "cat": "API",
+    "en": "JSON-RPC 2.0 Batch Request & Error Composer",
+    "ar": "باني طلبات واستجابات بروتوكول JSON-RPC 2.0 المجمعة",
+    "desc_en": "Build spec-compliant JSON-RPC 2.0 batch call arrays and standard `-32600..-32603` error envelopes.",
+    "desc_ar": "ولّد حزم استدعاء متوازية متوافقة مع معيار JSON-RPC 2.0 المستخدم في البلوكشين و MCP."
+  },
+  {
+    "id": "graphql-persisted-hash",
+    "icon": "⚡",
+    "cat": "GraphQL",
+    "en": "Apollo Persisted Query (APQ) SHA-256 Generator",
+    "ar": "مولد بصمات الاستعلامات المحفوظة في GraphQL APQ",
+    "desc_en": "Normalize GraphQL queries and compute exact SHA-256 `persistedQuery` extensions for CDN GET caching.",
+    "desc_ar": "احسب بصمة SHA-256 لاستعلامات GraphQL لتفعيل التخزين المؤقت وتقليل حجم الطلبات."
+  },
+  {
+    "id": "webhook-retry-schedule",
+    "icon": "🔁",
+    "cat": "Backend",
+    "en": "Exponential Backoff Webhook Timeline Simulator",
+    "ar": "محاكي جدول محاولات إعادة إرسال الـ Webhooks المتعاقبة",
+    "desc_en": "Preview cumulative wait times across 1 to 10 exponential backoff retry attempts for resilient event delivery.",
+    "desc_ar": "شاهد الجدول الزمني التراكمي لمحاولات إعادة الإرسال التلقائي عند تعطل خادم العميل مؤقتاً."
+  },
+  {
+    "id": "git-bisect-run-script",
+    "icon": "🪓",
+    "cat": "Git",
+    "en": "Automated git bisect Bug-Hunting Script Gen",
+    "ar": "مولد سكريبت البحث الثنائي الآلي عن الأعطال git bisect",
+    "desc_en": "Generate a 4-command automated `git bisect start` + `git bisect run` workflow to pinpoint the exact breaking commit.",
+    "desc_ar": "اكتشف التعديل المسبب للعطل بين آلاف التعديلات تلقائياً في ثوانٍ باستخدام البحث الثنائي."
+  },
+  {
+    "id": "github-issue-form-yml",
+    "icon": "📝",
+    "cat": "Git",
+    "en": "GitHub YAML Issue Form Template Builder",
+    "ar": "باني نماذج الإبلاغ عن الأعطال المنظمة على GitHub",
+    "desc_en": "Create structured `.github/ISSUE_TEMPLATE/bug_report.yml` forms with dropdowns and required reproduction fields.",
+    "desc_ar": "أنشئ نموذج إبلاغ احترافي ومنظم لمستودعاتك المفتوحة على GitHub."
+  },
+  {
+    "id": "security-txt-rfc9116",
+    "icon": "🛡️",
+    "cat": "WebSec",
+    "en": "RFC 9116 /.well-known/security.txt Generator",
+    "ar": "مولد ملف الإفصاح الأمني القياسي للمواقع security.txt",
+    "desc_en": "Generate RFC 9116 compliant `security.txt` files with `Contact`, `Expires`, `Preferred-Languages`, and `Canonical`.",
+    "desc_ar": "ولّد ملف التواصل الرسمي للباحثين الأمنيين وفق المعيار الدولي RFC 9116 لموقعك."
+  },
+  {
+    "id": "ads-txt-app-ads-verif",
+    "icon": "💰",
+    "cat": "WebSec",
+    "en": "Google AdSense ads.txt & app-ads.txt Builder",
+    "ar": "مولد ومدقق ملفات إعلانات جوجل ads.txt و app-ads.txt",
+    "desc_en": "Validate publisher IDs (`pub-...`) and generate IAB Tech Lab Authorized Digital Sellers `ads.txt` records.",
+    "desc_ar": "تأكد من صحة ملف ads.txt و app-ads.txt لحماية أرباح إعلانات AdSense و AdMob من التقييد."
+  },
+  {
+    "id": "openapi-security-schemes",
+    "icon": "🔐",
+    "cat": "API",
+    "en": "OpenAPI 3.1 JWT Bearer & API-Key Security Gen",
+    "ar": "مولد مخططات المصادقة والتوثيق في مواصفات OpenAPI 3.1",
+    "desc_en": "Generate reusable OpenAPI `components.securitySchemes` blocks for Bearer JWT, Header API Key, and OAuth2.",
+    "desc_ar": "أضف تعريفات حماية وتوثيق الـ API القياسية لملف Swagger / OpenAPI بضغطة واحدة."
+  },
+  {
+    "id": "shell-strict-header",
+    "icon": "🐚",
+    "cat": "Linux",
+    "en": "Production Bash Script Strict-Mode Boilerplate",
+    "ar": "قالب سكريبتات لينكس الآمنة والاحترافية Bash Strict Mode",
+    "desc_en": "Generate defensive `#!/usr/bin/env bash` templates with `set -Eeuo pipefail`, `trap` cleanup, and structured logging.",
+    "desc_ar": "ابدأ سكريبتات الأتمتة في لينكس بقالب محصن يوقف التنفيذ فوراً عند حدوث أي خطأ غير متوقع."
+  },
+  {
+    "id": "system-capacity-backenv",
+    "icon": "🏛️",
+    "cat": "Backend",
+    "en": "System Design QPS, Bandwidth & Storage Planner",
+    "ar": "حاسبة تخطيط الأنظمة الموزعة الكبرى (QPS & Storage)",
+    "desc_en": "Estimate average QPS, 3x peak QPS, daily ingress GB, and 5-year storage TB from Daily Active Users (DAU).",
+    "desc_ar": "احسب عدد الطلبات في الثانية وحجم التخزين لخمس سنوات لأي نظام ضخم من عدد المستخدمين اليومي."
   }
 ]

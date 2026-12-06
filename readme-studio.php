@@ -26,7 +26,7 @@ $isAr = ($lang === 'ar');
       </a>
       <div class="nav-btns">
         <a href="readme-studio.php?lang=<?= $isAr ? 'en' : 'ar' ?>" class="btn">🌐 <?= $isAr ? 'English' : 'العربية' ?></a>
-        <a href="index.php?lang=<?= $lang ?>" class="btn">⚡ <?= $isAr ? 'الـ 100 أداة' : 'All 100 Tools' ?></a>
+        <a href="index.php?lang=<?= $lang ?>" class="btn">⚡ <?= $isAr ? 'الـ 200 أداة' : 'All 200 Tools' ?></a>
         <a href="https://github.com/ElNeMeR70/elnemer-devtools" target="_blank" rel="noopener" class="btn btn-primary">⭐ <?= $isAr ? 'ادعمنا بنجمة على GitHub' : 'Star on GitHub' ?></a>
       </div>
     </div>

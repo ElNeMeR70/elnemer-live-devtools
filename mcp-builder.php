@@ -27,7 +27,7 @@ $isAr = ($lang === 'ar');
       <div class="nav-btns">
         <a href="mcp-builder.php?lang=<?= $isAr ? 'en' : 'ar' ?>" class="btn">🌐 <?= $isAr ? 'English' : 'العربية' ?></a>
         <a href="readme-studio.php?lang=<?= $lang ?>" class="btn">🌟 <?= $isAr ? 'مصمم GitHub' : 'GitHub Studio' ?></a>
-        <a href="index.php?lang=<?= $lang ?>" class="btn">⚡ <?= $isAr ? 'الـ 150 أداة' : 'All 150 Tools' ?></a>
+        <a href="index.php?lang=<?= $lang ?>" class="btn">⚡ <?= $isAr ? 'الـ 200 أداة' : 'All 200 Tools' ?></a>
         <a href="https://github.com/ElNeMeR70/smart-quota-orchestrator" target="_blank" rel="noopener" class="btn btn-primary">⭐ Star SQO MCP</a>
       </div>
     </div>
