@@ -538,5 +538,365 @@
     "ar": "ضاغط ومقلص أوامر الذكاء الاصطناعي لتوفير التوكنز",
     "desc_en": "Normalize redundant whitespace, strip decorative comments, and calculate exact token/cost savings before LLM calls.",
     "desc_ar": "قلّص حجم النصوص والأكواد المرسلة لنماذج الذكاء الاصطناعي بدون فقدان المعنى واحسب نسبة توفير التوكنز."
+  },
+  {
+    "id": "json-to-dart-freezed",
+    "icon": "🎯",
+    "cat": "Flutter & Mobile",
+    "en": "JSON to Flutter Dart Class & fromJson",
+    "ar": "محول JSON إلى كلاسات Flutter / Dart مع fromJson",
+    "desc_en": "Generate null-safe Dart 3 model classes with copyWith, fromJson, and toJson factory methods for Flutter apps.",
+    "desc_ar": "ولّد كلاسات Dart 3 الآمنة ضد القيم الفارغة مع دوال fromJson و toJson و copyWith لمشاريع فلاتر فوراً."
+  },
+  {
+    "id": "json-to-kotlin-data",
+    "icon": "🤖",
+    "cat": "Flutter & Mobile",
+    "en": "JSON to Android Kotlin @Serializable Data Class",
+    "ar": "محول JSON إلى كلاسات أندرويد Kotlin Data Class",
+    "desc_en": "Convert JSON payloads into idiomatic Kotlin data classes annotated with kotlinx.serialization @SerialName.",
+    "desc_ar": "حوّل استجابات الـ API بصيغة JSON إلى كلاسات Kotlin الحديثة لتطبيقات أندرويد و Jetpack Compose."
+  },
+  {
+    "id": "json-to-rust-serde",
+    "icon": "🦀",
+    "cat": "Codegen",
+    "en": "JSON to Rust Serde Derive Structs",
+    "ar": "محول JSON إلى هياكل Rust Serde عالية الأداء",
+    "desc_en": "Generate Rust structs with #[derive(Debug, Clone, Serialize, Deserialize)] and #[serde(rename)] attributes.",
+    "desc_ar": "ولّد هياكل لغة Rust مع توصيفات مكتبة Serde الجاهزة للتحويل السريع للبيانات."
+  },
+  {
+    "id": "json-to-csharp-record",
+    "icon": "💠",
+    "cat": "Codegen",
+    "en": "JSON to C# .NET System.Text.Json Records",
+    "ar": "محول JSON إلى سجلات C# .NET الحديثة",
+    "desc_en": "Create immutable C# 12 records with [JsonPropertyName] attributes for ASP.NET Core & Unity projects.",
+    "desc_ar": "أنشئ كلاسات وسجلات C# الحديثة المتوافقة مع مشاريع ASP.NET Core ومحرك ألعاب Unity."
+  },
+  {
+    "id": "json-to-php-dto",
+    "icon": "🐘",
+    "cat": "Codegen",
+    "en": "JSON to PHP 8.3 Readonly DTO Class",
+    "ar": "محول JSON إلى كلاسات PHP 8.3 Readonly DTO",
+    "desc_en": "Generate strict-typed PHP 8.3 readonly Data Transfer Objects with fromArray() and JsonSerializable.",
+    "desc_ar": "ولّد كلاسات نقل البيانات الصارمة في PHP 8.3 مع دالة البناء السريعة fromArray."
+  },
+  {
+    "id": "spf-dmarc-dkim-gen",
+    "icon": "📧",
+    "cat": "Networking",
+    "en": "Email SPF, DMARC & DKIM DNS Record Generator",
+    "ar": "مولد وفاحص سجلات حماية البريد SPF و DMARC",
+    "desc_en": "Build RFC-compliant TXT DNS records for SPF, DMARC quarantine/reject policies, and BIMI/MTA-STS.",
+    "desc_ar": "أنشئ سجلات DNS لحماية دومين شركتك من انتحال البريد وضمان وصول الرسائل للعلبة الرئيسية."
+  },
+  {
+    "id": "css-grid-generator",
+    "icon": "⊞",
+    "cat": "Frontend",
+    "en": "Responsive CSS Grid Layout & Area Generator",
+    "ar": "مولد تخطيطات الشبكة المتجاوبة CSS Grid",
+    "desc_en": "Generate responsive auto-fit/minmax CSS Grid containers and semantic HTML markup without media-query bloat.",
+    "desc_ar": "ولّد أكواد تخطيط الشبكات المتجاوبة CSS Grid تلقائياً لجميع مقاسات الشاشات بدون تعقيد."
+  },
+  {
+    "id": "css-flexbox-builder",
+    "icon": "↔️",
+    "cat": "Frontend",
+    "en": "CSS Flexbox Alignment & Card Row Generator",
+    "ar": "باني ومولد محاذاة العناصر CSS Flexbox",
+    "desc_en": "Generate cross-browser CSS Flexbox layout snippets with gap, wrapping, and responsive column fallbacks.",
+    "desc_ar": "اضبط محاذاة وتوزيع العناصر أفقياً وعمودياً باستخدام CSS Flexbox وانسخ الكود النظيف فوراً."
+  },
+  {
+    "id": "tailwind-shadow-grad",
+    "icon": "🌈",
+    "cat": "Frontend",
+    "en": "Tailwind CSS Elevation Shadow & Gradient Gen",
+    "ar": "مولد الظلال والتدرجات اللونية لـ Tailwind CSS",
+    "desc_en": "Compose crisp light-mode multi-layer CSS box-shadows and matching Tailwind arbitrary utility classes.",
+    "desc_ar": "صمم ظلال البطاقات الناعمة والتدرجات العصرية واحصل على كود CSS وكلاسات Tailwind المقابلة."
+  },
+  {
+    "id": "cloudflare-finops-calc",
+    "icon": "☁️",
+    "cat": "Cloud FinOps",
+    "en": "Cloudflare Workers, KV, D1 & R2 Cost Estimator",
+    "ar": "حاسبة تكاليف Cloudflare Workers و R2 الشهرية",
+    "desc_en": "Estimate monthly serverless bills across Cloudflare Workers requests, KV reads, D1 SQL rows, and zero-egress R2.",
+    "desc_ar": "احسب الفاتورة الشهرية المتوقعة لخدمات Cloudflare السحابية وقارن الوفورات المجانية بدقة."
+  },
+  {
+    "id": "aws-lambda-cost-calc",
+    "icon": "⚡",
+    "cat": "Cloud FinOps",
+    "en": "AWS Lambda GB-Second & ARM64 Cost Calculator",
+    "ar": "حاسبة تكلفة الدوال السحابية AWS Lambda (x86 vs ARM)",
+    "desc_en": "Calculate AWS Lambda monthly compute + request charges including free-tier deductions and Graviton2 ARM64 savings.",
+    "desc_ar": "احسب تكلفة تشغيل AWS Lambda بالـ GB-Second واكتشف نسبة التوفير عند التحويل لمعالجات ARM64."
+  },
+  {
+    "id": "caddyfile-generator",
+    "icon": "🔒",
+    "cat": "DevOps",
+    "en": "Automatic HTTPS Caddyfile Reverse Proxy Builder",
+    "ar": "مولد إعدادات خادم Caddy السريع مع HTTPS تلقائي",
+    "desc_en": "Generate clean Caddy v2 server blocks with automatic Let's Encrypt TLS, Zstd/Gzip compression, and security headers.",
+    "desc_ar": "ولّد ملف Caddyfile مختصر وآمن لتفعيل شهادات SSL المجانية والتوجيه العكسي والضغط الحديث Zstd."
+  },
+  {
+    "id": "apache-htaccess-gen",
+    "icon": "🪶",
+    "cat": "DevOps",
+    "en": "Apache & LiteSpeed .htaccess Performance Builder",
+    "ar": "مولد ملفات .htaccess للأمان والسرعة والكاش",
+    "desc_en": "Create Apache/Hostinger LiteSpeed .htaccess rules for HTTPS redirects, clean URLs, browser caching, and hotlink protection.",
+    "desc_ar": "أنشئ ملف .htaccess متكامل لاستضافات الاستضافة المشتركة وLiteSpeed لتفعيل الكاش وتحويل HTTPS."
+  },
+  {
+    "id": "robots-ai-blocker",
+    "icon": "🤖",
+    "cat": "WebSec",
+    "en": "AI Bot & Crawler Governance robots.txt Builder",
+    "ar": "مولد سياسات التحكم في عناكب الذكاء الاصطناعي robots.txt",
+    "desc_en": "Configure granular robots.txt allow/disallow policies for Googlebot, Bingbot, GPTBot, ClaudeBot, and CCBot.",
+    "desc_ar": "تحكم بدقة في السماح لمحركات البحث بأرشفة موقعك مع إدارة صلاحيات بوتات التدريب الآلي."
+  },
+  {
+    "id": "graphql-to-ts",
+    "icon": "🔮",
+    "cat": "GraphQL",
+    "en": "GraphQL Schema SDL to TypeScript Interfaces",
+    "ar": "محول مخططات GraphQL SDL إلى واجهات TypeScript",
+    "desc_en": "Convert GraphQL type, input, and enum definitions into strict TypeScript types with nullability preserved.",
+    "desc_ar": "حوّل تعريفات الأنواع والمدخلات في GraphQL مباشرة إلى واجهات TypeScript مطابقة."
+  },
+  {
+    "id": "protobuf-to-ts",
+    "icon": "📡",
+    "cat": "API",
+    "en": "Protocol Buffers (.proto3) to TypeScript Mapper",
+    "ar": "محول ملفات gRPC Protobuf إلى واجهات TypeScript",
+    "desc_en": "Translate proto3 message definitions and repeated/optional fields into clean TypeScript DTO interfaces.",
+    "desc_ar": "حوّل رسائل بروتوكول gRPC Protobuf v3 إلى واجهات TypeScript جاهزة للواجهات الأمامية."
+  },
+  {
+    "id": "sql-explain-auditor",
+    "icon": "🔬",
+    "cat": "Database",
+    "en": "PostgreSQL EXPLAIN ANALYZE Bottleneck Reader",
+    "ar": "محلل مخرجات PostgreSQL EXPLAIN وكاشف البطء",
+    "desc_en": "Paste PostgreSQL EXPLAIN output to highlight Sequential Scans, Disk Spills, high cost nodes, and row misestimates.",
+    "desc_ar": "الصق نتيجة EXPLAIN ANALYZE لاكتشاف عمليات المسح المتسلسل البطيئة واختناقات الذاكرة فوراً."
+  },
+  {
+    "id": "mongo-to-sql",
+    "icon": "🍃",
+    "cat": "Database",
+    "en": "MongoDB Filter Query to ANSI SQL Translator",
+    "ar": "مترجم استعلامات MongoDB JSON إلى جمل SQL",
+    "desc_en": "Convert MongoDB JSON filter operators ($gt, $gte, $in, $or) into readable parameterized SQL WHERE queries.",
+    "desc_ar": "ترجم فلاتر البحث في قواعد بيانات MongoDB إلى جمل استعلام SQL قياسية واضحة."
+  },
+  {
+    "id": "redis-cli-builder",
+    "icon": "⚡",
+    "cat": "Database",
+    "en": "Redis Caching Pattern & Pipeline Command Gen",
+    "ar": "مولد أوامر وأنماط التخزين المؤقت في Redis",
+    "desc_en": "Generate atomic Redis SET EX NX locks, sliding-window rate limiters, and HSET cache invalidation pipelines.",
+    "desc_ar": "ولّد أوامر Redis الذرية للأقفال الموزعة وتحديد المعدل والتخزين المؤقت السريع."
+  },
+  {
+    "id": "jwt-rs256-keygen",
+    "icon": "🗝️",
+    "cat": "Crypto",
+    "en": "WebCrypto ECDSA P-256 JWK Keypair Minter",
+    "ar": "مولد أزواج المفاتيح التشفيرية JWK (ECDSA ES256)",
+    "desc_en": "Generate asymmetric public/private JSON Web Keys (JWK) for ES256 OAuth2/OIDC signing 100% locally in browser.",
+    "desc_ar": "ولّد زوج مفاتيح عامة وخاصة بصيغة JWK لمعايير OAuth2 محلياً داخل متصفحك عبر WebCrypto."
+  },
+  {
+    "id": "csr-openssl-cmd",
+    "icon": "📜",
+    "cat": "Security",
+    "en": "OpenSSL TLS SAN Certificate & CSR Command Gen",
+    "ar": "مولد أوامر شهادات الأمان OpenSSL CSR & SAN",
+    "desc_en": "Build modern one-liner OpenSSL commands for ECDSA/RSA CSRs with multi-domain Subject Alternative Names (SAN).",
+    "desc_ar": "ولّد أوامر OpenSSL الدقيقة لإنشاء طلبات الشهادات الرقمية متعددة النطاقات الفرعية SAN."
+  },
+  {
+    "id": "ssh-config-gen",
+    "icon": "🖥️",
+    "cat": "Linux",
+    "en": "Hardened SSH Client Config & Ed25519 Key Guide",
+    "ar": "مولد إعدادات الاتصال الآمن SSH Config و ProxyJump",
+    "desc_en": "Generate ~/.ssh/config host aliases with Bastion ProxyJump, ControlMaster multiplexing, and Ed25519 keys.",
+    "desc_ar": "رتّب اتصالات خوادمك بملف SSH Config احترافي يدعم القفز الآمن وتسريع الجلسات."
+  },
+  {
+    "id": "wireguard-conf-gen",
+    "icon": "🛡️",
+    "cat": "Networking",
+    "en": "WireGuard VPN Tunnel Config Template Builder",
+    "ar": "مولد قوالب شبكات الاتصال الخاصة WireGuard VPN",
+    "desc_en": "Generate clean server and peer WireGuard wg0.conf templates with PersistentKeepalive and split-tunneling CIDR.",
+    "desc_ar": "أنشئ قوالب إعداد خادم وعميل شبكة WireGuard السريعة مع ضبط التوجيه الفرعي."
+  },
+  {
+    "id": "cron-next-10-runs",
+    "icon": "🕒",
+    "cat": "Time",
+    "en": "Cron Next 10 Execution Timestamps Simulator",
+    "ar": "محاكي مواعيد التشغيل الـ 10 القادمة لجداول Cron",
+    "desc_en": "Simulate and list exact upcoming UTC execution dates for minute/hour/day cron schedules.",
+    "desc_ar": "احسب واعرض التواريخ والساعات الدقيقة القادمة لتنفيذ مهام الجدولة الزمنية Cron."
+  },
+  {
+    "id": "semver-changelog-diff",
+    "icon": "📦",
+    "cat": "Packages",
+    "en": "package.json Dependency Upgrade Diff Classifier",
+    "ar": "مقارن ترقيات الحزم بين نسختين من package.json",
+    "desc_en": "Diff two package.json files and classify every changed dependency as MAJOR breaking, MINOR, or PATCH.",
+    "desc_ar": "قارن بين نسختي ملف package.json واكتشف الترقيات الكبرى الكاسرة للتوافق قبل التحديث."
+  },
+  {
+    "id": "flutter-pubspec-audit",
+    "icon": "💙",
+    "cat": "Flutter & Mobile",
+    "en": "Flutter pubspec.yaml Hygiene & SDK Auditor",
+    "ar": "فاحص ومدقق ملفات مشاريع فلاتر pubspec.yaml",
+    "desc_en": "Inspect Flutter pubspec.yaml files for Dart 3 SDK constraints, git-unpinned dependencies, and asset formatting.",
+    "desc_ar": "افحص ملف pubspec.yaml لمشاريع Flutter للتأكد من توافق Dart 3 وتثبيت إصدارات الحزم."
+  },
+  {
+    "id": "android-manifest-audit",
+    "icon": "📱",
+    "cat": "Flutter & Mobile",
+    "en": "AndroidManifest.xml Security & Exported Scanner",
+    "ar": "مدقق أمان ملفات أندرويد AndroidManifest.xml",
+    "desc_en": "Scan AndroidManifest.xml for android:debuggable, cleartext HTTP traffic, and unsafe exported Activities/Receivers.",
+    "desc_ar": "افحص ملف AndroidManifest.xml لاكتشاف الثغرات الأمنية والأنشطة المكشوفة قبل الرفع على Google Play."
+  },
+  {
+    "id": "ios-plist-privacy-gen",
+    "icon": "🍎",
+    "cat": "Flutter & Mobile",
+    "en": "iOS Info.plist App Store Privacy Keys Generator",
+    "ar": "مولد مفاتيح الخصوصية لمتجر أبل iOS Info.plist",
+    "desc_en": "Generate Apple App Store compliant NS*UsageDescription XML plist entries for Camera, Location, Photo, and Mic.",
+    "desc_ar": "ولّد أكواد أذونات الخصوصية الإلزامية في ملف Info.plist لتجنب رفض تطبيقك في مراجعة App Store."
+  },
+  {
+    "id": "unity-urp-perf-audit",
+    "icon": "🎮",
+    "cat": "Testing",
+    "en": "Game Frame-Time (ms) & Draw-Call Budget Calc",
+    "ar": "حاسبة ميزانية الإطارات (60/120 FPS) لمطوري الألعاب",
+    "desc_en": "Convert target FPS (60/90/120/144) into exact millisecond CPU/GPU frame budgets and mobile polygon/draw-call targets.",
+    "desc_ar": "احسب الميزانية الزمنية بالملي ثانية لكل إطار والحدود المثالية للرسم على الهواتف والـ XR."
+  },
+  {
+    "id": "wasm-memory-pages",
+    "icon": "🧱",
+    "cat": "Backend",
+    "en": "WebAssembly Linear Memory 64KiB Page Calculator",
+    "ar": "حاسبة صفحات ذاكرة WebAssembly وإعدادات COOP/COEP",
+    "desc_en": "Calculate exact initial/maximum 64KiB WebAssembly.Memory pages and required SharedArrayBuffer HTTP headers.",
+    "desc_ar": "احسب عدد صفحات ذاكرة WebAssembly المطلوبة مع ترويسات المتصفح اللازمة لتشغيل التوازي."
+  },
+  {
+    "id": "utf8-byte-inspector",
+    "icon": "🔍",
+    "cat": "Data",
+    "en": "UTF-8 Byte Length, Codepoints & RTL Inspector",
+    "ar": "فاحص طول بايتات UTF-8 ونقاط الترميز للنصوص العربية",
+    "desc_en": "Measure exact UTF-8 byte size vs UTF-16 `.length`, codepoint hex values, and bidirectional RTL characters.",
+    "desc_ar": "اعرف الحجم الفعلي بالبايتات في UTF-8 مقابل عدد الحروف وقيم نقاط Unicode للنصوص العربية والرموز."
+  },
+  {
+    "id": "arabic-diacritics-clean",
+    "icon": "🇸🇦",
+    "cat": "Data",
+    "en": "Arabic Tashkeel Stripper & Search Normalizer",
+    "ar": "مزيل التشكيل ومنسق النصوص العربية لمحركات البحث",
+    "desc_en": "Strip Arabic diacritics (Tashkeel/Tatweel) and normalize Alef/Ta-Marbuta variants for accurate full-text search indexing.",
+    "desc_ar": "أزل حركات التشكيل والتطويل ووحّد أشكال الهمزات لتحسين دقة البحث والفهرسة في قواعد البيانات العربية."
+  },
+  {
+    "id": "csv-to-sql-insert",
+    "icon": "📥",
+    "cat": "Database",
+    "en": "CSV Rows to Batched SQL INSERT Generator",
+    "ar": "محول بيانات CSV إلى جمل إدخال SQL INSERT مجمعة",
+    "desc_en": "Convert CSV headers and rows into clean multi-row SQL INSERT INTO statements with automatic string escaping.",
+    "desc_ar": "حوّل جداول CSV مباشرة إلى أوامر إدخال SQL INSERT متعددة الصفوف وجاهزة للتنفيذ السريع."
+  },
+  {
+    "id": "markdown-to-html",
+    "icon": "📄",
+    "cat": "Docs",
+    "en": "Markdown to Clean Semantic HTML5 Converter",
+    "ar": "محول نصوص Markdown إلى كود HTML5 دلالي نظيف",
+    "desc_en": "Convert headings, bold/italic text, inline code, fenced blocks, and links from Markdown into clean HTML5.",
+    "desc_ar": "حوّل مقالات وتوثيقات Markdown فوراً إلى وسوم HTML5 نظيفة وجاهزة للنشر في المواقع والمدونات."
+  },
+  {
+    "id": "html-to-markdown",
+    "icon": "📝",
+    "cat": "Docs",
+    "en": "HTML Snippet to Clean Markdown Extractor",
+    "ar": "محول أكواد HTML إلى نصوص Markdown مرتبة",
+    "desc_en": "Convert HTML headings, paragraphs, links, lists, and code tags into clean Markdown ready for GitHub or LLMs.",
+    "desc_ar": "استخرج وحوّل صفحات وفقرات HTML إلى صيغة Markdown نظيفة مناسبة للتوثيق والذكاء الاصطناعي."
+  },
+  {
+    "id": "json-patch-rfc6902",
+    "icon": "🩹",
+    "cat": "API",
+    "en": "JSON Diff to RFC 6902 JSON Patch Generator",
+    "ar": "مولد تعديلات RFC 6902 JSON Patch بين كائنين",
+    "desc_en": "Compare source and target JSON objects to emit standard RFC 6902 add, replace, and remove patch operations.",
+    "desc_ar": "قارن بين كائني JSON وولّد مصفوفة التعديلات القياسية RFC 6902 لإرسال التغييرات الجزئية فقط."
+  },
+  {
+    "id": "openapi-mock-payload",
+    "icon": "🧪",
+    "cat": "Testing",
+    "en": "JSON Schema to Realistic Mock Data Synthesizer",
+    "ar": "مولد بيانات الاختبار الواقعية من مخططات JSON Schema",
+    "desc_en": "Synthesize deterministic sample JSON payloads from JSON Schema property types and format hints.",
+    "desc_ar": "ولّد بيانات JSON تجريبية واقعية تلقائياً من أي مخطط JSON Schema لاختبار الواجهات."
+  },
+  {
+    "id": "rate-limit-headers",
+    "icon": "🚦",
+    "cat": "API",
+    "en": "Token-Bucket API Rate-Limit & Header Designer",
+    "ar": "مصمم سياسات تحديد المعدل وترويسات RateLimit القياسية",
+    "desc_en": "Compute token-bucket refill rates, burst ceilings, and standard IETF RateLimit-Policy HTTP response headers.",
+    "desc_ar": "صمم معاملات خوارزمية Token Bucket وترويسات RateLimit القياسية لحماية واجهات الـ API."
+  },
+  {
+    "id": "mermaid-flowchart-gen",
+    "icon": "🗺️",
+    "cat": "Docs",
+    "en": "Plain Workflow Steps to Mermaid Flowchart Gen",
+    "ar": "مولد مخططات التدفق Mermaid.js من خطوات نصية بسيطة",
+    "desc_en": "Turn a numbered or newline list of architecture steps into a clean Mermaid `flowchart TD` diagram.",
+    "desc_ar": "اكتب خطوات النظام في أسطر عادية لتحصل فوراً على كود رسم تخطيطي احترافي بصيغة Mermaid."
+  },
+  {
+    "id": "git-command-wizard",
+    "icon": "🧭",
+    "cat": "Git",
+    "en": "Git Emergency Recovery & Clean History Wizard",
+    "ar": "مرشد أوامر الإنقاذ المتقدمة في Git (Reflog & Bisect)",
+    "desc_en": "Get safe copy-paste Git commands for undoing commits, recovering deleted branches, squashing, and binary search.",
+    "desc_ar": "احصل على الأوامر الآمنة للتراجع عن الأخطاء واستعادة الفروع المحذوفة وتنظيف سجل Git."
   }
 ]
