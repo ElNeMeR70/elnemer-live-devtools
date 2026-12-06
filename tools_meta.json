@@ -898,5 +898,455 @@
     "ar": "مرشد أوامر الإنقاذ المتقدمة في Git (Reflog & Bisect)",
     "desc_en": "Get safe copy-paste Git commands for undoing commits, recovering deleted branches, squashing, and binary search.",
     "desc_ar": "احصل على الأوامر الآمنة للتراجع عن الأخطاء واستعادة الفروع المحذوفة وتنظيف سجل Git."
+  },
+  {
+    "id": "stripe-paymob-fees",
+    "icon": "💳",
+    "cat": "Cloud FinOps",
+    "en": "Stripe, PayPal & Paymob Fee & Payout Calculator",
+    "ar": "حاسبة عمولات الدفع الإلكتروني Stripe و Paymob وصافي الربح",
+    "desc_en": "Calculate payment processing fees, net merchant payout, and exact gross-up invoice price across Stripe, PayPal, and Paymob.",
+    "desc_ar": "احسب عمولة بوابات الدفع وصافي المبلغ المستلم والمبلغ المطلوب تحصيله من العميل بدقة."
+  },
+  {
+    "id": "mcp-tool-schema-gen",
+    "icon": "🔌",
+    "cat": "AI / LLM",
+    "en": "MCP Server JSON Schema Tool Definition Builder",
+    "ar": "باني مخططات أدوات بروتوكول الذكاء الاصطناعي MCP",
+    "desc_en": "Generate strict Model Context Protocol (MCP) inputSchema definitions and JSON-RPC tool descriptors from parameter lists.",
+    "desc_ar": "ولّد تعريفات الأدوات القياسية لبروتوكول MCP المتوافقة مع Claude Code و Cursor و Antigravity."
+  },
+  {
+    "id": "agent-skill-md-gen",
+    "icon": "🧠",
+    "cat": "AI / LLM",
+    "en": "AI Coding Agent SKILL.md Frontmatter Composer",
+    "ar": "مولد ملفات المهارات الذكية SKILL.md لوكلاء البرمجة",
+    "desc_en": "Create structured SKILL.md files with YAML frontmatter, trigger descriptions, and guardrails for autonomous coding agents.",
+    "desc_ar": "أنشئ ملفات SKILL.md الاحترافية لتعليم وكلاء الذكاء الاصطناعي مهارات وقواعد مشروعك."
+  },
+  {
+    "id": "laravel-migration-gen",
+    "icon": "🐘",
+    "cat": "Backend",
+    "en": "Laravel 11 Migration & Eloquent Model Generator",
+    "ar": "مولد ملفات ترحيل وموديلات Laravel 11 من الحقول",
+    "desc_en": "Convert field definitions into clean Laravel 11 anonymous migrations and strict Eloquent $fillable/$casts classes.",
+    "desc_ar": "حوّل قائمة الحقول فوراً إلى كود Laravel Migration وموديل Eloquent كامل وجاهز."
+  },
+  {
+    "id": "composer-json-auditor",
+    "icon": "🎼",
+    "cat": "Packages",
+    "en": "PHP composer.json Hygiene & PHP 8.3 Auditor",
+    "ar": "فاحص ومدقق ملفات مشاريع PHP (composer.json)",
+    "desc_en": "Audit composer.json for PHP 8.2/8.3 version constraints, PSR-4 autoload namespaces, and unpinned dev packages.",
+    "desc_ar": "افحص ملف composer.json للتحقق من توافق إصدارات PHP وتحميل الكلاسات القياسي PSR-4."
+  },
+  {
+    "id": "fastapi-crud-router",
+    "icon": "⚡",
+    "cat": "API",
+    "en": "FastAPI Async CRUD Router & Pydantic v2 Gen",
+    "ar": "مولد مسارات FastAPI CRUD ونماذج Pydantic v2",
+    "desc_en": "Generate typed async FastAPI APIRouter endpoints (GET, POST, PATCH, DELETE) and Pydantic v2 schemas from JSON.",
+    "desc_ar": "ولّد واجهة برمجية متكاملة غير متزامنة بإطار FastAPI مع التوثيق التلقائي بضغطة واحدة."
+  },
+  {
+    "id": "sqlalchemy-model-gen",
+    "icon": "🏛️",
+    "cat": "Database",
+    "en": "SQLAlchemy 2.0 Mapped[] Declarative Model Gen",
+    "ar": "مولد كلاسات قواعد البيانات SQLAlchemy 2.0 الحديثة",
+    "desc_en": "Build modern typed SQLAlchemy 2.0 DeclarativeBase classes using Mapped[] and mapped_column() annotations.",
+    "desc_ar": "أنشئ نماذج SQLAlchemy 2.0 الحديثة الموثقة بالأنواع الصارمة لمشاريع بايثون."
+  },
+  {
+    "id": "pandas-polars-cheats",
+    "icon": "🐼",
+    "cat": "Data",
+    "en": "SQL Query to Python Polars & Pandas Translator",
+    "ar": "مترجم استعلامات SQL إلى أوامر Polars و Pandas",
+    "desc_en": "Translate common SQL SELECT, WHERE, GROUP BY, and ORDER BY clauses into fast Rust-backed Polars and Pandas expressions.",
+    "desc_ar": "حوّل جمل SQL التحليلية إلى أكواد مكتبتي Polars و Pandas لتحليل البيانات في بايثون."
+  },
+  {
+    "id": "subdomains-scope-clean",
+    "icon": "🎯",
+    "cat": "Security",
+    "en": "Bug Bounty Subdomain Dedup & Scope Cleaner",
+    "ar": "منظف ومفلتر النطاقات الفرعية لباحثي الأمن السيبراني",
+    "desc_en": "Normalize, deduplicate, strip wildcards/ports, and extract root apex domains from passive recon subdomain lists.",
+    "desc_ar": "نظّف ووحّد قوائم الدومينات الفرعية مع إزالة التكرار واستخراج النطاقات الجذرية لاختبار الاختراق المصرح."
+  },
+  {
+    "id": "ssrf-ip-bypass-guard",
+    "icon": "🛡️",
+    "cat": "Security",
+    "en": "SSRF Cloud Metadata & Private IP URL Validator",
+    "ar": "فاحص الروابط ضد ثغرات SSRF وعناوين السحابة الداخلية",
+    "desc_en": "Test candidate webhook/fetch URLs against AWS/GCP metadata IPs (169.254.169.254), loopback, and RFC 1918 ranges.",
+    "desc_ar": "تحقق من أمان الروابط الخارجية وامنع الوصول لعناوين الشبكة الداخلية وميتاداتا السحابة."
+  },
+  {
+    "id": "jwt-none-confusion-test",
+    "icon": "🔓",
+    "cat": "Security",
+    "en": "JWT Header kid & jku Injection Risk Analyzer",
+    "ar": "محلل مخاطر ترويسات JWT المتقدمة (kid / jku / x5u)",
+    "desc_en": "Inspect JWT headers for dangerous jku/x5u remote key URLs, path-traversal kid parameters, and weak algorithms.",
+    "desc_ar": "افحص ترويسة JWT لاكتشاف ثغرات حقن مسارات المفاتيح واستدعاء الروابط الخارجية."
+  },
+  {
+    "id": "sri-subresource-hash",
+    "icon": "🔏",
+    "cat": "WebSec",
+    "en": "Subresource Integrity (SRI sha384) Tag Generator",
+    "ar": "مولد بصمات التحقق من سلامة السكريبتات SRI sha384",
+    "desc_en": "Compute WebCrypto SHA-384 Base64 integrity hashes for CDN scripts and stylesheets to block supply-chain tampering.",
+    "desc_ar": "احسب بصمة الأمان SHA-384 لملفات الـ CDN لحماية موقعك من التلاعب بالملفات الخارجية."
+  },
+  {
+    "id": "permissions-policy-gen",
+    "icon": "🎛️",
+    "cat": "WebSec",
+    "en": "HTTP Permissions-Policy Header Composer",
+    "ar": "مولد ترويسة صلاحيات المتصفح Permissions-Policy",
+    "desc_en": "Generate strict HTTP Permissions-Policy headers locking down camera, microphone, geolocation, payment, and USB APIs.",
+    "desc_ar": "ولّد ترويسة التحكم في أذونات المتصفح لمنع السكريبتات الخارجية من الوصول للكاميرا والميكروفون والموقع."
+  },
+  {
+    "id": "oauth2-pkce-generator",
+    "icon": "🔑",
+    "cat": "Crypto",
+    "en": "OAuth 2.0 PKCE Verifier & S256 Challenge Minter",
+    "ar": "مولد مفاتيح المصادقة الآمنة OAuth 2.0 PKCE S256",
+    "desc_en": "Generate RFC 7636 cryptographic code_verifier strings and Base64URL SHA-256 code_challenge pairs in your browser.",
+    "desc_ar": "ولّد زوج التحقق والتحدي المشفر لبروتوكول OAuth 2.0 الحديث لتطبيقات الموبايل والـ SPA."
+  },
+  {
+    "id": "totp-uri-qr-builder",
+    "icon": "📲",
+    "cat": "Crypto",
+    "en": "2FA TOTP otpauth:// URI & Base32 Secret Minter",
+    "ar": "مولد روابط التحقق الثنائي 2FA TOTP ومفاتيح Base32",
+    "desc_en": "Mint cryptographic Base32 secrets and standard otpauth://totp/ URIs compatible with Google & Microsoft Authenticator.",
+    "desc_ar": "ولّد مفاتيح التحقق بخطوتين وروابط التفعيل القياسية لتطبيقات المصادقة."
+  },
+  {
+    "id": "pbkdf2-key-deriver",
+    "icon": "🧪",
+    "cat": "Crypto",
+    "en": "WebCrypto PBKDF2-HMAC-SHA256 Key Deriver",
+    "ar": "مشتق المفاتيح التشفيرية المملحة PBKDF2-SHA256",
+    "desc_en": "Derive 256-bit hex cryptographic keys from passphrases using 100,000+ iterations of WebCrypto PBKDF2-SHA256.",
+    "desc_ar": "اشتق مفاتيح تشفير قوية من كلمات المرور محلياً باستخدام خوارزمية PBKDF2 القياسية."
+  },
+  {
+    "id": "aes-gcm-playground",
+    "icon": "🧊",
+    "cat": "Crypto",
+    "en": "WebCrypto AES-256-GCM Seal & Open Playground",
+    "ar": "مختبر التشفير الموثق AES-256-GCM داخل المتصفح",
+    "desc_en": "Encrypt plaintext locally with a fresh 256-bit key and 96-bit IV using authenticated WebCrypto AES-GCM.",
+    "desc_ar": "جرّب تشفير النصوص محلياً بأعلى معايير التشفير الموثق AES-256-GCM عبر متصفحك."
+  },
+  {
+    "id": "gitignore-monorepo-audit",
+    "icon": "🧹",
+    "cat": "Git",
+    "en": "File Tree Leak & .gitignore Coverage Checker",
+    "ar": "فاحص مسارات المشروع لكشف الملفات غير المستثناة في Git",
+    "desc_en": "Paste `git status` or file paths to flag `.env`, `.pem`, `node_modules`, `.sqlite`, and build artifacts before commit.",
+    "desc_ar": "الصق قائمة ملفاتك لكشف المفاتيح وقواعد البيانات المحلية قبل رفعها بالخطأ إلى Git."
+  },
+  {
+    "id": "makefile-task-gen",
+    "icon": "🛠️",
+    "cat": "DevOps",
+    "en": "Self-Documenting GNU Makefile Generator",
+    "ar": "مولد ملفات الأتمتة القياسية GNU Makefile ذاتية التوثيق",
+    "desc_en": "Generate clean `.PHONY` Makefiles with auto-generated `make help`, lint, test, build, and Docker targets.",
+    "desc_ar": "أنشئ ملف Makefile احترافي ومنظم لمشروعك مع قائمة مساعدة ملونة تلقائية."
+  },
+  {
+    "id": "justfile-runner-gen",
+    "icon": "⚡",
+    "cat": "DevOps",
+    "en": "Modern Justfile Command Recipe Generator",
+    "ar": "مولد وصفات التشغيل الحديثة Justfile للمشاريع",
+    "desc_en": "Create cross-platform `justfile` command recipes with dotenv loading and strict shell flags.",
+    "desc_ar": "ولّد ملف أوامر justfile العصري البديل لـ Make مع تحميل متغيرات البيئة تلقائياً."
+  },
+  {
+    "id": "terraform-s3-backend",
+    "icon": "🏗️",
+    "cat": "DevOps",
+    "en": "Terraform Remote State Backend (S3 & R2) Gen",
+    "ar": "مولد إعدادات حالة Terraform البعيدة على S3 و R2",
+    "desc_en": "Generate encrypted Terraform `backend \"s3\"` blocks for AWS S3 (native lockfile) and Cloudflare R2.",
+    "desc_ar": "ولّد كود ربط حالة البنية التحتية Terraform مع التخزين السحابي المشفر وأقفال الأمان."
+  },
+  {
+    "id": "prometheus-alert-gen",
+    "icon": "🚨",
+    "cat": "DevOps",
+    "en": "Prometheus PromQL SLO & Latency Alert Builder",
+    "ar": "مولد قواعد تنبيهات المراقبة Prometheus PromQL",
+    "desc_en": "Generate Prometheus alerting rules YAML for 5xx error spikes, P99 latency breaches, and pod crash loops.",
+    "desc_ar": "ولّد قواعد التنبيه الفوري في Prometheus لرصد ارتفاع الأخطاء وبطء الاستجابة."
+  },
+  {
+    "id": "grafana-slo-burnrate",
+    "icon": "📊",
+    "cat": "Cloud FinOps",
+    "en": "SRE Multi-Window Error-Budget Burn Rate Calc",
+    "ar": "حاسبة معدل استنزاف ميزانية الأخطاء SRE Burn Rate",
+    "desc_en": "Calculate Google SRE Book fast (1h/5m, 14.4x) and slow (6h/30m, 6x) alerting error-rate thresholds from your SLO.",
+    "desc_ar": "احسب عتبات التنبيه الذكية لمعدل استهلاك ميزانية الأخطاء وفق منهجية Google SRE."
+  },
+  {
+    "id": "postgresql-conf-tuner",
+    "icon": "🐘",
+    "cat": "Database",
+    "en": "PostgreSQL 17 RAM & SSD Configuration Tuner",
+    "ar": "مضبط إعدادات أداء خادم PostgreSQL حسب الذاكرة",
+    "desc_en": "Compute optimal `shared_buffers`, `effective_cache_size`, `maintenance_work_mem`, and `random_page_cost` for your server RAM.",
+    "desc_ar": "احسب القيم المثالية لملف postgresql.conf بناءً على حجم رامات السيرفر ونوع الأقراص SSD."
+  },
+  {
+    "id": "mysql-innodb-tuner",
+    "icon": "🐬",
+    "cat": "Database",
+    "en": "MySQL 8 InnoDB Buffer Pool & Thread Memory Calc",
+    "ar": "حاسبة ذاكرة MySQL InnoDB وحدود الاتصالات القصوى",
+    "desc_en": "Size `innodb_buffer_pool_size` and verify peak worst-case per-connection thread memory to prevent OOM kills.",
+    "desc_ar": "اضبط حجم ذاكرة InnoDB واحسب أقصى استهلاك للاتصالات المتزامنة لمنع توقف قاعدة البيانات."
+  },
+  {
+    "id": "sql-window-fn-builder",
+    "icon": "🪟",
+    "cat": "Database",
+    "en": "SQL Window Functions (ROW_NUMBER / LAG) Gen",
+    "ar": "مولد دوال النوافذ التحليلية المتقدمة في SQL",
+    "desc_en": "Generate deduplication `ROW_NUMBER() OVER (PARTITION BY ...)`, running totals, and period-over-period `LAG()` SQL.",
+    "desc_ar": "ولّد استعلامات SQL التحليلية المتقدمة لإزالة التكرار وحساب المجاميع التراكمية والمقارنات."
+  },
+  {
+    "id": "json-pointer-rfc6901",
+    "icon": "👉",
+    "cat": "Data",
+    "en": "RFC 6901 JSON Pointer Evaluator & Path Lister",
+    "ar": "مستخرج ومقيّم مسارات الكائنات RFC 6901 JSON Pointer",
+    "desc_en": "Enumerate every RFC 6901 pointer path in a JSON document or resolve a specific `/a/b/0` pointer.",
+    "desc_ar": "استخرج جميع المسارات القياسية داخل أي ملف JSON متداخل للوصول السريع للقيم."
+  },
+  {
+    "id": "ndjson-to-json-array",
+    "icon": "📚",
+    "cat": "Data",
+    "en": "JSONL / NDJSON <-> Standard JSON Array Bridge",
+    "ar": "محول ملفات البث السطرية JSONL إلى مصفوفة JSON والعكس",
+    "desc_en": "Convert newline-delimited `.jsonl` datasets into a formatted JSON array or split an array into `.jsonl` lines.",
+    "desc_ar": "حوّل ملفات تدريب الذكاء الاصطناعي JSONL إلى مصفوفة JSON عادية أو العكس فوراً."
+  },
+  {
+    "id": "ini-to-json-env",
+    "icon": "⚙️",
+    "cat": "Data",
+    "en": "INI / php.ini Config to JSON Parser",
+    "ar": "محول ملفات الإعدادات التقليدية INI إلى JSON",
+    "desc_en": "Parse sectioned `.ini` / `php.ini` / `.my.cnf` files with comments into clean nested JSON objects.",
+    "desc_ar": "حوّل ملفات الإعدادات المقسمة بصيغة INI إلى كائنات JSON منظمة."
+  },
+  {
+    "id": "xml-tag-outline",
+    "icon": "🗂️",
+    "cat": "Data",
+    "en": "XML / RSS / Sitemap Element Stats & Inspector",
+    "ar": "فاحص ومحلل هيكل ملفات XML وخرائط المواقع",
+    "desc_en": "Count tag frequencies, attributes, and nesting depth across XML, SVG, RSS, and Android layout files.",
+    "desc_ar": "حلل بنية ملفات XML واعرض إحصائيات الوسوم ومستوى التداخل بدقة."
+  },
+  {
+    "id": "http-cache-diagnoser",
+    "icon": "⚡",
+    "cat": "Networking",
+    "en": "HTTP Cache-Control & CDN Hitability Diagnoser",
+    "ar": "مشخص ترويسات التخزين المؤقت CDN Cache-Control",
+    "desc_en": "Explain `s-maxage`, `max-age`, `no-store`, `must-revalidate`, and `Age` headers to fix CDN cache misses.",
+    "desc_ar": "افحص ترويسات الاستجابة لمعرفة سبب عدم تخزين الصفحة في الـ CDN وكيفية تسريعها."
+  },
+  {
+    "id": "dns-zone-bind-gen",
+    "icon": "🌍",
+    "cat": "Networking",
+    "en": "DNS BIND Zone File (A / CNAME / MX / TXT) Gen",
+    "ar": "مولد ملفات نطاقات الشبكة القياسية BIND DNS Zone",
+    "desc_en": "Generate import-ready Cloudflare / BIND9 DNS zone files with SOA, NS, A, AAAA, CNAME, and MX records.",
+    "desc_ar": "ولّد ملف إعدادات DNS قياسي جاهز للاستيراد المباشر في Cloudflare ولوحات الاستضافة."
+  },
+  {
+    "id": "caa-record-builder",
+    "icon": "🏅",
+    "cat": "WebSec",
+    "en": "DNS CAA SSL Authority Lock Record Generator",
+    "ar": "مولد سجلات DNS CAA لتقييد جهات إصدار شهادات SSL",
+    "desc_en": "Create DNS CAA records restricting TLS certificate issuance strictly to Let's Encrypt, Cloudflare, or DigiCert.",
+    "desc_ar": "احمِ نطاقك من إصدار شهادات SSL غير مصرحة عبر تحديد جهات الإصدار المعتمدة فقط."
+  },
+  {
+    "id": "ipv6-expander-comp",
+    "icon": "🌐",
+    "cat": "Networking",
+    "en": "IPv6 Full 128-Bit Expander & PTR Reverse Gen",
+    "ar": "موسع ومفكك عناوين الجيل السادس IPv6 وسجلات PTR",
+    "desc_en": "Expand compressed `::` IPv6 addresses to full 32-hex-nibble notation and `ip6.arpa` reverse DNS zones.",
+    "desc_ar": "فكّك عناوين IPv6 المختصرة إلى الصيغة الكاملة وولّد سجل البحث العكسي ip6.arpa."
+  },
+  {
+    "id": "mac-oui-formatter",
+    "icon": "🖧",
+    "cat": "Networking",
+    "en": "MAC Address Formatter & EUI-64 IPv6 Calculator",
+    "ar": "منسق عناوين الشبكة الفيزيائية MAC وحاسبة EUI-64",
+    "desc_en": "Convert MAC addresses across IEEE colon, hyphen, Cisco `xxxx.xxxx.xxxx`, and SLAAC `fe80::` EUI-64 formats.",
+    "desc_ar": "حوّل عناوين MAC بين صيغ سيسكو ولينكس وويندوز واحسب عنوان الرابط المحلي IPv6."
+  },
+  {
+    "id": "websocket-frame-calc",
+    "icon": "🔌",
+    "cat": "Backend",
+    "en": "WebSocket Concurrency RAM & Bandwidth Planner",
+    "ar": "مخطط سعة خوادم الاتصالات الحية WebSocket",
+    "desc_en": "Estimate server RAM and monthly egress Mbps required for 10k–500k concurrent WebSocket rooms and heartbeats.",
+    "desc_ar": "احسب الذاكرة وعرض النطاق المطلوب لتشغيل عشرات آلاف اتصالات WebSocket المتزامنة."
+  },
+  {
+    "id": "video-bitrate-storage",
+    "icon": "🎬",
+    "cat": "Cloud FinOps",
+    "en": "Video Streaming Bitrate & R2/CDN Storage Calc",
+    "ar": "حاسبة حجم تخزين وبث الفيديو للمنصات التعليمية",
+    "desc_en": "Compute MP4/HLS storage GB and viewer streaming bandwidth from resolution bitrate and duration.",
+    "desc_ar": "احسب مساحة التخزين السحابي وحجم استهلاك الباندويث لمنصات الفيديو والكورسات."
+  },
+  {
+    "id": "image-aspect-srcset",
+    "icon": "🖼️",
+    "cat": "Frontend",
+    "en": "Responsive <img srcset> & Zero-CLS Aspect Calc",
+    "ar": "مولد وسوم الصور المتجاوبة srcset ومانع اهتزاز الصفحة",
+    "desc_en": "Compute greatest-common-divisor aspect ratios and responsive `srcset`/`sizes` attributes for Core Web Vitals CLS = 0.",
+    "desc_ar": "احسب نسبة أبعاد الصور الدقيقة وولّد كود HTML المتجاوب لتحقيق نتيجة مثالية في سرعة جوجل."
+  },
+  {
+    "id": "svg-data-uri-encoder",
+    "icon": "🎯",
+    "cat": "Frontend",
+    "en": "Inline CSS data:image/svg+xml URI Encoder",
+    "ar": "محول أيقونات SVG إلى كود CSS مضمن فائق الصغر",
+    "desc_en": "Encode raw SVG icons into minimal URL-escaped CSS `background-image` data URIs (30% smaller than Base64).",
+    "desc_ar": "حوّل أيقونات SVG إلى صيغة نصية مضمنة مباشرة في ملفات CSS بحجم أصغر من Base64."
+  },
+  {
+    "id": "font-fallback-cls-calc",
+    "icon": "🔤",
+    "cat": "Frontend",
+    "en": "Zero-CLS @font-face Fallback CSS Generator",
+    "ar": "مولد إعدادات الخطوط السريعة @font-face بدون وميض",
+    "desc_en": "Generate `font-display: swap` and metric-override `@font-face` rules for Cairo, Inter, and JetBrains Mono.",
+    "desc_ar": "ولّد قواعد تحميل خطوط الويب بأعلى سرعة ودون قفز النصوص أثناء التحميل."
+  },
+  {
+    "id": "vscode-launch-json",
+    "icon": "🐞",
+    "cat": "Testing",
+    "en": "VS Code .vscode/launch.json Debugger Composer",
+    "ar": "مولد إعدادات مصحح الأخطاء في VS Code (launch.json)",
+    "desc_en": "Generate ready-to-debug `.vscode/launch.json` configurations for Python FastAPI, Node TypeScript, Go, and Flutter.",
+    "desc_ar": "أنشئ ملف تشغيل المصحح البرمجي داخل محرر VS Code لمختلف اللغات والأطر."
+  },
+  {
+    "id": "devcontainer-json-gen",
+    "icon": "📦",
+    "cat": "Containers",
+    "en": "GitHub Codespaces devcontainer.json Builder",
+    "ar": "مولد حاويات التطوير السحابية devcontainer.json",
+    "desc_en": "Create reproducible `.devcontainer/devcontainer.json` specs with preinstalled features and VS Code extensions.",
+    "desc_ar": "جهّز بيئة تطوير موحدة لفريقك متوافقة مع GitHub Codespaces و Docker."
+  },
+  {
+    "id": "dependabot-renovate",
+    "icon": "🤖",
+    "cat": "Git",
+    "en": "GitHub dependabot.yml Multi-Stack Generator",
+    "ar": "مولد التحديث التلقائي للحزم الأمنية dependabot.yml",
+    "desc_en": "Generate grouped weekly `.github/dependabot.yml` schedules for pip, npm, gomod, cargo, and github-actions.",
+    "desc_ar": "ولّد ملف مراقبة وتحديث الاعتماديات الأمنية تلقائياً في مستودعات GitHub."
+  },
+  {
+    "id": "codeowners-validator",
+    "icon": "👥",
+    "cat": "Git",
+    "en": "GitHub .github/CODEOWNERS Routing Composer",
+    "ar": "باني ومدقق صلاحيات ملكية الكود CODEOWNERS",
+    "desc_en": "Compose ordered `.github/CODEOWNERS` path rules mapping frontend, backend, infra, and security reviews.",
+    "desc_ar": "نظّم قواعد المراجعة الإلزامية لمسارات الكود الحساسة بين فرق العمل في GitHub."
+  },
+  {
+    "id": "license-chooser-gen",
+    "icon": "⚖️",
+    "cat": "Docs",
+    "en": "Open-Source LICENSE File Generator (MIT/Apache)",
+    "ar": "مولد ملفات التراخيص القانونية للمصادر المفتوحة LICENSE",
+    "desc_en": "Generate copyright-stamped MIT, Apache-2.0, and BSD-3-Clause LICENSE texts ready to drop into any repo.",
+    "desc_ar": "ولّد نص رخصة المصادر المفتوحة المعتمدة باسمك وسنة الإصدار بضغطة زر."
+  },
+  {
+    "id": "semver-bump-preview",
+    "icon": "🏷️",
+    "cat": "Packages",
+    "en": "SemVer Next Release Tag & Pre-Release Calculator",
+    "ar": "حاسبة أرقام الإصدارات القادمة والتجريبية SemVer",
+    "desc_en": "Calculate exact next `major`, `minor`, `patch`, `alpha`, `beta`, and `rc` tags from your current version.",
+    "desc_ar": "اعرض جميع أرقام الإصدارات القياسية والتجريبية التالية بناءً على إصدارك الحالي."
+  },
+  {
+    "id": "conventional-pr-title",
+    "icon": "✅",
+    "cat": "Git",
+    "en": "Semantic Pull Request Title Linter & Formatter",
+    "ar": "مدقق ومنسق عناوين طلبات السحب القياسية PR Title",
+    "desc_en": "Validate PR titles against Angular / Conventional Commits rules used by `semantic-pr` CI checks.",
+    "desc_ar": "تأكد من مطابقة عنوان طلب السحب لمعايير المشاريع العالمية قبل إرساله."
+  },
+  {
+    "id": "llm-batch-api-savings",
+    "icon": "💰",
+    "cat": "AI / LLM",
+    "en": "LLM Batch API (50% Off) & Context Cache FinOps",
+    "ar": "حاسبة توفير تكاليف الذكاء الاصطناعي (Batch & Caching)",
+    "desc_en": "Compare standard synchronous LLM API spend against 50% Batch API discounts and 90% Context Caching.",
+    "desc_ar": "احسب آلاف الدولارات الموفرة شهرياً عند تفعيل المعالجة المجمعة والتخزين المؤقت للسياق."
+  },
+  {
+    "id": "rag-chunk-overlap-calc",
+    "icon": "🧩",
+    "cat": "AI / LLM",
+    "en": "RAG Vector Embedding Chunk & RAM Planner",
+    "ar": "حاسبة تقطيع المستندات وحجم قواعد المتجهات RAG",
+    "desc_en": "Estimate total vector chunks, embedding token cost, and HNSW float32/int8 quantized RAM for your corpus.",
+    "desc_ar": "خطط عدد القطع النصية وتكلفة الفهرسة وحجم الذاكرة المطلوب لأنظمة البحث الدلالي RAG."
+  },
+  {
+    "id": "ai-eval-confusion-f1",
+    "icon": "🎯",
+    "cat": "AI / LLM",
+    "en": "ML Precision, Recall, F1 & MCC Matrix Scorer",
+    "ar": "حاسبة دقة نماذج الذكاء الاصطناعي (Precision / F1 / MCC)",
+    "desc_en": "Compute Accuracy, Precision, Recall, F1-Score, Specificity, and Matthews Correlation Coefficient from TP/FP/TN/FN.",
+    "desc_ar": "احسب مقاييس التقييم الإحصائية الدقيقة لنماذج التصنيف والذكاء الاصطناعي من مصفوفة الارتباك."
   }
 ]

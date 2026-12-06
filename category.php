@@ -29,13 +29,13 @@ $desc = $isAr ? "تصفح {$cnt} أداة برمجية فورية في قسم {$
         <div class="brand-icon">📁</div>
         <div>
           <h1><?= htmlspecialchars($title) ?></h1>
-          <p><?= $isAr ? 'استوديو الـ 100 أداة للمبرمجين · المهندس محمود بك النمر' : 'ElNeMeR 100-Tool Workbench · Eng. Mahmoud Bek ElNemer' ?></p>
+          <p><?= $isAr ? 'استوديو الـ 150 أداة للمبرمجين · المهندس محمود بك النمر' : 'ElNeMeR 150-Tool Workbench · Eng. Mahmoud Bek ElNemer' ?></p>
         </div>
       </a>
       <div class="nav-btns">
         <a href="category.php?cat=<?= urlencode($reqCat) ?>&lang=<?= $isAr ? 'en' : 'ar' ?>" class="btn">🌐 <?= $isAr ? 'English' : 'العربية' ?></a>
         <a href="readme-studio.php?lang=<?= $lang ?>" class="btn">🌟 <?= $isAr ? 'مصمم GitHub' : 'GitHub Studio' ?></a>
-        <a href="index.php?lang=<?= $lang ?>" class="btn btn-primary">⚡ <?= $isAr ? 'كل الـ 100 أداة' : 'All 100 Tools' ?></a>
+        <a href="index.php?lang=<?= $lang ?>" class="btn btn-primary">⚡ <?= $isAr ? 'كل الـ 150 أداة' : 'All 150 Tools' ?></a>
       </div>
     </div>
   </header>

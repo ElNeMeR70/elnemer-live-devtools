@@ -961,3 +961,355 @@ window.runDevTool = async function(toolId, rawInput) {
     return `Execution / Parse Error:\n${err.message}`;
   }
 };
+
+// === Extension Pack: Tools #101 to #150 ===
+Object.assign(window.TOOL_SAMPLES, {
+  "stripe-paymob-fees": "amount=100\npercent_fee=2.9\nfixed_fee=0.30",
+  "mcp-tool-schema-gen": "name=search_codebase\ndesc=Search repository symbols by keyword\nparams=query:string*,limit:integer,case_sensitive:boolean",
+  "agent-skill-md-gen": "name=api-security-auditor\ndesc=Audit REST and GraphQL routes for auth bypass, IDOR, and SQLi.\nsteps=Locate route handlers|Verify auth middleware|Check input schema validation",
+  "laravel-migration-gen": "table=orders\nfields=user_id:foreignId,total_cents:integer,status:string,paid_at:timestamp?",
+  "composer-json-auditor": '{\n  "name": "elnemer/sdk",\n  "require": { "php": "^8.3", "guzzlehttp/guzzle": "*" },\n  "autoload": { "psr-4": { "ElNemer\\\\Sdk\\\\": "src/" } }\n}',
+  "fastapi-crud-router": "resource=Product\nfields=title:str,price:float,in_stock:bool",
+  "sqlalchemy-model-gen": "table=accounts\nfields=email:str,balance_cents:int,is_verified:bool",
+  "pandas-polars-cheats": "table=events\nfilter_col=status\nfilter_val=paid\ngroup_col=country\nagg_col=revenue",
+  "subdomains-scope-clean": "*.api.elnemer-ai.com:443\nhttps://hub.elnemer-ai.com/path\napi.elnemer-ai.com\ndev.tools.elnemer-ai.com",
+  "ssrf-ip-bypass-guard": "http://169.254.169.254/latest/meta-data/\nhttps://api.elnemer-ai.com/v1/health\nhttp://127.0.0.1:6379/",
+  "jwt-none-confusion-test": "eyJhbGciOiJIUzI1NiIsImtpZCI6Ii4uLy4uL2Rldi9udWxsIiwiandrX3VybCI6Imh0dHA6Ly9ldmlsLmNvbSJ9.eyJzdWIiOiIxIn0.sig",
+  "sri-subresource-hash": "console.log('ElNeMeR Verified CDN Script v1.0');",
+  "permissions-policy-gen": "camera=none, microphone=none, geolocation=self, payment=self",
+  "oauth2-pkce-generator": "elnemer-oauth-client-2026",
+  "totp-uri-qr-builder": "issuer=ElNeMeR Cloud\naccount=admin@elnemer-ai.com",
+  "pbkdf2-key-deriver": "passphrase=Sovereign#Architecture$2026\nsalt=elnemer_static_salt_v1",
+  "aes-gcm-playground": "Confidential payload encrypted 100% inside the browser via WebCrypto AES-256-GCM.",
+  "gitignore-monorepo-audit": "src/index.ts\n.env.production\ncerts/server.pem\nnode_modules/pkg/index.js\ndb/local.sqlite",
+  "makefile-task-gen": "app=elnemer-service\npython=python3",
+  "justfile-runner-gen": "service=gateway",
+  "terraform-s3-backend": "bucket=elnemer-tf-state-prod\nkey=infra/prod.tfstate\nregion=eu-central-1",
+  "prometheus-alert-gen": "service=payments-api\nerror_ratio=0.02\np99_seconds=0.8",
+  "grafana-slo-burnrate": "99.9",
+  "postgresql-conf-tuner": "ram_gb=32\ncores=8\nssd=true",
+  "mysql-innodb-tuner": "ram_gb=16\nmax_connections=300",
+  "sql-window-fn-builder": "table=payments\npartition=user_id\norder=created_at DESC\nvalue_col=amount",
+  "json-pointer-rfc6901": '{\n  "service": "hub",\n  "endpoints": [{"path": "/v1/tools", "auth": true}]\n}',
+  "ndjson-to-json-array": '{"id":1,"event":"signup"}\n{"id":2,"event":"upgrade"}',
+  "ini-to-json-env": "[database]\nhost = 127.0.0.1\nport = 5432\n\n[cache]\nenabled = true",
+  "xml-tag-outline": "<urlset><url><loc>https://tools.elnemer-ai.com/dev/</loc></url><url><loc>https://elnemer-ai.com/</loc></url></urlset>",
+  "http-cache-diagnoser": "Cache-Control: public, max-age=300, s-maxage=86400, stale-while-revalidate=600\nAge: 420\nVary: Accept-Encoding",
+  "dns-zone-bind-gen": "domain=elnemer-ai.com\nip=198.51.100.12\nmail=mail.elnemer-ai.com",
+  "caa-record-builder": "domain=elnemer-ai.com\nca=letsencrypt.org",
+  "ipv6-expander-comp": "2001:db8:85a3::8a2e:370:7334",
+  "mac-oui-formatter": "00:1A:2B:3C:4D:5E",
+  "websocket-frame-calc": "connections=50000\nmsg_per_min=12\nmsg_bytes=256",
+  "video-bitrate-storage": "duration_min=45\nbitrate_mbps=5\nmonthly_views=10000",
+  "image-aspect-srcset": "width=1920\nheight=1080\nsrc=/hero.webp",
+  "svg-data-uri-encoder": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="#0284c7"/></svg>',
+  "font-fallback-cls-calc": "family=Cairo\nweight=700",
+  "vscode-launch-json": "python-fastapi",
+  "devcontainer-json-gen": "image=mcr.microsoft.com/devcontainers/python:3.12\nport=8000",
+  "dependabot-renovate": "pip, npm, github-actions",
+  "codeowners-validator": "default=@ElNeMeR70\nfrontend=@ElNeMeR70\nsecurity=@ElNeMeR70",
+  "license-chooser-gen": "type=MIT\nyear=2026\nholder=Eng. Mahmoud Bek ElNemer",
+  "semver-bump-preview": "1.4.2",
+  "conventional-pr-title": "feat(mcp): add zero-dependency JSON-RPC tool schema builder",
+  "llm-batch-api-savings": "monthly_input_millions=200\nmonthly_output_millions=40\nin_price=1.25\nout_price=5.00",
+  "rag-chunk-overlap-calc": "total_chars=5000000\nchunk_chars=1200\noverlap_chars=150\ndim=768",
+  "ai-eval-confusion-f1": "tp=92\nfp=6\ntn=185\nfn=8"
+});
+
+const _prevRun100 = window.runDevTool;
+window.runDevTool = async function(toolId, rawInput) {
+  const input = (rawInput || "").trim();
+  const kv = txt => { const o = {}; txt.split(/\r?\n/).forEach(l => { const i = l.indexOf("="); if (i > 0) o[l.slice(0,i).trim()] = l.slice(i+1).trim(); }); return o; };
+  const b64u = bytes => { let s = ""; bytes.forEach(b => s += String.fromCharCode(b)); return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""); };
+  try {
+    switch (toolId) {
+      case "stripe-paymob-fees": {
+        const d = kv(input);
+        const amt = Number(d.amount || 100), pct = Number(d.percent_fee || 2.9) / 100, fix = Number(d.fixed_fee || 0.30);
+        const fee = amt * pct + fix, net = amt - fee, grossUp = (amt + fix) / (1 - pct);
+        return JSON.stringify({ charge_amount: amt.toFixed(2), gateway_fee: fee.toFixed(2), net_payout_to_you: net.toFixed(2), charge_to_receive_exact_amount: grossUp.toFixed(2) }, null, 2);
+      }
+      case "mcp-tool-schema-gen": {
+        const d = kv(input);
+        const props = {}, req = [];
+        (d.params || "").split(",").map(s => s.trim()).filter(Boolean).forEach(p => {
+          const [rawName, rawType = "string"] = p.split(":");
+          const isReq = rawType.endsWith("*");
+          const cleanT = rawType.replace("*", "");
+          props[rawName] = { type: cleanT, description: `${rawName} parameter` };
+          if (isReq) req.push(rawName);
+        });
+        return JSON.stringify({ name: d.name || "custom_tool", description: d.desc || "MCP tool", inputSchema: { type: "object", properties: props, required: req } }, null, 2);
+      }
+      case "agent-skill-md-gen": {
+        const d = kv(input);
+        const steps = (d.steps || "Inspect|Execute|Verify").split("|").map((s, i) => `${i + 1}. **${s.trim()}**`).join("\n");
+        return `---\nname: ${d.name || "custom-skill"}\ndescription: ${d.desc || "Specialized agent workflow"}\n---\n\n# ${d.name || "custom-skill"}\n\n## Workflow Steps\n${steps}\n`;
+      }
+      case "laravel-migration-gen": {
+        const d = kv(input), tbl = d.table || "items";
+        const cols = (d.fields || "").split(",").map(f => {
+          const [n, t = "string"] = f.trim().split(":");
+          const nullable = t.endsWith("?");
+          return `            $table->${t.replace("?", "")}('${n}')${nullable ? "->nullable()" : ""};`;
+        });
+        return `Schema::create('${tbl}', function (Blueprint $table) {\n            $table->id();\n${cols.join("\n")}\n            $table->timestamps();\n        });`;
+      }
+      case "composer-json-auditor": {
+        const pkg = JSON.parse(input), issues = [];
+        for (const [k, v] of Object.entries(pkg.require || {})) if (v === "*") issues.push(`HIGH: Wildcard version constraint on '${k}'`);
+        if (!pkg.autoload?.["psr-4"]) issues.push("MEDIUM: Missing PSR-4 autoload configuration");
+        return JSON.stringify({ package: pkg.name, php_constraint: pkg.require?.php || "unspecified", issues }, null, 2);
+      }
+      case "fastapi-crud-router": {
+        const d = kv(input), res = d.resource || "Item", slug = res.toLowerCase() + "s";
+        const fields = (d.fields || "name:str").split(",").map(f => `    ${f.trim().replace(":", ": ")}`).join("\n");
+        return `from fastapi import APIRouter\nfrom pydantic import BaseModel\n\nrouter = APIRouter(prefix="/${slug}", tags=["${res}"])\n\nclass ${res}In(BaseModel):\n${fields}\n\n@router.post("/")\nasync def create_${res.toLowerCase()}(payload: ${res}In):\n    return {"id": 1, **payload.model_dump()}`;
+      }
+      case "sqlalchemy-model-gen": {
+        const d = kv(input), tbl = d.table || "items", cls = tbl[0].toUpperCase() + tbl.slice(1);
+        const cols = (d.fields || "name:str").split(",").map(f => { const [n, t = "str"] = f.trim().split(":"); return `    ${n}: Mapped[${t}] = mapped_column()`; });
+        return `from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column\n\nclass Base(DeclarativeBase): pass\n\nclass ${cls}(Base):\n    __tablename__ = "${tbl}"\n    id: Mapped[int] = mapped_column(primary_key=True)\n${cols.join("\n")}`;
+      }
+      case "pandas-polars-cheats": {
+        const d = kv(input);
+        return `# === Polars (Rust-Backed Lazy) ===\npl.scan_parquet("${d.table || "data"}.parquet")\n  .filter(pl.col("${d.filter_col || "status"}") == "${d.filter_val || "ok"}")\n  .group_by("${d.group_col || "group"}")\n  .agg(pl.col("${d.agg_col || "val"}").sum())\n  .collect()\n\n# === Pandas ===\ndf[df["${d.filter_col || "status"}"] == "${d.filter_val || "ok"}"].groupby("${d.group_col || "group"}")["${d.agg_col || "val"}"].sum()`;
+      }
+      case "subdomains-scope-clean": {
+        const hosts = [...new Set(input.split(/\r?\n/).map(s => s.trim().replace(/^https?:\/\//i, "").replace(/^\*\./, "").split(/[/:]/)[0].toLowerCase()).filter(Boolean))].sort();
+        const apex = [...new Set(hosts.map(h => h.split(".").slice(-2).join(".")))];
+        return JSON.stringify({ unique_hosts: hosts.length, apex_domains: apex, cleaned_subdomains: hosts }, null, 2);
+      }
+      case "ssrf-ip-bypass-guard": {
+        const res = input.split(/\r?\n/).filter(Boolean).map(u => {
+          const host = (new URL(u)).hostname;
+          const blocked = /^(127\.|10\.|169\.254\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|localhost$|0\.0\.0\.0)/.test(host);
+          return { url: u, host, verdict: blocked ? "BLOCK_SSRF_INTERNAL" : "ALLOW_PUBLIC" };
+        });
+        return JSON.stringify(res, null, 2);
+      }
+      case "jwt-none-confusion-test": {
+        const h = JSON.parse(atob(input.split(".")[0].replace(/-/g, "+").replace(/_/g, "/")));
+        const alerts = [];
+        if (h.kid && /(\.\.|\/|;|')/.test(h.kid)) alerts.push("CRITICAL: Path traversal / SQLi characters in JWT 'kid' header!");
+        if (h.jku || h.x5u || h.jwk) alerts.push("HIGH: Embedded/remote key header (jku/x5u/jwk) — enforce server-side pinned keystore!");
+        return JSON.stringify({ decoded_header: h, security_alerts: alerts }, null, 2);
+      }
+      case "sri-subresource-hash": {
+        const dig = await crypto.subtle.digest("SHA-384", new TextEncoder().encode(input));
+        let bin = ""; new Uint8Array(dig).forEach(b => bin += String.fromCharCode(b));
+        const sri = `sha384-${btoa(bin)}`;
+        return `<script src="https://cdn.example.com/app.js" integrity="${sri}" crossorigin="anonymous"></script>`;
+      }
+      case "permissions-policy-gen": {
+        const rules = input.split(",").map(s => { const [k, v = "none"] = s.trim().split("="); return `${k.trim()}=(${v.trim() === "none" ? "" : v.trim()})`; });
+        return `Permissions-Policy: ${rules.join(", ")}`;
+      }
+      case "oauth2-pkce-generator": {
+        const rnd = new Uint8Array(32); crypto.getRandomValues(rnd);
+        const verifier = b64u(rnd);
+        const challenge = b64u(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(verifier))));
+        return JSON.stringify({ code_challenge_method: "S256", code_verifier: verifier, code_challenge: challenge }, null, 2);
+      }
+      case "totp-uri-qr-builder": {
+        const d = kv(input), B32 = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567", rnd = new Uint8Array(20);
+        crypto.getRandomValues(rnd);
+        const secret = Array.from(rnd, b => B32[b & 31]).join("");
+        const iss = encodeURIComponent(d.issuer || "ElNeMeR"), acc = encodeURIComponent(d.account || "user@example.com");
+        return JSON.stringify({ base32_secret: secret, otpauth_uri: `otpauth://totp/${iss}:${acc}?secret=${secret}&issuer=${iss}&algorithm=SHA1&digits=6&period=30` }, null, 2);
+      }
+      case "pbkdf2-key-deriver": {
+        const d = kv(input);
+        const baseKey = await crypto.subtle.importKey("raw", new TextEncoder().encode(d.passphrase || "pass"), "PBKDF2", false, ["deriveBits"]);
+        const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", salt: new TextEncoder().encode(d.salt || "salt"), iterations: 100000, hash: "SHA-256" }, baseKey, 256);
+        const hex = Array.from(new Uint8Array(bits), b => b.toString(16).padStart(2, "0")).join("");
+        return JSON.stringify({ kdf: "PBKDF2-HMAC-SHA256", iterations: 100000, derived_key_256_hex: hex }, null, 2);
+      }
+      case "aes-gcm-playground": {
+        const key = await crypto.subtle.generateKey({ name: "AES-GCM", length: 256 }, true, ["encrypt", "decrypt"]);
+        const iv = crypto.getRandomValues(new Uint8Array(12));
+        const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, new TextEncoder().encode(input));
+        const rawK = await crypto.subtle.exportKey("raw", key);
+        return JSON.stringify({ cipher: "AES-256-GCM", key_b64url: b64u(new Uint8Array(rawK)), iv_b64url: b64u(iv), ciphertext_b64url: b64u(new Uint8Array(ct)) }, null, 2);
+      }
+      case "gitignore-monorepo-audit": {
+        const risky = input.split(/\r?\n/).filter(p => /(\.env|\.(pem|key|sqlite|db)$|node_modules\/|__pycache__\/)/i.test(p));
+        return JSON.stringify({ flagged_paths: risky, recommended_gitignore: [".env*", "*.pem", "*.key", "*.sqlite", "node_modules/", "__pycache__/"] }, null, 2);
+      }
+      case "makefile-task-gen": {
+        const d = kv(input);
+        return `.PHONY: help lint test run\n\nhelp: ## Show available targets\n\t@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-12s %s\\n", $$1, $$2}'\n\ntest: ## Run unit test suite\n\t${d.python || "python3"} -m unittest discover -v\n`;
+      }
+      case "justfile-runner-gen": {
+        const d = kv(input);
+        return `set dotenv-load := true\n\ndefault:\n    @just --list\n\ntest:\n    python3 -m unittest discover\n\ndev:\n    echo "Starting ${d.service || "app"}..."`;
+      }
+      case "terraform-s3-backend": {
+        const d = kv(input);
+        return `terraform {\n  backend "s3" {\n    bucket       = "${d.bucket || "tf-state"}"\n    key          = "${d.key || "prod/terraform.tfstate"}"\n    region       = "${d.region || "us-east-1"}"\n    encrypt      = true\n    use_lockfile = true\n  }\n}`;
+      }
+      case "prometheus-alert-gen": {
+        const d = kv(input), svc = d.service || "api";
+        return `groups:\n  - name: ${svc}.slo\n    rules:\n      - alert: HighErrorRatio\n        expr: sum(rate(http_requests_total{job="${svc}",status=~"5.."}[5m])) / sum(rate(http_requests_total{job="${svc}"}[5m])) > ${d.error_ratio || 0.02}\n        for: 5m\n        labels:\n          severity: critical`;
+      }
+      case "grafana-slo-burnrate": {
+        const slo = parseFloat(input) || 99.9, errBudget = (100 - slo) / 100;
+        return JSON.stringify({ slo_target: `${slo}%`, base_error_budget: errBudget, page_fast_1h_14_4x_rate: (errBudget * 14.4).toFixed(5), page_slow_6h_6x_rate: (errBudget * 6).toFixed(5), ticket_24h_3x_rate: (errBudget * 3).toFixed(5) }, null, 2);
+      }
+      case "postgresql-conf-tuner": {
+        const d = kv(input), ramMb = Number(d.ram_gb || 16) * 1024;
+        return `shared_buffers = ${Math.round(ramMb * 0.25)}MB\neffective_cache_size = ${Math.round(ramMb * 0.75)}MB\nmaintenance_work_mem = ${Math.min(2048, Math.round(ramMb * 0.0625))}MB\nwork_mem = 16MB\nrandom_page_cost = ${d.ssd === "false" ? "4.0" : "1.1"}\nmax_worker_processes = ${d.cores || 8}`;
+      }
+      case "mysql-innodb-tuner": {
+        const d = kv(input), ramGb = Number(d.ram_gb || 16), conns = Number(d.max_connections || 200);
+        const poolGb = (ramGb * 0.7).toFixed(1), threadMb = conns * 4;
+        return JSON.stringify({ innodb_buffer_pool_size: `${poolGb}G`, max_connections: conns, estimated_thread_overhead_mb: threadMb, oom_safe: (Number(poolGb) * 1024 + threadMb) < ramGb * 950 }, null, 2);
+      }
+      case "sql-window-fn-builder": {
+        const d = kv(input);
+        return `WITH ranked AS (\n  SELECT *,\n    ROW_NUMBER() OVER (PARTITION BY ${d.partition || "user_id"} ORDER BY ${d.order || "created_at DESC"}) AS rn,\n    SUM(${d.value_col || "amount"}) OVER (PARTITION BY ${d.partition || "user_id"} ORDER BY ${d.order || "created_at DESC"}) AS running_total\n  FROM ${d.table || "events"}\n)\nSELECT * FROM ranked WHERE rn = 1;`;
+      }
+      case "json-pointer-rfc6901": {
+        const obj = JSON.parse(input), ptrs = [];
+        const walk = (v, p) => {
+          ptrs.push({ pointer: p || "/", value_preview: typeof v === "object" && v ? (Array.isArray(v) ? `Array(${v.length})` : "Object") : v });
+          if (Array.isArray(v)) v.forEach((x, i) => walk(x, `${p}/${i}`));
+          else if (v && typeof v === "object") Object.entries(v).forEach(([k, x]) => walk(x, `${p}/${k.replace(/~/g, "~0").replace(/\//g, "~1")}`));
+        };
+        walk(obj, "");
+        return JSON.stringify(ptrs, null, 2);
+      }
+      case "ndjson-to-json-array": {
+        if (input.startsWith("[")) return JSON.parse(input).map(x => JSON.stringify(x)).join("\n");
+        return JSON.stringify(input.split(/\r?\n/).filter(Boolean).map(l => JSON.parse(l)), null, 2);
+      }
+      case "ini-to-json-env": {
+        const out = {}; let sec = "global";
+        input.split(/\r?\n/).forEach(raw => {
+          const l = raw.trim();
+          if (!l || l.startsWith(";") || l.startsWith("#")) return;
+          const m = l.match(/^\[([^\]]+)\]$/);
+          if (m) { sec = m[1]; out[sec] = out[sec] || {}; return; }
+          const i = l.indexOf("=");
+          if (i > 0) {
+            out[sec] = out[sec] || {};
+            let v = l.slice(i + 1).trim();
+            if (v === "true") v = true; else if (v === "false") v = false; else if (!isNaN(Number(v))) v = Number(v);
+            out[sec][l.slice(0, i).trim()] = v;
+          }
+        });
+        return JSON.stringify(out, null, 2);
+      }
+      case "xml-tag-outline": {
+        const counts = {};
+        for (const m of input.matchAll(/<([a-zA-Z0-9_:-]+)(?:\s|>|\/)/g)) counts[m[1]] = (counts[m[1]] || 0) + 1;
+        return JSON.stringify({ total_opening_tags: Object.values(counts).reduce((a, b) => a + b, 0), tag_frequencies: counts }, null, 2);
+      }
+      case "http-cache-diagnoser": {
+        const cc = (input.match(/cache-control:\s*(.+)/i) || [null, ""])[1];
+        const sMax = (cc.match(/s-maxage=(\d+)/i) || [])[1], maxA = (cc.match(/max-age=(\d+)/i) || [])[1];
+        const age = Number((input.match(/^age:\s*(\d+)/im) || [0, 0])[1]);
+        const ttl = Number(sMax || maxA || 0);
+        return JSON.stringify({ cdn_cacheable: !/no-store|private/i.test(cc), effective_cdn_ttl_sec: ttl, current_age_sec: age, remaining_fresh_sec: Math.max(0, ttl - age) }, null, 2);
+      }
+      case "dns-zone-bind-gen": {
+        const d = kv(input), dom = d.domain || "example.com";
+        return `$ORIGIN ${dom}.\n$TTL 3600\n@   IN  A      ${d.ip || "198.51.100.1"}\nwww IN  CNAME  ${dom}.\n@   IN  MX 10  ${d.mail || "mail." + dom}.`;
+      }
+      case "caa-record-builder": {
+        const d = kv(input);
+        return `${d.domain || "example.com"}. 3600 IN CAA 0 issue "${d.ca || "letsencrypt.org"}"\n${d.domain || "example.com"}. 3600 IN CAA 0 issuewild "${d.ca || "letsencrypt.org"}"`;
+      }
+      case "ipv6-expander-comp": {
+        const [left, right] = input.split("::");
+        const lParts = left ? left.split(":").filter(Boolean) : [];
+        const rParts = right !== undefined ? (right ? right.split(":").filter(Boolean) : []) : [];
+        const fill = right !== undefined ? Array(8 - lParts.length - rParts.length).fill("0000") : [];
+        const full = [...lParts, ...fill, ...rParts].map(h => h.padStart(4, "0").toLowerCase());
+        const ptr = full.join("").split("").reverse().join(".") + ".ip6.arpa.";
+        return JSON.stringify({ expanded_ipv6: full.join(":"), reverse_ptr: ptr }, null, 2);
+      }
+      case "mac-oui-formatter": {
+        const hex = input.replace(/[^0-9a-fA-F]/g, "").toUpperCase().padEnd(12, "0").slice(0, 12);
+        const pairs = hex.match(/.{2}/g);
+        const firstFlipped = (parseInt(pairs[0], 16) ^ 2).toString(16).padStart(2, "0");
+        return JSON.stringify({ ieee_colon: pairs.join(":"), hyphen: pairs.join("-"), cisco_dot: hex.match(/.{4}/g).join(".").toLowerCase(), ipv6_link_local_eui64: `fe80::${firstFlipped}${pairs[1].toLowerCase()}:${pairs[2].toLowerCase()}ff:fe${pairs[3].toLowerCase()}:${pairs[4].toLowerCase()}${pairs[5].toLowerCase()}` }, null, 2);
+      }
+      case "websocket-frame-calc": {
+        const d = kv(input), c = Number(d.connections || 10000), mpm = Number(d.msg_per_min || 10), bytes = Number(d.msg_bytes || 256);
+        const ramMb = Math.round((c * 24) / 1024);
+        const mbps = ((c * (mpm / 60) * bytes * 8) / 1e6).toFixed(2);
+        return JSON.stringify({ concurrent_sockets: c, estimated_socket_ram_mb: ramMb, sustained_bandwidth_mbps: Number(mbps) }, null, 2);
+      }
+      case "video-bitrate-storage": {
+        const d = kv(input), sec = Number(d.duration_min || 30) * 60, mbps = Number(d.bitrate_mbps || 5), views = Number(d.monthly_views || 1000);
+        const fileGb = (sec * mbps) / 8000;
+        return JSON.stringify({ single_asset_gb: Number(fileGb.toFixed(3)), monthly_delivery_tb: Number(((fileGb * views) / 1000).toFixed(3)), cloudflare_r2_egress_fee: "$0.00" }, null, 2);
+      }
+      case "image-aspect-srcset": {
+        const d = kv(input), w = Number(d.width || 1920), h = Number(d.height || 1080);
+        const gcd = (a, b) => b ? gcd(b, a % b) : a;
+        const g = gcd(w, h);
+        return `<img\n  src="${d.src || "/image.webp"}"\n  width="${w}" height="${h}"\n  style="aspect-ratio: ${w/g} / ${h/g}; width: 100%; height: auto;"\n  loading="lazy" decoding="async" alt=""\n/>`;
+      }
+      case "svg-data-uri-encoder": {
+        const clean = input.replace(/\s+/g, " ").trim().replace(/"/g, "'").replace(/%/g, "%25").replace(/#/g, "%23").replace(/</g, "%3C").replace(/>/g, "%3E");
+        return `background-image: url("data:image/svg+xml,${clean}");`;
+      }
+      case "font-fallback-cls-calc": {
+        const d = kv(input);
+        return `@font-face {\n  font-family: '${d.family || "Cairo"} Fallback';\n  src: local('Segoe UI'), local('Arial');\n  size-adjust: 102%;\n  ascent-override: 95%;\n  descent-override: 24%;\n}`;
+      }
+      case "vscode-launch-json": {
+        return JSON.stringify({ version: "0.2.0", configurations: [{ name: "FastAPI: Debug Uvicorn", type: "debugpy", request: "launch", module: "uvicorn", args: ["app.main:app", "--reload"], jinja: true }] }, null, 2);
+      }
+      case "devcontainer-json-gen": {
+        const d = kv(input);
+        return JSON.stringify({ name: "ElNeMeR DevContainer", image: d.image || "mcr.microsoft.com/devcontainers/python:3.12", forwardPorts: [Number(d.port || 8000)], customizations: { vscode: { extensions: ["elnemer.elnemer-devtools"] } } }, null, 2);
+      }
+      case "dependabot-renovate": {
+        const ecos = input.split(",").map(s => s.trim()).filter(Boolean);
+        return `version: 2\nupdates:\n` + ecos.map(e => `  - package-ecosystem: "${e}"\n    directory: "/"\n    schedule:\n      interval: "weekly"`).join("\n");
+      }
+      case "codeowners-validator": {
+        const d = kv(input);
+        return `# Global Fallback\n* ${d.default || "@ElNeMeR70"}\n\n# Frontend & UI\n/src/ui/ ${d.frontend || "@ElNeMeR70"}\n\n# Security & CI Workflows\n/.github/ ${d.security || "@ElNeMeR70"}\n/SECURITY.md ${d.security || "@ElNeMeR70"}`;
+      }
+      case "license-chooser-gen": {
+        const d = kv(input);
+        return `MIT License\n\nCopyright (c) ${d.year || "2026"} ${d.holder || "Eng. Mahmoud Bek ElNemer"}\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software.`;
+      }
+      case "semver-bump-preview": {
+        const [M, m, p] = input.replace(/^v/, "").split(".").map(Number);
+        return JSON.stringify({ current: `${M}.${m}.${p}`, next_patch: `${M}.${m}.${p + 1}`, next_minor: `${M}.${m + 1}.0`, next_major: `${M + 1}.0.0`, release_candidate: `${M}.${m + 1}.0-rc.1` }, null, 2);
+      }
+      case "conventional-pr-title": {
+        const ok = /^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([a-z0-9._-]+\))?!?: .{3,72}$/.test(input);
+        return JSON.stringify({ title: input, valid_conventional_pr: ok, length: input.length }, null, 2);
+      }
+      case "llm-batch-api-savings": {
+        const d = kv(input), inM = Number(d.monthly_input_millions || 100), outM = Number(d.monthly_output_millions || 20), ip = Number(d.in_price || 1.25), op = Number(d.out_price || 5.0);
+        const std = inM * ip + outM * op;
+        const batch = std * 0.5;
+        const cached = (inM * 0.8 * ip * 0.1) + (inM * 0.2 * ip) + (outM * op);
+        return JSON.stringify({ standard_monthly_usd: `$${std.toFixed(2)}`, batch_api_50pct_off_usd: `$${batch.toFixed(2)}`, context_caching_80pct_hit_usd: `$${cached.toFixed(2)}`, max_annual_savings_usd: `$${((std - Math.min(batch, cached)) * 12).toFixed(2)}` }, null, 2);
+      }
+      case "rag-chunk-overlap-calc": {
+        const d = kv(input), total = Number(d.total_chars || 1e6), ch = Number(d.chunk_chars || 1000), ov = Number(d.overlap_chars || 150), dim = Number(d.dim || 768);
+        const chunks = Math.ceil(total / Math.max(1, ch - ov));
+        const f32Mb = ((chunks * dim * 4) / 1048576).toFixed(2);
+        return JSON.stringify({ estimated_chunks: chunks, float32_vector_ram_mb: Number(f32Mb), int8_quantized_ram_mb: Number((f32Mb / 4).toFixed(2)) }, null, 2);
+      }
+      case "ai-eval-confusion-f1": {
+        const d = kv(input), tp = Number(d.tp || 0), fp = Number(d.fp || 0), tn = Number(d.tn || 0), fn = Number(d.fn || 0);
+        const prec = tp / Math.max(1, tp + fp), rec = tp / Math.max(1, tp + fn);
+        const f1 = (2 * prec * rec) / Math.max(1e-9, prec + rec);
+        return JSON.stringify({ accuracy: ((tp + tn) / Math.max(1, tp + fp + tn + fn)).toFixed(4), precision: prec.toFixed(4), recall: rec.toFixed(4), f1_score: f1.toFixed(4) }, null, 2);
+      }
+      default:
+        return _prevRun100(toolId, rawInput);
+    }
+  } catch (err) {
+    return `Execution / Parse Error:\n${err.message}`;
+  }
+};

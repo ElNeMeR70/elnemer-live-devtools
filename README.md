@@ -1,3 +1,3 @@
-# elnemer-live-devtools (100 Instant Browser DevTools + GitHub Profile Studio)
+# elnemer-live-devtools (150 Instant Browser DevTools + MCP & GitHub Studios)
 
-> 100 zero-latency, 100% client-side developer utilities + Visual GitHub Profile SVG Architect live at **[https://tools.elnemer-ai.com/dev/](https://tools.elnemer-ai.com/dev/)**.
+> 150 zero-latency, 100% client-side developer utilities + Visual MCP Server Builder + GitHub Profile SVG Studio live at **[https://tools.elnemer-ai.com/dev/](https://tools.elnemer-ai.com/dev/)**.

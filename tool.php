@@ -75,14 +75,14 @@ $kwList = [
         <div class="brand-icon"><?= $current['icon'] ?></div>
         <div>
           <h1><?= htmlspecialchars($title) ?></h1>
-          <p><?= $isAr ? 'استوديو النمر لأدوات المبرمجين (100 أداة) · تنفيذ محلي فوري' : 'ElNeMeR 100-Tool Studio · Instant Local Execution' ?></p>
+          <p><?= $isAr ? 'استوديو النمر لأدوات المبرمجين (150 أداة) · تنفيذ محلي فوري' : 'ElNeMeR 150-Tool Studio · Instant Local Execution' ?></p>
         </div>
       </a>
       <div class="nav-btns">
         <a href="tool.php?id=<?= urlencode($current['id']) ?>&lang=<?= $isAr ? 'en' : 'ar' ?>" class="btn">🌐 <?= $isAr ? 'English' : 'العربية' ?></a>
         <a href="readme-studio.php?lang=<?= $lang ?>" class="btn">🌟 <?= $isAr ? "مصمم بروفايل GitHub" : "GitHub README Studio" ?></a>
         <a href="category.php?cat=<?= urlencode($current['cat']) ?>&lang=<?= $lang ?>" class="btn">📁 <?= htmlspecialchars($current['cat']) ?></a>
-        <a href="index.php?lang=<?= $lang ?>" class="btn">⚡ <?= $isAr ? 'كل الأدوات (100)' : 'All DevTools (100)' ?></a>
+        <a href="index.php?lang=<?= $lang ?>" class="btn">⚡ <?= $isAr ? 'كل الأدوات (150)' : 'All DevTools (150)' ?></a>
         <a href="https://tools.elnemer-ai.com/" class="btn">🏠 <?= $isAr ? 'الرئيسية (2,805+)' : 'Main Hub' ?></a>
       </div>
     </div>
@@ -158,7 +158,7 @@ $kwList = [
 
     <!-- Related & Internal SEO Links -->
     <section style="margin-top:2rem;">
-      <h3 style="font-size:1.25rem; font-weight:800; margin-bottom:1rem;"><?= $isAr ? '🔗 أدوات برمجية تفاعلية أخرى من الـ 100 أداة' : '🔗 Explore All 100 Live Interactive Developer Tools' ?></h3>
+      <h3 style="font-size:1.25rem; font-weight:800; margin-bottom:1rem;"><?= $isAr ? '🔗 أدوات برمجية تفاعلية أخرى من الـ 150 أداة' : '🔗 Explore All 150 Live Interactive Developer Tools' ?></h3>
       <div class="grid">
         <?php foreach ($tools as $other): if ($other['id'] === $current['id']) continue; ?>
           <a class="card" href="tool.php?id=<?= urlencode($other['id']) ?>&lang=<?= $lang ?>" style="padding:1rem;">
