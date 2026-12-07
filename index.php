@@ -33,6 +33,10 @@ $cats = array_values(array_unique(array_map(function($t) { return $t['cat']; }, 
       </a>
       <div class="nav-btns">
         <a href="?lang=<?= $isAr ? 'en' : 'ar' ?>" class="btn">🌐 <?= $isAr ? 'English' : 'العربية' ?></a>
+        <a href="radar.php?lang=<?= $lang ?>" class="btn btn-primary">🛡️ <?= $isAr ? "رادار المواقع" : "Site Radar" ?></a>
+        <a href="ai-rules.php?lang=<?= $lang ?>" class="btn">🤖 AI Rules</a>
+        <a href="arena.php?lang=<?= $lang ?>" class="btn">🎮 Arena</a>
+        <a href="status.php?lang=<?= $lang ?>" class="btn">📡 Status</a>
         <a href="sql-studio.php?lang=<?= $lang ?>" class="btn btn-primary">🗄️ <?= $isAr ? "مصمم SQL" : "SQL Studio" ?></a>
         <a href="api-lab.php?lang=<?= $lang ?>" class="btn btn-primary">🚀 <?= $isAr ? "مختبر API" : "API Lab" ?></a>
         <a href="mcp-builder.php?lang=<?= $lang ?>" class="btn btn-primary">🔌 <?= $isAr ? "باني MCP" : "MCP Studio" ?></a>
@@ -59,6 +63,30 @@ $cats = array_values(array_unique(array_map(function($t) { return $t['cat']; }, 
         <?php endforeach; ?>
       </div>
     </section>
+
+    
+    <div class="grid" style="margin-bottom:1.5rem;">
+      <a class="card" href="radar.php?lang=<?= $lang ?>" style="border-color:#7dd3fc; background:linear-gradient(135deg,#fff,#f0f9ff);">
+        <div class="card-top"><div class="card-icon">🛡️</div><span class="card-cat">NEW · Live Scanner</span></div>
+        <h3><?= $isAr ? 'رادار فحص أمان وسرعة المواقع + شارة التوثيق' : 'Live Website Security & SEO Radar + Badge' ?></h3>
+        <p><?= $isAr ? 'افحص أي دومين في 3 ثوانٍ واحصل على شارة رسمية لموقعك.' : 'Scan HTTP headers, TTFB, SPF/DMARC & get a verified SVG badge.' ?></p>
+      </a>
+      <a class="card" href="ai-rules.php?lang=<?= $lang ?>" style="border-color:#7dd3fc; background:linear-gradient(135deg,#fff,#f0f9ff);">
+        <div class="card-top"><div class="card-icon">🤖</div><span class="card-cat">NEW · 80 Stacks</span></div>
+        <h3><?= $isAr ? 'مكتبة قواعد وكلاء الذكاء الاصطناعي (.cursorrules)' : '80 AI Coding Rulesets (Cursor & Claude)' ?></h3>
+        <p><?= $isAr ? '80 ملف قواعد هندسية جاهز للنسخ أو التثبيت بـ npx.' : 'Copy-paste or npx-install surgical rules for 80 tech stacks.' ?></p>
+      </a>
+      <a class="card" href="arena.php?lang=<?= $lang ?>" style="border-color:#7dd3fc; background:linear-gradient(135deg,#fff,#f0f9ff);">
+        <div class="card-top"><div class="card-icon">🎮</div><span class="card-cat">NEW · 30 Levels</span></div>
+        <h3><?= $isAr ? 'ساحة تحديات SQL و Regex والأمن + شهادة SVG' : '30-Level SQL, Regex & Cyber Arena' ?></h3>
+        <p><?= $isAr ? 'حل 30 تحدياً عملياً بالمتصفح واكسب شهادة إنجاز باسمك.' : 'Solve hands-on security & SQL challenges and download your certificate.' ?></p>
+      </a>
+      <a class="card" href="cheatsheets.php?lang=<?= $lang ?>">
+        <div class="card-top"><div class="card-icon">📚</div><span class="card-cat">50 Guides</span></div>
+        <h3><?= $isAr ? '50 ورقة غش برمجية + 50 مقارنة معمارية' : '50 Cheat Sheets & 50 X-vs-Y Guides' ?></h3>
+        <p><?= $isAr ? 'أهم الأوامر والمقارنات الهندسية المهيأة للسيو والنسخ السريع.' : '100 quick-reference sheets & production trade-off matrices.' ?></p>
+      </a>
+    </div>
 
     <!-- Top AdSense Banner -->
     <div class="ad-box">

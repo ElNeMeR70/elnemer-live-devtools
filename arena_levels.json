@@ -1,0 +1,534 @@
+[
+  {
+    "id": 1,
+    "track": "SQL",
+    "xp": 100,
+    "en": "Index-Friendly Equality Filter",
+    "ar": "فلترة سريعة متوافقة مع الفهارس",
+    "task_en": "Write a SQL query selecting `id, email` (avoid SELECT *) from `users` where `status = 'active'` limited to 10 rows.",
+    "task_ar": "اكتب استعلام SQL يجلب العمودين id, email فقط من جدول users بشرط status = 'active' مع تحديد LIMIT 10.",
+    "starter": "SELECT * FROM users;",
+    "must": [
+      "select",
+      "id",
+      "email",
+      "from users",
+      "where",
+      "status",
+      "'active'",
+      "limit 10"
+    ],
+    "forbid": [
+      "select *"
+    ]
+  },
+  {
+    "id": 2,
+    "track": "SQL",
+    "xp": 100,
+    "en": "Zero-Lock Concurrent Index",
+    "ar": "إنشاء فهرس بدون قفل الجدول",
+    "task_en": "Create an index concurrently named `idx_orders_user` on `orders(user_id)` so production writes are not blocked.",
+    "task_ar": "أنشئ فهرساً باسم idx_orders_user على جدول orders(user_id) باستخدام CONCURRENTLY لمنع قفل الكتابة.",
+    "starter": "CREATE INDEX idx_orders_user ON orders(user_id);",
+    "must": [
+      "create index concurrently",
+      "idx_orders_user",
+      "on orders",
+      "user_id"
+    ],
+    "forbid": []
+  },
+  {
+    "id": 3,
+    "track": "SQL",
+    "xp": 100,
+    "en": "Keyset Cursor Pagination",
+    "ar": "التصفح السريع بدون OFFSET",
+    "task_en": "Replace slow OFFSET pagination: query `events` where `id > 5000` ordered by `id ASC` with `LIMIT 20`.",
+    "task_ar": "استبدل OFFSET البطيء باستعلام على جدول events بشرط id > 5000 مرتباً تصاعدياً id ASC مع LIMIT 20.",
+    "starter": "SELECT id FROM events OFFSET 5000 LIMIT 20;",
+    "must": [
+      "where",
+      "id > 5000",
+      "order by id",
+      "limit 20"
+    ],
+    "forbid": [
+      "offset"
+    ]
+  },
+  {
+    "id": 4,
+    "track": "SQL",
+    "xp": 100,
+    "en": "Deduplicate Rows with ROW_NUMBER()",
+    "ar": "إزالة التكرار بدالة ROW_NUMBER()",
+    "task_en": "Use `ROW_NUMBER() OVER (PARTITION BY email ORDER BY id DESC)` to rank duplicate user records.",
+    "task_ar": "استخدم دالة النافذة ROW_NUMBER() OVER (PARTITION BY email ORDER BY id DESC) لترقيم السجلات المكررة.",
+    "starter": "SELECT id, email FROM users;",
+    "must": [
+      "row_number()",
+      "over",
+      "partition by email",
+      "order by id desc"
+    ],
+    "forbid": []
+  },
+  {
+    "id": 5,
+    "track": "SQL",
+    "xp": 100,
+    "en": "Safe Upsert (ON CONFLICT)",
+    "ar": "الإدراج أو التحديث الذري الآمن",
+    "task_en": "Write a PostgreSQL `INSERT INTO kv(k, v)` that handles `ON CONFLICT (k) DO UPDATE SET v = EXCLUDED.v`.",
+    "task_ar": "اكتب جملة INSERT INTO kv(k, v) تعالج التعارض عبر ON CONFLICT (k) DO UPDATE SET v = EXCLUDED.v.",
+    "starter": "INSERT INTO kv(k, v) VALUES ('a', '1');",
+    "must": [
+      "insert into kv",
+      "on conflict",
+      "do update set",
+      "excluded.v"
+    ],
+    "forbid": []
+  },
+  {
+    "id": 6,
+    "track": "SQL",
+    "xp": 100,
+    "en": "Aggregate Filter with HAVING",
+    "ar": "فلترة المجاميع بشرط HAVING",
+    "task_en": "Group `payments` by `user_id` and return users `HAVING COUNT(*) >= 5`.",
+    "task_ar": "جمّع جدول payments حسب user_id وأعد المستخدمين الذين لديهم 5 دفعات أو أكثر عبر HAVING COUNT(*) >= 5.",
+    "starter": "SELECT user_id, COUNT(*) FROM payments GROUP BY user_id;",
+    "must": [
+      "group by user_id",
+      "having",
+      "count(*)",
+      "5"
+    ],
+    "forbid": []
+  },
+  {
+    "id": 7,
+    "track": "SQL",
+    "xp": 100,
+    "en": "NULL-Safe Coalesce Total",
+    "ar": "معالجة القيم الفارغة بـ COALESCE",
+    "task_en": "Compute `COALESCE(SUM(amount), 0)` from `invoices` so empty result sets return `0` instead of `NULL`.",
+    "task_ar": "استخدم COALESCE(SUM(amount), 0) على جدول invoices لإرجاع صفر بدلاً من NULL.",
+    "starter": "SELECT SUM(amount) FROM invoices;",
+    "must": [
+      "coalesce(",
+      "sum(amount)",
+      "0)",
+      "from invoices"
+    ],
+    "forbid": []
+  },
+  {
+    "id": 8,
+    "track": "SQL",
+    "xp": 100,
+    "en": "Multi-Tenant RLS Policy",
+    "ar": "سياسة عزل بيانات المستأجرين RLS",
+    "task_en": "Enable Row-Level Security on `projects` using `ALTER TABLE projects ENABLE ROW LEVEL SECURITY`.",
+    "task_ar": "فعّل حماية مستوى الصفوف على جدول projects بالأمر ALTER TABLE projects ENABLE ROW LEVEL SECURITY.",
+    "starter": "ALTER TABLE projects;",
+    "must": [
+      "alter table projects",
+      "enable row level security"
+    ],
+    "forbid": []
+  },
+  {
+    "id": 9,
+    "track": "SQL",
+    "xp": 100,
+    "en": "Prevent Unbounded DELETE",
+    "ar": "حماية جدول الجلسات من الحذف الشامل",
+    "task_en": "Delete expired rows from `sessions` safely using `WHERE expires_at < NOW()`.",
+    "task_ar": "احذف الجلسات المنتهية فقط من جدول sessions بإضافة شرط WHERE expires_at < NOW().",
+    "starter": "DELETE FROM sessions;",
+    "must": [
+      "delete from sessions",
+      "where",
+      "expires_at",
+      "now()"
+    ],
+    "forbid": []
+  },
+  {
+    "id": 10,
+    "track": "SQL",
+    "xp": 100,
+    "en": "CTE Analytical Pipeline",
+    "ar": "تنظيم الاستعلام عبر WITH CTE",
+    "task_en": "Refactor using a Common Table Expression starting with `WITH paid_orders AS (SELECT ...)`.",
+    "task_ar": "اكتب استعلاماً منظماً يبدأ بـ WITH paid_orders AS متبوعاً بجملة SELECT.",
+    "starter": "SELECT * FROM orders WHERE paid = true;",
+    "must": [
+      "with paid_orders as",
+      "select",
+      "from paid_orders"
+    ],
+    "forbid": []
+  },
+  {
+    "id": 11,
+    "track": "Regex",
+    "xp": 100,
+    "en": "Match Semantic Version (v1.2.3)",
+    "ar": "مطابقة رقم الإصدار القياسي SemVer",
+    "task_en": "Write a regex pattern matching `v1.2.3` and `v10.0.42` (anchored `^v\\d+\\.\\d+\\.\\d+$`).",
+    "task_ar": "اكتب تعبير Regex يطابق صيغة الإصدارات مثل v1.2.3 من البداية للنهاية.",
+    "starter": "^v",
+    "test_match": [
+      "v1.2.3",
+      "v10.0.42"
+    ],
+    "test_reject": [
+      "1.2.3",
+      "v1.2",
+      "v1.2.x"
+    ]
+  },
+  {
+    "id": 12,
+    "track": "Regex",
+    "xp": 100,
+    "en": "Validate E.164 International Phone",
+    "ar": "التحقق من أرقام الهواتف الدولية E.164",
+    "task_en": "Match international numbers starting with `+` followed by 8 to 15 digits (`^\\+[1-9]\\d{7,14}$`).",
+    "task_ar": "اكتب Regex يطابق أرقام الهواتف الدولية التي تبدأ بـ + يليها من 8 إلى 15 رقماً.",
+    "starter": "^\\+",
+    "test_match": [
+      "+201507559911",
+      "+14155552671"
+    ],
+    "test_reject": [
+      "01507559911",
+      "+0123",
+      "+12345"
+    ]
+  },
+  {
+    "id": 13,
+    "track": "Regex",
+    "xp": 100,
+    "en": "Match 6-Digit CSS Hex Color",
+    "ar": "مطابقة أكواد الألوان السداسية HEX",
+    "task_en": "Match 6-character hex colors like `#0284C7` and `#0f172a` (`^#[0-9a-fA-F]{6}$`).",
+    "task_ar": "اكتب Regex يطابق أكواد الألوان المكونة من # و6 خانات عشرية سداسية.",
+    "starter": "^#",
+    "test_match": [
+      "#0284C7",
+      "#0f172a"
+    ],
+    "test_reject": [
+      "#fff",
+      "0284C7",
+      "#12345G"
+    ]
+  },
+  {
+    "id": 14,
+    "track": "Regex",
+    "xp": 100,
+    "en": "Match UUIDv7 Identifier",
+    "ar": "مطابقة المعرفات الزمنية UUIDv7",
+    "task_en": "Match canonical UUIDv7 strings where the 3rd group starts with `7`.",
+    "task_ar": "اكتب Regex يطابق معرفات UUIDv7 القياسية التي تبدأ مجموعتها الثالثة بالرقم 7.",
+    "starter": "^[0-9a-f]{8}-",
+    "test_match": [
+      "018f4a90-1234-7abc-8def-0123456789ab"
+    ],
+    "test_reject": [
+      "018f4a90-1234-4abc-8def-0123456789ab",
+      "not-a-uuid"
+    ]
+  },
+  {
+    "id": 15,
+    "track": "Regex",
+    "xp": 100,
+    "en": "Detect Arabic Script Characters",
+    "ar": "اكتشاف الحروف العربية في النص",
+    "task_en": "Write a regex matching strings containing at least one Arabic Unicode letter (`[\\u0600-\\u06FF]`).",
+    "task_ar": "اكتب Regex يتحقق من وجود حرف عربي واحد على الأقل في النص.",
+    "starter": "[\\u0600-",
+    "test_match": [
+      "محمود",
+      "Hello النمر"
+    ],
+    "test_reject": [
+      "Hello 123",
+      "Only Latin"
+    ]
+  },
+  {
+    "id": 16,
+    "track": "Regex",
+    "xp": 100,
+    "en": "Match SHA-256 Lowercase Hex Digest",
+    "ar": "مطابقة بصمات التشفير SHA-256",
+    "task_en": "Match exact 64-character lowercase hexadecimal SHA-256 hashes (`^[0-9a-f]{64}$`).",
+    "task_ar": "اكتب Regex يطابق بصمة SHA-256 المكونة من 64 خانة سداسية عشرية صغيرة.",
+    "starter": "^[0-9a-f]",
+    "test_match": [
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ],
+    "test_reject": [
+      "e3b0c442",
+      "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    ]
+  },
+  {
+    "id": 17,
+    "track": "Regex",
+    "xp": 100,
+    "en": "Validate URL Slug (kebab-case)",
+    "ar": "التحقق من الروابط الصديقة للسيو Slug",
+    "task_en": "Match clean lowercase kebab-case slugs like `json-to-types` (`^[a-z0-9]+(-[a-z0-9]+)*$`).",
+    "task_ar": "اكتب Regex يطابق الروابط النصية النظيفة المفصولة بشرطة بدون شرطات في البداية أو النهاية.",
+    "starter": "^[a-z0-9]+",
+    "test_match": [
+      "json-to-types",
+      "devtools250"
+    ],
+    "test_reject": [
+      "-bad-start",
+      "Upper-Case",
+      "two--dashes"
+    ]
+  },
+  {
+    "id": 18,
+    "track": "Regex",
+    "xp": 100,
+    "en": "Match ISO-8601 Date (YYYY-MM-DD)",
+    "ar": "مطابقة صيغة التاريخ القياسية ISO",
+    "task_en": "Match dates formatted `YYYY-MM-DD` with valid month `01-12` (`^\\d{4}-(0[1-9]|1[0-2])-\\d{2}$`).",
+    "task_ar": "اكتب Regex يطابق التواريخ بصيغة YYYY-MM-DD مع التحقق من الشهر 01 إلى 12.",
+    "starter": "^\\d{4}-",
+    "test_match": [
+      "2026-12-07",
+      "2025-01-19"
+    ],
+    "test_reject": [
+      "2026-13-01",
+      "2026-00-10",
+      "07-12-2026"
+    ]
+  },
+  {
+    "id": 19,
+    "track": "Regex",
+    "xp": 100,
+    "en": "Match Conventional Commit Header",
+    "ar": "مطابقة عناوين التعديلات القياسية Git",
+    "task_en": "Match `feat: ...` or `fix(api): ...` Conventional Commit subjects.",
+    "task_ar": "اكتب Regex يطابق رسائل Git القياسية مثل feat: أو fix(auth):.",
+    "starter": "^(feat|fix)",
+    "test_match": [
+      "feat: add radar",
+      "fix(auth): verify exp"
+    ],
+    "test_reject": [
+      "added radar",
+      "FEAT: caps"
+    ]
+  },
+  {
+    "id": 20,
+    "track": "Regex",
+    "xp": 100,
+    "en": "Block Private Loopback & 10.x IPv4",
+    "ar": "رصد عناوين الشبكة الداخلية SSRF",
+    "task_en": "Match `127.0.0.1` or `10.x.x.x` addresses (`^(127\\.0\\.0\\.1|10\\.\\d+\\.\\d+\\.\\d+)$`).",
+    "task_ar": "اكتب Regex يرصد عنوان 127.0.0.1 وأي عنوان يبدأ بـ 10. لمنع ثغرات SSRF.",
+    "starter": "^(127",
+    "test_match": [
+      "127.0.0.1",
+      "10.24.0.5"
+    ],
+    "test_reject": [
+      "8.8.8.8",
+      "110.1.1.1"
+    ]
+  },
+  {
+    "id": 21,
+    "track": "CyberSec",
+    "xp": 100,
+    "en": "Fix SQL Injection with Parameterized Query",
+    "ar": "إصلاح ثغرة حقن SQL بالمعاملات الآمنة",
+    "task_en": "Replace string interpolation `f\"SELECT * FROM users WHERE email = '{email}'\"` with parameterized `?` placeholder `(email,)`.",
+    "task_ar": "أصلح ثغرة حقن SQL باستبدال دمج النص بعلامة الاستفهام ? وتمرير المتغير كمعامل مستقل.",
+    "starter": "cur.execute(f\"SELECT id FROM users WHERE email = '{email}'\")",
+    "must": [
+      "cur.execute(",
+      "where email = ?",
+      "(email,)"
+    ],
+    "forbid": [
+      "f\"",
+      "f'",
+      "{email}"
+    ]
+  },
+  {
+    "id": 22,
+    "track": "CyberSec",
+    "xp": 100,
+    "en": "Eliminate DOM XSS (innerHTML -> textContent)",
+    "ar": "إغلاق ثغرة XSS في المتصفح",
+    "task_en": "Patch `el.innerHTML = userBio` to assign plain text safely via `el.textContent = userBio`.",
+    "task_ar": "أغلق ثغرة XSS باستبدال innerHTML الخطرة بالخاصية الآمنة textContent.",
+    "starter": "el.innerHTML = userBio;",
+    "must": [
+      "el.textcontent",
+      "userbio"
+    ],
+    "forbid": [
+      "innerhtml"
+    ]
+  },
+  {
+    "id": 23,
+    "track": "CyberSec",
+    "xp": 100,
+    "en": "Reject JWT alg:none Signature Bypass",
+    "ar": "منع تجاوز توقيع JWT بخوارزمية none",
+    "task_en": "Enforce explicit algorithm allowlist `algorithms=['HS256']` in `jwt.decode(token, key, algorithms=['HS256'])`.",
+    "task_ar": "حدد قائمة الخوارزميات المسموحة صراحة algorithms=['HS256'] داخل دالة فك التشفير.",
+    "starter": "jwt.decode(token, key)",
+    "must": [
+      "jwt.decode(",
+      "algorithms=",
+      "hs256"
+    ],
+    "forbid": [
+      "none",
+      "verify=false"
+    ]
+  },
+  {
+    "id": 24,
+    "track": "CyberSec",
+    "xp": 100,
+    "en": "Constant-Time Webhook HMAC Check",
+    "ar": "المقارنة الزمنية الثابتة للتوقيعات",
+    "task_en": "Replace timing-vulnerable `sig == expected` with `hmac.compare_digest(sig, expected)`.",
+    "task_ar": "استبدل المقارنة العادية == بالدالة المحمية ضد الهجمات الزمنية hmac.compare_digest(sig, expected).",
+    "starter": "return sig == expected",
+    "must": [
+      "hmac.compare_digest(",
+      "sig",
+      "expected"
+    ],
+    "forbid": [
+      "=="
+    ]
+  },
+  {
+    "id": 25,
+    "track": "CyberSec",
+    "xp": 100,
+    "en": "Harden Session Cookie Flags",
+    "ar": "تأمين كوكيز الجلسة ضد السرقة",
+    "task_en": "Set `HttpOnly; Secure; SameSite=Strict` on the `Set-Cookie` header.",
+    "task_ar": "أضف أعلام الحماية الثلاثة HttpOnly و Secure و SameSite=Strict لترويسة الكوكيز.",
+    "starter": "Set-Cookie: sid=abc123; Path=/",
+    "must": [
+      "httponly",
+      "secure",
+      "samesite=strict"
+    ],
+    "forbid": []
+  },
+  {
+    "id": 26,
+    "track": "CyberSec",
+    "xp": 100,
+    "en": "Fix CORS Wildcard + Credentials Vuln",
+    "ar": "إصلاح خطأ CORS الخطير مع بيانات الدخول",
+    "task_en": "Replace insecure `Access-Control-Allow-Origin: *` with explicit origin `https://app.elnemer-ai.com` and `Vary: Origin`.",
+    "task_ar": "استبدل النجمة * بالنطاق المحدد https://app.elnemer-ai.com مع إضافة ترويسة Vary: Origin.",
+    "starter": "Access-Control-Allow-Origin: *\nAccess-Control-Allow-Credentials: true",
+    "must": [
+      "access-control-allow-origin: https://app.elnemer-ai.com",
+      "vary: origin"
+    ],
+    "forbid": [
+      "*"
+    ]
+  },
+  {
+    "id": 27,
+    "track": "CyberSec",
+    "xp": 100,
+    "en": "Prevent Command Injection in subprocess",
+    "ar": "منع حقن أوامر النظام في بايثون",
+    "task_en": "Replace `subprocess.run(f'ping -c 1 {host}', shell=True)` with argument list `['ping', '-c', '1', host]` and no `shell=True`.",
+    "task_ar": "امنع حقن الأوامر بتمرير مصفوفة معاملات ['ping', '-c', '1', host] وإزالة shell=True.",
+    "starter": "subprocess.run(f'ping -c 1 {host}', shell=True)",
+    "must": [
+      "subprocess.run([",
+      "'ping'",
+      "host]"
+    ],
+    "forbid": [
+      "shell=true",
+      "f'"
+    ]
+  },
+  {
+    "id": 28,
+    "track": "CyberSec",
+    "xp": 100,
+    "en": "Drop Container Root Privileges",
+    "ar": "إلغاء صلاحية الجذر داخل حاويات Docker",
+    "task_en": "Pin image version `python:3.12-slim` and switch to non-root `USER appuser` before `CMD`.",
+    "task_ar": "ثبّت إصدار الصورة python:3.12-slim وأضف تعليمة USER appuser قبل تشغيل التطبيق.",
+    "starter": "FROM python:latest\nCMD [\"python\", \"app.py\"]",
+    "must": [
+      "from python:3.12-slim",
+      "user appuser"
+    ],
+    "forbid": [
+      ":latest"
+    ]
+  },
+  {
+    "id": 29,
+    "track": "CyberSec",
+    "xp": 100,
+    "en": "Fix IDOR Ownership Authorization",
+    "ar": "إغلاق ثغرة الوصول غير المصرح IDOR",
+    "task_en": "Scope invoice lookup by BOTH `id = :id AND user_id = :current_user_id`.",
+    "task_ar": "اربط جلب الفاتورة بمعرف المستخدم الحالي عبر إضافة AND user_id = :current_user_id.",
+    "starter": "SELECT * FROM invoices WHERE id = :id;",
+    "must": [
+      "where id = :id",
+      "and user_id = :current_user_id"
+    ],
+    "forbid": []
+  },
+  {
+    "id": 30,
+    "track": "CyberSec",
+    "xp": 100,
+    "en": "Safe YAML Deserialization",
+    "ar": "منع تنفيذ الأكواد عند قراءة YAML",
+    "task_en": "Replace arbitrary-code-executing `yaml.load(data)` with `yaml.safe_load(data)`.",
+    "task_ar": "استبدل الدالة الخطرة yaml.load بالدالة الآمنة yaml.safe_load لمنع تنفيذ أكواد خبيثة.",
+    "starter": "cfg = yaml.load(raw_yaml)",
+    "must": [
+      "yaml.safe_load(raw_yaml)"
+    ],
+    "forbid": [
+      "yaml.load("
+    ]
+  }
+]

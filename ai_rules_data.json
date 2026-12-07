@@ -1,0 +1,562 @@
+[
+  {
+    "slug": "nextjs-15-app-router",
+    "title": "Next.js 15 App Router & Server Actions",
+    "cat": "Frontend",
+    "focus": "Enforce RSC by default, 'use client' leaf boundaries, Zod server-action validation, and zero waterfalls.",
+    "content": "# Next.js 15 App Router & Server Actions — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\nEnforce RSC by default, 'use client' leaf boundaries, Zod server-action validation, and zero waterfalls.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  },
+  {
+    "slug": "react-19-typescript",
+    "title": "React 19 + TypeScript Strict",
+    "cat": "Frontend",
+    "focus": "Idiomatic React 19 actions, useOptimistic, strict props typing, zero unnecessary useEffect hooks.",
+    "content": "# React 19 + TypeScript Strict — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\nIdiomatic React 19 actions, useOptimistic, strict props typing, zero unnecessary useEffect hooks.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  },
+  {
+    "slug": "flutter-dart-3-clean",
+    "title": "Flutter 3.27 & Dart 3 Clean Architecture",
+    "cat": "Mobile",
+    "focus": "Sound null-safety, sealed state classes, RTL-safe directional widgets, const constructors, 60/120fps budget.",
+    "content": "# Flutter 3.27 & Dart 3 Clean Architecture — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\nSound null-safety, sealed state classes, RTL-safe directional widgets, const constructors, 60/120fps budget.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  },
+  {
+    "slug": "android-kotlin-compose",
+    "title": "Android Jetpack Compose & Coroutines",
+    "cat": "Mobile",
+    "focus": "Unidirectional state hoisting, StateFlow, Hilt DI, baseline profiles, zero main-thread I/O.",
+    "content": "# Android Jetpack Compose & Coroutines — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\nUnidirectional state hoisting, StateFlow, Hilt DI, baseline profiles, zero main-thread I/O.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  },
+  {
+    "slug": "ios-swift-6-swiftui",
+    "title": "iOS 18 Swift 6 Strict Concurrency & SwiftUI",
+    "cat": "Mobile",
+    "focus": "Actor isolation, Sendable models, @Observable view state, structured async/await tasks.",
+    "content": "# iOS 18 Swift 6 Strict Concurrency & SwiftUI — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\nActor isolation, Sendable models, @Observable view state, structured async/await tasks.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  },
+  {
+    "slug": "python-fastapi-async",
+    "title": "Python 3.12 FastAPI + Pydantic v2",
+    "cat": "Backend",
+    "focus": "Async SQLAlchemy 2.0 sessions, strict Pydantic v2 ConfigDict, RFC 9457 errors, dependency injection.",
+    "content": "# Python 3.12 FastAPI + Pydantic v2 — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\nAsync SQLAlchemy 2.0 sessions, strict Pydantic v2 ConfigDict, RFC 9457 errors, dependency injection.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  },
+  {
+    "slug": "django-5-ninja-orm",
+    "title": "Django 5 + QuerySet N+1 Prevention",
+    "cat": "Backend",
+    "focus": "Enforce select_related/prefetch_related, atomic transactions, custom managers, strict migrations.",
+    "content": "# Django 5 + QuerySet N+1 Prevention — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\nEnforce select_related/prefetch_related, atomic transactions, custom managers, strict migrations.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  },
+  {
+    "slug": "laravel-11-php-83",
+    "title": "Laravel 11 & PHP 8.3 Strict Readonly DTOs",
+    "cat": "Backend",
+    "focus": "declare(strict_types=1), readonly DTOs, FormRequest validation, queued jobs, zero raw SQLi.",
+    "content": "# Laravel 11 & PHP 8.3 Strict Readonly DTOs — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\ndeclare(strict_types=1), readonly DTOs, FormRequest validation, queued jobs, zero raw SQLi.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  },
+  {
+    "slug": "rust-tokio-axum",
+    "title": "Rust 2021 Axum + Tokio Zero-Unwrap",
+    "cat": "Systems",
+    "focus": "Forbid .unwrap() in handlers, thiserror/anyhow boundaries, tower timeouts, clippy::pedantic.",
+    "content": "# Rust 2021 Axum + Tokio Zero-Unwrap — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\nForbid .unwrap() in handlers, thiserror/anyhow boundaries, tower timeouts, clippy::pedantic.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  },
+  {
+    "slug": "go-123-microservices",
+    "title": "Go 1.23 Context-First High-Throughput APIs",
+    "cat": "Systems",
+    "focus": "Propagate context.Context, errors.Is/As wrapping, errgroup concurrency, zero goroutine leaks.",
+    "content": "# Go 1.23 Context-First High-Throughput APIs — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\nPropagate context.Context, errors.Is/As wrapping, errgroup concurrency, zero goroutine leaks.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  },
+  {
+    "slug": "cloudflare-workers-d1-r2",
+    "title": "Cloudflare Workers, D1, KV & Durable Objects",
+    "cat": "Cloud & Edge",
+    "focus": "Web Standards Request/Response, parameterized D1 prepared statements, ctx.waitUntil background tasks.",
+    "content": "# Cloudflare Workers, D1, KV & Durable Objects — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\nWeb Standards Request/Response, parameterized D1 prepared statements, ctx.waitUntil background tasks.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  },
+  {
+    "slug": "postgresql-17-dba",
+    "title": "PostgreSQL 17 Performance & Safe Migrations",
+    "cat": "Database",
+    "focus": "CREATE INDEX CONCURRENTLY, UUIDv7/BIGINT keys, RLS tenant isolation, zero locking DDL.",
+    "content": "# PostgreSQL 17 Performance & Safe Migrations — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\nCREATE INDEX CONCURRENTLY, UUIDv7/BIGINT keys, RLS tenant isolation, zero locking DDL.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  },
+  {
+    "slug": "prisma-drizzle-typescript",
+    "title": "Drizzle ORM & Prisma Type-Safe Queries",
+    "cat": "Database",
+    "focus": "Select explicit columns, cursor pagination over high OFFSET, transactional outbox writes.",
+    "content": "# Drizzle ORM & Prisma Type-Safe Queries — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\nSelect explicit columns, cursor pagination over high OFFSET, transactional outbox writes.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  },
+  {
+    "slug": "unity-6-urp-csharp",
+    "title": "Unity 6 C# & URP Zero-GC Gameplay",
+    "cat": "GameDev",
+    "focus": "Zero per-frame LINQ/allocations in Update(), cached component refs, SRP Batcher compatible shaders.",
+    "content": "# Unity 6 C# & URP Zero-GC Gameplay — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\nZero per-frame LINQ/allocations in Update(), cached component refs, SRP Batcher compatible shaders.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  },
+  {
+    "slug": "owasp-devsecops-sast",
+    "title": "OWASP Top 10 & Zero-Trust Security Guard",
+    "cat": "Security",
+    "focus": "Parameterized queries, SSRF private-IP blocklists, constant-time HMAC verification, strict CSP nonces.",
+    "content": "# OWASP Top 10 & Zero-Trust Security Guard — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\nParameterized queries, SSRF private-IP blocklists, constant-time HMAC verification, strict CSP nonces.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  },
+  {
+    "slug": "mcp-server-builder",
+    "title": "Model Context Protocol (MCP) Server Rules",
+    "cat": "AI & Agents",
+    "focus": "Deterministic JSON-RPC 2.0 stdio/SSE framing, narrow inputSchema descriptions, <350-token responses.",
+    "content": "# Model Context Protocol (MCP) Server Rules — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\nDeterministic JSON-RPC 2.0 stdio/SSE framing, narrow inputSchema descriptions, <350-token responses.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  },
+  {
+    "slug": "token-efficient-surgeon",
+    "title": "Karpathy Surgical Coding & Zero Token Burn",
+    "cat": "AI & Agents",
+    "focus": "Targeted symbol reads over blind file dumps, minimal diffs, Red-to-Green TDD, preserve KV-cache prefix.",
+    "content": "# Karpathy Surgical Coding & Zero Token Burn — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\nTargeted symbol reads over blind file dumps, minimal diffs, Red-to-Green TDD, preserve KV-cache prefix.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  },
+  {
+    "slug": "tailwindcss-v4-a11y",
+    "title": "Tailwind CSS v4, Light/Dark & WCAG AA",
+    "cat": "Frontend",
+    "focus": "Semantic HTML landmarks, logical ps-/pe-/ms-/me- RTL spacing, 4.5:1 contrast, keyboard focus rings.",
+    "content": "# Tailwind CSS v4, Light/Dark & WCAG AA — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\nSemantic HTML landmarks, logical ps-/pe-/ms-/me- RTL spacing, 4.5:1 contrast, keyboard focus rings.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  },
+  {
+    "slug": "docker-k8s-hardened",
+    "title": "Hardened Multi-Stage Docker & Kubernetes",
+    "cat": "DevOps",
+    "focus": "Pinned image digests, non-root USER 10001, readOnlyRootFilesystem, CPU/memory requests & probes.",
+    "content": "# Hardened Multi-Stage Docker & Kubernetes — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\nPinned image digests, non-root USER 10001, readOnlyRootFilesystem, CPU/memory requests & probes.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  },
+  {
+    "slug": "github-actions-cicd",
+    "title": "Least-Privilege GitHub Actions Workflows",
+    "cat": "DevOps",
+    "focus": "Explicit permissions: contents: read, SHA-pinned third-party actions, concurrency cancel-in-progress.",
+    "content": "# Least-Privilege GitHub Actions Workflows — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\nExplicit permissions: contents: read, SHA-pinned third-party actions, concurrency cancel-in-progress.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  },
+  {
+    "slug": "vue-3-nuxt-3-pinia",
+    "title": "Vue 3.5 `<script setup>` & Nuxt 3",
+    "cat": "Frontend",
+    "focus": "Typed defineProps/defineEmits, Pinia setup stores, SSR-safe composables, Nitro server routes.",
+    "content": "# Vue 3.5 `<script setup>` & Nuxt 3 — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\nTyped defineProps/defineEmits, Pinia setup stores, SSR-safe composables, Nitro server routes.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  },
+  {
+    "slug": "svelte-5-runes-kit",
+    "title": "Svelte 5 Runes ($state / $derived) & SvelteKit",
+    "cat": "Frontend",
+    "focus": "Pure Svelte 5 runes, progressive form actions, load function streaming, strict TypeScript.",
+    "content": "# Svelte 5 Runes ($state / $derived) & SvelteKit — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\nPure Svelte 5 runes, progressive form actions, load function streaming, strict TypeScript.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  },
+  {
+    "slug": "astro-5-content-islands",
+    "title": "Astro 5 Zero-JS Islands & Content Layer",
+    "cat": "Frontend",
+    "focus": "Static-first HTML, selective client:visible hydration, typed content collections, sub-second LCP.",
+    "content": "# Astro 5 Zero-JS Islands & Content Layer — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\nStatic-first HTML, selective client:visible hydration, typed content collections, sub-second LCP.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  },
+  {
+    "slug": "angular-19-signals",
+    "title": "Angular 19 Signals & Standalone Components",
+    "cat": "Frontend",
+    "focus": "OnPush change detection, signal()/computed() state, standalone imports, typed reactive forms.",
+    "content": "# Angular 19 Signals & Standalone Components — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\nOnPush change detection, signal()/computed() state, standalone imports, typed reactive forms.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  },
+  {
+    "slug": "nestjs-11-enterprise",
+    "title": "NestJS 11 Modular Clean Architecture",
+    "cat": "Backend",
+    "focus": "DTO validation pipes, guard-based RBAC, repository interfaces, OpenTelemetry request tracing.",
+    "content": "# NestJS 11 Modular Clean Architecture — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\nDTO validation pipes, guard-based RBAC, repository interfaces, OpenTelemetry request tracing.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  },
+  {
+    "slug": "hono-bun-edge-api",
+    "title": "Hono + Zod OpenAPI on Bun & Workers",
+    "cat": "Cloud & Edge",
+    "focus": "End-to-end Hono RPC types, @hono/zod-openapi validation, sub-millisecond middleware chains.",
+    "content": "# Hono + Zod OpenAPI on Bun & Workers — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\nEnd-to-end Hono RPC types, @hono/zod-openapi validation, sub-millisecond middleware chains.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  },
+  {
+    "slug": "trpc-v11-fullstack",
+    "title": "tRPC v11 + TanStack Query End-to-End",
+    "cat": "Backend",
+    "focus": "Protected procedure middlewares, Zod input/output contracts, optimistic cache invalidation.",
+    "content": "# tRPC v11 + TanStack Query End-to-End — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\nProtected procedure middlewares, Zod input/output contracts, optimistic cache invalidation.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  },
+  {
+    "slug": "graphql-yoga-pothos",
+    "title": "GraphQL Schema Design & DataLoader Shield",
+    "cat": "Backend",
+    "focus": "Mandatory DataLoader batching, max query depth = 6, complexity cost budget, Relay cursors.",
+    "content": "# GraphQL Schema Design & DataLoader Shield — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\nMandatory DataLoader batching, max query depth = 6, complexity cost budget, Relay cursors.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  },
+  {
+    "slug": "grpc-protobuf-v3",
+    "title": "gRPC & Protocol Buffers Backward-Compat",
+    "cat": "Backend",
+    "focus": "Never reuse field numbers, deadline propagation on every RPC, idempotent retry codes.",
+    "content": "# gRPC & Protocol Buffers Backward-Compat — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\nNever reuse field numbers, deadline propagation on every RPC, idempotent retry codes.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  },
+  {
+    "slug": "Cpp20-modern-raii",
+    "title": "Modern C++20/23 RAII & Sanitizers",
+    "cat": "Systems",
+    "focus": "std::unique_ptr/span/string_view, zero raw new/delete, ASan + UBSan clean builds.",
+    "content": "# Modern C++20/23 RAII & Sanitizers — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\nstd::unique_ptr/span/string_view, zero raw new/delete, ASan + UBSan clean builds.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  },
+  {
+    "slug": "csharp-dotnet-9-minimal",
+    "title": "C# 13 & .NET 9 Minimal APIs + Native AOT",
+    "cat": "Backend",
+    "focus": "TypedResults, CancellationToken on all async I/O, source-generated JSON for AOT.",
+    "content": "# C# 13 & .NET 9 Minimal APIs + Native AOT — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\nTypedResults, CancellationToken on all async I/O, source-generated JSON for AOT.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  },
+  {
+    "slug": "java-21-spring-virtual",
+    "title": "Java 21 Virtual Threads & Spring Boot 3.4",
+    "cat": "Backend",
+    "focus": "Immutable records, virtual-thread friendly non-pinned locks, ProblemDetail RFC 9457.",
+    "content": "# Java 21 Virtual Threads & Spring Boot 3.4 — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\nImmutable records, virtual-thread friendly non-pinned locks, ProblemDetail RFC 9457.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  },
+  {
+    "slug": "ruby-rails-8-solid",
+    "title": "Ruby on Rails 8 + Hotwire & Solid Queue",
+    "cat": "Backend",
+    "focus": "Turbo Frames/Streams, strong parameters, database-backed Solid Queue/Cache, RuboCop clean.",
+    "content": "# Ruby on Rails 8 + Hotwire & Solid Queue — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\nTurbo Frames/Streams, strong parameters, database-backed Solid Queue/Cache, RuboCop clean.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  },
+  {
+    "slug": "elixir-phoenix-liveview",
+    "title": "Elixir Phoenix LiveView & OTP Supervision",
+    "cat": "Backend",
+    "focus": "Let-it-crash OTP supervisors, LiveView streams for large lists, Ecto.Multi transactions.",
+    "content": "# Elixir Phoenix LiveView & OTP Supervision — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\nLet-it-crash OTP supervisors, LiveView streams for large lists, Ecto.Multi transactions.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  },
+  {
+    "slug": "zig-013-explicit-alloc",
+    "title": "Zig 0.13 Explicit Allocators & Comptime",
+    "cat": "Systems",
+    "focus": "Pass std.mem.Allocator explicitly, defer errdefer cleanup, test with std.testing.allocator.",
+    "content": "# Zig 0.13 Explicit Allocators & Comptime — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\nPass std.mem.Allocator explicitly, defer errdefer cleanup, test with std.testing.allocator.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  },
+  {
+    "slug": "wordpress-modern-plugin",
+    "title": "Hardened WordPress Plugin & REST Security",
+    "cat": "Backend",
+    "focus": "capabilities + wp_verify_nonce, $wpdb->prepare(), esc_html/esc_url output escaping.",
+    "content": "# Hardened WordPress Plugin & REST Security — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\ncapabilities + wp_verify_nonce, $wpdb->prepare(), esc_html/esc_url output escaping.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  },
+  {
+    "slug": "shopify-remix-polaris",
+    "title": "Shopify App Remix, GraphQL Admin & Webhooks",
+    "cat": "Cloud & Edge",
+    "focus": "HMAC webhook verification, GraphQL bulk operations, Polaris accessible merchant UI.",
+    "content": "# Shopify App Remix, GraphQL Admin & Webhooks — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\nHMAC webhook verification, GraphQL bulk operations, Polaris accessible merchant UI.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  },
+  {
+    "slug": "stripe-payments-idemp",
+    "title": "Stripe & Paymob Idempotent Billing Engine",
+    "cat": "Security",
+    "focus": "Integer minor-unit cents, Idempotency-Key on mutations, verified webhook state machine.",
+    "content": "# Stripe & Paymob Idempotent Billing Engine — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\nInteger minor-unit cents, Idempotency-Key on mutations, verified webhook state machine.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  },
+  {
+    "slug": "redis-caching-locks",
+    "title": "Redis 7 Caching, TTL Jitter & Lua Atomics",
+    "cat": "Database",
+    "focus": "Jittered TTLs against stampedes, bounded memory keys, atomic Lua compare-and-delete.",
+    "content": "# Redis 7 Caching, TTL Jitter & Lua Atomics — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\nJittered TTLs against stampedes, bounded memory keys, atomic Lua compare-and-delete.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  },
+  {
+    "slug": "clickhouse-analytics",
+    "title": "ClickHouse MergeTree & LowCardinality SQL",
+    "cat": "Database",
+    "focus": "Order primary tuple low-to-high cardinality, avoid point mutations, ZSTD compression.",
+    "content": "# ClickHouse MergeTree & LowCardinality SQL — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\nOrder primary tuple low-to-high cardinality, avoid point mutations, ZSTD compression.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  },
+  {
+    "slug": "duckdb-polars-analytics",
+    "title": "DuckDB + Polars Zero-Copy Data Pipelines",
+    "cat": "Data & AI",
+    "focus": "Lazy scan_parquet pushdown, vectorized expressions, zero Python row-by-row loops.",
+    "content": "# DuckDB + Polars Zero-Copy Data Pipelines — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\nLazy scan_parquet pushdown, vectorized expressions, zero Python row-by-row loops.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  },
+  {
+    "slug": "dbt-analytics-eng",
+    "title": "dbt Core Staging/Marts & Schema Contracts",
+    "cat": "Data & AI",
+    "focus": "1-to-1 stg_ views, incremental merge predicates, unique + not_null tests on all PKs.",
+    "content": "# dbt Core Staging/Marts & Schema Contracts — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\n1-to-1 stg_ views, incremental merge predicates, unique + not_null tests on all PKs.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  },
+  {
+    "slug": "apache-kafka-streams",
+    "title": "Kafka Producer/Consumer Exactly-Once Rules",
+    "cat": "Backend",
+    "focus": "acks=all, enable.idempotence=true, deterministic partition keys, dead-letter topics.",
+    "content": "# Kafka Producer/Consumer Exactly-Once Rules — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\nacks=all, enable.idempotence=true, deterministic partition keys, dead-letter topics.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  },
+  {
+    "slug": "terraform-opentofu-iac",
+    "title": "Terraform / OpenTofu Modular IaC Rules",
+    "cat": "DevOps",
+    "focus": "Pinned provider versions, remote encrypted state lockfile, zero hardcoded credentials.",
+    "content": "# Terraform / OpenTofu Modular IaC Rules — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\nPinned provider versions, remote encrypted state lockfile, zero hardcoded credentials.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  },
+  {
+    "slug": "aws-serverless-cdk",
+    "title": "AWS CDK TypeScript & Least-Privilege IAM",
+    "cat": "Cloud & Edge",
+    "focus": "Scoped IAM resource ARNs, ARM64 Graviton Lambdas, DLQs on async event sources.",
+    "content": "# AWS CDK TypeScript & Least-Privilege IAM — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\nScoped IAM resource ARNs, ARM64 Graviton Lambdas, DLQs on async event sources.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  },
+  {
+    "slug": "linux-bash-automation",
+    "title": "Defensive POSIX / Bash Scripting Rules",
+    "cat": "DevOps",
+    "focus": "set -Eeuo pipefail, quote all expansions, mktemp + trap cleanup, ShellCheck clean.",
+    "content": "# Defensive POSIX / Bash Scripting Rules — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\nset -Eeuo pipefail, quote all expansions, mktemp + trap cleanup, ShellCheck clean.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  },
+  {
+    "slug": "playwright-e2e-testing",
+    "title": "Playwright Resilient Role-Based E2E Tests",
+    "cat": "Testing",
+    "focus": "Use getByRole/getByLabel locators, web-first expect() auto-retrying, zero hard sleeps.",
+    "content": "# Playwright Resilient Role-Based E2E Tests — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\nUse getByRole/getByLabel locators, web-first expect() auto-retrying, zero hard sleeps.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  },
+  {
+    "slug": "vitest-jest-tdd",
+    "title": "Vitest & Jest Fast Deterministic Unit TDD",
+    "cat": "Testing",
+    "focus": "Arrange-Act-Assert clarity, fake timers over setTimeout, boundary & error-path assertions.",
+    "content": "# Vitest & Jest Fast Deterministic Unit TDD — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\nArrange-Act-Assert clarity, fake timers over setTimeout, boundary & error-path assertions.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  },
+  {
+    "slug": "pytest-clean-fixtures",
+    "title": "Python pytest Fixtures & Property Testing",
+    "cat": "Testing",
+    "focus": "Composable tmp_path fixtures, @pytest.mark.parametrize matrices, zero network calls in unit tests.",
+    "content": "# Python pytest Fixtures & Property Testing — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\nComposable tmp_path fixtures, @pytest.mark.parametrize matrices, zero network calls in unit tests.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  },
+  {
+    "slug": "rag-hybrid-retrieval",
+    "title": "Production Hybrid RAG (BM25 + Dense + RRF)",
+    "cat": "AI & Agents",
+    "focus": "Structure-aware chunking, Reciprocal Rank Fusion, inline source span citations, grounding checks.",
+    "content": "# Production Hybrid RAG (BM25 + Dense + RRF) — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\nStructure-aware chunking, Reciprocal Rank Fusion, inline source span citations, grounding checks.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  },
+  {
+    "slug": "llm-structured-evals",
+    "title": "LLM Evaluation Harnesses & Prompt Guard",
+    "cat": "AI & Agents",
+    "focus": "Strict JSON schemas, deterministic temperature=0 evals, adversarial prompt-injection test cases.",
+    "content": "# LLM Evaluation Harnesses & Prompt Guard — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\nStrict JSON schemas, deterministic temperature=0 evals, adversarial prompt-injection test cases.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  },
+  {
+    "slug": "multi-agent-orchestrator",
+    "title": "Multi-Agent File-Disjoint Swarm Rules",
+    "cat": "AI & Agents",
+    "focus": "Strict non-overlapping file ownership per worker, compact <400-token handoffs, DAG stages.",
+    "content": "# Multi-Agent File-Disjoint Swarm Rules — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\nStrict non-overlapping file ownership per worker, compact <400-token handoffs, DAG stages.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  },
+  {
+    "slug": "arabic-rtl-localization",
+    "title": "Arabic-First Bidirectional UI & NLP Rules",
+    "cat": "Frontend",
+    "focus": "CSS logical properties (inline-start/end), Cairo/IBM Plex Arabic typography, ICU pluralization.",
+    "content": "# Arabic-First Bidirectional UI & NLP Rules — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\nCSS logical properties (inline-start/end), Cairo/IBM Plex Arabic typography, ICU pluralization.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  },
+  {
+    "slug": "chrome-extension-mv3",
+    "title": "Chrome & Edge Manifest V3 Extension Rules",
+    "cat": "Frontend",
+    "focus": "Minimal host_permissions, ephemeral service worker state in chrome.storage, strict CSP.",
+    "content": "# Chrome & Edge Manifest V3 Extension Rules — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\nMinimal host_permissions, ephemeral service worker state in chrome.storage, strict CSP.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  },
+  {
+    "slug": "vscode-extension-api",
+    "title": "VS Code Extension Lazy Activation Rules",
+    "cat": "Frontend",
+    "focus": "Zero startup bloat, disposable subscriptions, CancellationToken support, Webview CSP nonces.",
+    "content": "# VS Code Extension Lazy Activation Rules — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\nZero startup bloat, disposable subscriptions, CancellationToken support, Webview CSP nonces.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  },
+  {
+    "slug": "electron-tauri-desktop",
+    "title": "Tauri v2 Rust + Web IPC Security Rules",
+    "cat": "Systems",
+    "focus": "contextIsolation, scoped capability ACLs, validated Rust command inputs, signed updates.",
+    "content": "# Tauri v2 Rust + Web IPC Security Rules — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\ncontextIsolation, scoped capability ACLs, validated Rust command inputs, signed updates.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  },
+  {
+    "slug": "godot-4-gdscript",
+    "title": "Godot 4.3 Typed GDScript Architecture",
+    "cat": "GameDev",
+    "focus": "Static type annotations (: int, -> void), signal-up / call-down node decoupling, object pooling.",
+    "content": "# Godot 4.3 Typed GDScript Architecture — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\nStatic type annotations (: int, -> void), signal-up / call-down node decoupling, object pooling.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  },
+  {
+    "slug": "webgl-threejs-shaders",
+    "title": "Three.js & WebGL Geometry/Shader Disposal",
+    "cat": "GameDev",
+    "focus": "Explicit geometry/material/texture .dispose(), InstancedMesh batching, mediump mobile shaders.",
+    "content": "# Three.js & WebGL Geometry/Shader Disposal — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\nExplicit geometry/material/texture .dispose(), InstancedMesh batching, mediump mobile shaders.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  },
+  {
+    "slug": "webrtc-realtime-media",
+    "title": "WebRTC Signaling, TURN & Adaptive Bitrate",
+    "cat": "Backend",
+    "focus": "Trickle ICE candidates, short-lived HMAC TURN credentials, graceful ICE restart recovery.",
+    "content": "# WebRTC Signaling, TURN & Adaptive Bitrate — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\nTrickle ICE candidates, short-lived HMAC TURN credentials, graceful ICE restart recovery.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  },
+  {
+    "slug": "oauth2-oidc-passkeys",
+    "title": "OAuth 2.1, PKCE S256 & WebAuthn Passkeys",
+    "cat": "Security",
+    "focus": "Mandatory PKCE S256, exact redirect_uri matching, short-lived access tokens, HttpOnly refresh.",
+    "content": "# OAuth 2.1, PKCE S256 & WebAuthn Passkeys — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\nMandatory PKCE S256, exact redirect_uri matching, short-lived access tokens, HttpOnly refresh.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  },
+  {
+    "slug": "bug-bounty-passive-recon",
+    "title": "Authorized Passive Recon & Report Rules",
+    "cat": "Security",
+    "focus": "Strictly respect scope & rate limits, zero destructive payloads, reproducible PoC + CVSS 3.1.",
+    "content": "# Authorized Passive Recon & Report Rules — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\nStrictly respect scope & rate limits, zero destructive payloads, reproducible PoC + CVSS 3.1.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  },
+  {
+    "slug": "openapi-31-api-design",
+    "title": "OpenAPI 3.1 Contract-First REST Governance",
+    "cat": "Backend",
+    "focus": "Unique operationIds, cursor pagination, RFC 9457 error schemas, backward-compatible evolution.",
+    "content": "# OpenAPI 3.1 Contract-First REST Governance — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\nUnique operationIds, cursor pagination, RFC 9457 error schemas, backward-compatible evolution.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  },
+  {
+    "slug": "monorepo-turborepo-pnpm",
+    "title": "pnpm Workspaces & Turborepo Cache Rules",
+    "cat": "DevOps",
+    "focus": "Strict workspace:* protocol, deterministic turbo.json inputs/outputs, boundary lint rules.",
+    "content": "# pnpm Workspaces & Turborepo Cache Rules — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\nStrict workspace:* protocol, deterministic turbo.json inputs/outputs, boundary lint rules.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  },
+  {
+    "slug": "nginx-caddy-edge-proxy",
+    "title": "Nginx & Caddy Reverse Proxy Hardening",
+    "cat": "DevOps",
+    "focus": "TLS 1.3, HSTS preload, upstream keepalive pools, rate-limiting zones, hidden server tokens.",
+    "content": "# Nginx & Caddy Reverse Proxy Hardening — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\nTLS 1.3, HSTS preload, upstream keepalive pools, rate-limiting zones, hidden server tokens.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  },
+  {
+    "slug": "sqlite-embedded-wal",
+    "title": "Embedded SQLite WAL & High-Speed Indexing",
+    "cat": "Database",
+    "focus": "PRAGMA journal_mode=WAL, busy_timeout=5000, IMMEDIATE write transactions, covering indexes.",
+    "content": "# Embedded SQLite WAL & High-Speed Indexing — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\nPRAGMA journal_mode=WAL, busy_timeout=5000, IMMEDIATE write transactions, covering indexes.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  },
+  {
+    "slug": "mongodb-schema-indexes",
+    "title": "MongoDB Aggregation & ESR Index Rules",
+    "cat": "Database",
+    "focus": "Equality-Sort-Range compound index rule, bounded document arrays, JSON Schema validation.",
+    "content": "# MongoDB Aggregation & ESR Index Rules — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\nEquality-Sort-Range compound index rule, bounded document arrays, JSON Schema validation.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  },
+  {
+    "slug": "supabase-postgres-rls",
+    "title": "Supabase Auth & Row-Level Security Rules",
+    "cat": "Database",
+    "focus": "Enable RLS on every public table, index auth.uid() policy columns, never expose service_role.",
+    "content": "# Supabase Auth & Row-Level Security Rules — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\nEnable RLS on every public table, index auth.uid() policy columns, never expose service_role.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  },
+  {
+    "slug": "firebase-firestore-sec",
+    "title": "Firebase Auth & Least-Privilege Firestore",
+    "cat": "Cloud & Edge",
+    "focus": "Deny-by-default rules, validate request.resource.data types & field allowlists, composite indexes.",
+    "content": "# Firebase Auth & Least-Privilege Firestore — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\nDeny-by-default rules, validate request.resource.data types & field allowlists, composite indexes.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  },
+  {
+    "slug": "expo-react-native-arch",
+    "title": "Expo SDK 52 & React Native New Architecture",
+    "cat": "Mobile",
+    "focus": "FlashList virtualization, Expo Router typed routes, Reanimated worklets on UI thread.",
+    "content": "# Expo SDK 52 & React Native New Architecture — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\nFlashList virtualization, Expo Router typed routes, Reanimated worklets on UI thread.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  },
+  {
+    "slug": "pandas-polars-perf",
+    "title": "Vectorized Python Data Science & Memory",
+    "cat": "Data & AI",
+    "focus": "Categorical/int32 downcast types, zero .iterrows(), Parquet Zstd intermediate checkpoints.",
+    "content": "# Vectorized Python Data Science & Memory — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\nCategorical/int32 downcast types, zero .iterrows(), Parquet Zstd intermediate checkpoints.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  },
+  {
+    "slug": "pytorch-training-repro",
+    "title": "PyTorch Reproducible Mixed-Precision ML",
+    "cat": "Data & AI",
+    "focus": "Deterministic seeds, torch.amp bfloat16, gradient clipping, NaN loss guards, checkpointing.",
+    "content": "# PyTorch Reproducible Mixed-Precision ML — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\nDeterministic seeds, torch.amp bfloat16, gradient clipping, NaN loss guards, checkpointing.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  },
+  {
+    "slug": "seo-core-web-vitals",
+    "title": "Technical SEO, JSON-LD & Core Web Vitals",
+    "cat": "Frontend",
+    "focus": "Canonical + hreflang pairs, WebApplication/FAQPage JSON-LD, LCP < 2.0s, CLS = 0.00, INP < 150ms.",
+    "content": "# Technical SEO, JSON-LD & Core Web Vitals — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\nCanonical + hreflang pairs, WebApplication/FAQPage JSON-LD, LCP < 2.0s, CLS = 0.00, INP < 150ms.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  },
+  {
+    "slug": "accessibility-wcag-22",
+    "title": "WCAG 2.2 AA Keyboard & Screen-Reader Rules",
+    "cat": "Frontend",
+    "focus": "Native button/a elements, visible :focus-visible, aria-live status announcements, >=44px targets.",
+    "content": "# WCAG 2.2 AA Keyboard & Screen-Reader Rules — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\nNative button/a elements, visible :focus-visible, aria-live status announcements, >=44px targets.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  },
+  {
+    "slug": "clean-git-commit-pr",
+    "title": "Atomic Git Commits & Surgical PR Hygiene",
+    "cat": "DevOps",
+    "focus": "Conventional Commits, single logical change per PR, self-reviewed diff, zero committed secrets.",
+    "content": "# Atomic Git Commits & Surgical PR Hygiene — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\nConventional Commits, single logical change per PR, self-reviewed diff, zero committed secrets.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  },
+  {
+    "slug": "cli-ux-posix-12factor",
+    "title": "12-Factor CLI UX (--json, NO_COLOR, Exit)",
+    "cat": "Systems",
+    "focus": "Support --help, --version, --json stdout vs stderr diagnostics, non-zero exit codes, Ctrl-C clean.",
+    "content": "# 12-Factor CLI UX (--json, NO_COLOR, Exit) — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\nSupport --help, --version, --json stdout vs stderr diagnostics, non-zero exit codes, Ctrl-C clean.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  },
+  {
+    "slug": "observability-otel",
+    "title": "OpenTelemetry Structured Logs, Traces & SLOs",
+    "cat": "DevOps",
+    "focus": "JSON logs with trace_id/span_id, RED metrics (Rate, Errors, Duration), zero PII in attributes.",
+    "content": "# OpenTelemetry Structured Logs, Traces & SLOs — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\nJSON logs with trace_id/span_id, RED metrics (Rate, Errors, Duration), zero PII in attributes.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  },
+  {
+    "slug": "chrome-devtools-perf",
+    "title": "Frontend Memory-Leak & Flamegraph Auditing",
+    "cat": "Testing",
+    "focus": "Clean up AbortControllers/intervals/observers, avoid layout thrashing, audit bundle chunks.",
+    "content": "# Frontend Memory-Leak & Flamegraph Auditing — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\nClean up AbortControllers/intervals/observers, avoid layout thrashing, audit bundle chunks.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  },
+  {
+    "slug": "regex-redos-safe",
+    "title": "Linear-Time Regex & Parser Safety Rules",
+    "cat": "Security",
+    "focus": "Avoid nested unbounded quantifiers, bound input length before regex, prefer URL/JSON parsers.",
+    "content": "# Linear-Time Regex & Parser Safety Rules — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\nAvoid nested unbounded quantifiers, bound input length before regex, prefer URL/JSON parsers.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  },
+  {
+    "slug": "technical-docs-diataxis",
+    "title": "Diataxis Developer Docs & Runnable Examples",
+    "cat": "Docs",
+    "focus": "Separate Quickstart, How-To, Reference, and Architecture; verify every code block runs cleanly.",
+    "content": "# Diataxis Developer Docs & Runnable Examples — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\nSeparate Quickstart, How-To, Reference, and Architecture; verify every code block runs cleanly.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  },
+  {
+    "slug": "saas-multi-tenant-arch",
+    "title": "Enterprise Multi-Tenant SaaS Architecture",
+    "cat": "Backend",
+    "focus": "Mandatory tenant_id scoping at repository/RLS layer, per-tenant rate limits, audit trail logs.",
+    "content": "# Enterprise Multi-Tenant SaaS Architecture — AI Agent Engineering Rules (`AGENTS.md` / `.cursorrules`)\n\n## Core Objective\nMandatory tenant_id scoping at repository/RLS layer, per-tenant rate limits, audit trail logs.\n\n## Non-Negotiable Engineering Guardrails\n1. **Think Before Coding:** State assumptions explicitly; trace callers and edge cases before editing.\n2. **Simplicity First:** Write the minimum clean, idiomatic code required — zero speculative abstractions or dead code.\n3. **Surgical Changes:** Touch only lines directly required by the task; match surrounding naming and formatting conventions.\n4. **Goal-Driven Verification:** Verify every change with automated unit/type checks and explicit edge-case assertions.\n5. **Security & Performance:** Validate all external inputs at boundaries, never hardcode secrets, and avoid N+1 or blocking I/O.\n\n---\n*Curated by Eng. Mahmoud Bek ElNemer — https://tools.elnemer-ai.com/dev/ai-rules.php*\n"
+  }
+]

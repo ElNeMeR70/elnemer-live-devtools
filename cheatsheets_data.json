@@ -1,0 +1,1152 @@
+[
+  {
+    "id": "git-commands",
+    "en": "Git Everyday & Emergency Recovery",
+    "ar": "أهم أوامر Git اليومية والإنقاذ السريع",
+    "items": [
+      [
+        "git status -sb",
+        "Compact branch & dirty status"
+      ],
+      [
+        "git switch -c feat/auth",
+        "Create and switch branch"
+      ],
+      [
+        "git reset --soft HEAD~1",
+        "Undo last commit keeping staged edits"
+      ],
+      [
+        "git reflog -n 15",
+        "Inspect HEAD history to rescue commits"
+      ]
+    ]
+  },
+  {
+    "id": "docker-cli",
+    "en": "Docker & Multi-Stage Containers",
+    "ar": "أوراق غش Docker وبناء الحاويات",
+    "items": [
+      [
+        "docker compose up -d --build",
+        "Build & start stack detached"
+      ],
+      [
+        "docker stats --no-stream",
+        "Snapshot container CPU & RAM"
+      ],
+      [
+        "docker system prune -af",
+        "Reclaim unused images & build cache"
+      ],
+      [
+        "docker logs -f --tail 100 app",
+        "Follow recent container logs"
+      ]
+    ]
+  },
+  {
+    "id": "kubernetes-kubectl",
+    "en": "Kubernetes kubectl SRE Operations",
+    "ar": "أهم أوامر إدارة عناقيد Kubernetes",
+    "items": [
+      [
+        "kubectl get pods -A -o wide",
+        "List all pods with node IPs"
+      ],
+      [
+        "kubectl rollout undo deploy/api",
+        "Instant rollback to previous revision"
+      ],
+      [
+        "kubectl top pods --sort-by=memory",
+        "Rank pods by RAM usage"
+      ],
+      [
+        "kubectl logs deploy/api --tail=100 -f",
+        "Stream deployment logs"
+      ]
+    ]
+  },
+  {
+    "id": "postgresql-psql",
+    "en": "PostgreSQL 17 DBA & Performance",
+    "ar": "أوامر إدارة وتسريع PostgreSQL",
+    "items": [
+      [
+        "EXPLAIN (ANALYZE, BUFFERS) SELECT ...;",
+        "Measure true query execution & page hits"
+      ],
+      [
+        "CREATE INDEX CONCURRENTLY idx ON t(c);",
+        "Build index without blocking writes"
+      ],
+      [
+        "SELECT * FROM pg_stat_activity;",
+        "Inspect active queries & locks"
+      ],
+      [
+        "VACUUM (VERBOSE, ANALYZE) orders;",
+        "Refresh planner statistics"
+      ]
+    ]
+  },
+  {
+    "id": "linux-networking",
+    "en": "Linux Diagnostics, Ports & Systemd",
+    "ar": "تشخيص خوادم لينكس والشبكات",
+    "items": [
+      [
+        "ss -tulpn",
+        "List listening TCP/UDP ports & PIDs"
+      ],
+      [
+        "journalctl -u nginx -p err -n 50",
+        "Inspect recent service errors"
+      ],
+      [
+        "df -hT && df -i",
+        "Check disk space and inode exhaustion"
+      ],
+      [
+        "curl -Iv https://elnemer-ai.com",
+        "Inspect TLS & HTTP response headers"
+      ]
+    ]
+  },
+  {
+    "id": "redis-cli",
+    "en": "Redis Cli Essential Cheat Sheet",
+    "ar": "الدليل السريع المختصر لـ Redis Cli",
+    "items": [
+      [
+        "# redis-cli quick reference",
+        "Verify Redis Cli version & help"
+      ],
+      [
+        "redis --version",
+        "Check installed CLI version"
+      ],
+      [
+        "redis --help",
+        "List all supported flags & subcommands"
+      ],
+      [
+        "# Zero-latency companion: https://tools.elnemer-ai.com/dev/",
+        "Run interactive browser tools"
+      ]
+    ]
+  },
+  {
+    "id": "nginx-config",
+    "en": "Nginx Config Essential Cheat Sheet",
+    "ar": "الدليل السريع المختصر لـ Nginx Config",
+    "items": [
+      [
+        "# nginx-config quick reference",
+        "Verify Nginx Config version & help"
+      ],
+      [
+        "nginx --version",
+        "Check installed CLI version"
+      ],
+      [
+        "nginx --help",
+        "List all supported flags & subcommands"
+      ],
+      [
+        "# Zero-latency companion: https://tools.elnemer-ai.com/dev/",
+        "Run interactive browser tools"
+      ]
+    ]
+  },
+  {
+    "id": "tmux-multiplexer",
+    "en": "Tmux Multiplexer Essential Cheat Sheet",
+    "ar": "الدليل السريع المختصر لـ Tmux Multiplexer",
+    "items": [
+      [
+        "# tmux-multiplexer quick reference",
+        "Verify Tmux Multiplexer version & help"
+      ],
+      [
+        "tmux --version",
+        "Check installed CLI version"
+      ],
+      [
+        "tmux --help",
+        "List all supported flags & subcommands"
+      ],
+      [
+        "# Zero-latency companion: https://tools.elnemer-ai.com/dev/",
+        "Run interactive browser tools"
+      ]
+    ]
+  },
+  {
+    "id": "vim-motions",
+    "en": "Vim Motions Essential Cheat Sheet",
+    "ar": "الدليل السريع المختصر لـ Vim Motions",
+    "items": [
+      [
+        "# vim-motions quick reference",
+        "Verify Vim Motions version & help"
+      ],
+      [
+        "vim --version",
+        "Check installed CLI version"
+      ],
+      [
+        "vim --help",
+        "List all supported flags & subcommands"
+      ],
+      [
+        "# Zero-latency companion: https://tools.elnemer-ai.com/dev/",
+        "Run interactive browser tools"
+      ]
+    ]
+  },
+  {
+    "id": "python-venv-uv",
+    "en": "Python Venv Uv Essential Cheat Sheet",
+    "ar": "الدليل السريع المختصر لـ Python Venv Uv",
+    "items": [
+      [
+        "# python-venv-uv quick reference",
+        "Verify Python Venv Uv version & help"
+      ],
+      [
+        "python --version",
+        "Check installed CLI version"
+      ],
+      [
+        "python --help",
+        "List all supported flags & subcommands"
+      ],
+      [
+        "# Zero-latency companion: https://tools.elnemer-ai.com/dev/",
+        "Run interactive browser tools"
+      ]
+    ]
+  },
+  {
+    "id": "typescript-types",
+    "en": "Typescript Types Essential Cheat Sheet",
+    "ar": "الدليل السريع المختصر لـ Typescript Types",
+    "items": [
+      [
+        "# typescript-types quick reference",
+        "Verify Typescript Types version & help"
+      ],
+      [
+        "typescript --version",
+        "Check installed CLI version"
+      ],
+      [
+        "typescript --help",
+        "List all supported flags & subcommands"
+      ],
+      [
+        "# Zero-latency companion: https://tools.elnemer-ai.com/dev/",
+        "Run interactive browser tools"
+      ]
+    ]
+  },
+  {
+    "id": "rust-cargo",
+    "en": "Rust Cargo Essential Cheat Sheet",
+    "ar": "الدليل السريع المختصر لـ Rust Cargo",
+    "items": [
+      [
+        "# rust-cargo quick reference",
+        "Verify Rust Cargo version & help"
+      ],
+      [
+        "rust --version",
+        "Check installed CLI version"
+      ],
+      [
+        "rust --help",
+        "List all supported flags & subcommands"
+      ],
+      [
+        "# Zero-latency companion: https://tools.elnemer-ai.com/dev/",
+        "Run interactive browser tools"
+      ]
+    ]
+  },
+  {
+    "id": "golang-cli",
+    "en": "Golang Cli Essential Cheat Sheet",
+    "ar": "الدليل السريع المختصر لـ Golang Cli",
+    "items": [
+      [
+        "# golang-cli quick reference",
+        "Verify Golang Cli version & help"
+      ],
+      [
+        "golang --version",
+        "Check installed CLI version"
+      ],
+      [
+        "golang --help",
+        "List all supported flags & subcommands"
+      ],
+      [
+        "# Zero-latency companion: https://tools.elnemer-ai.com/dev/",
+        "Run interactive browser tools"
+      ]
+    ]
+  },
+  {
+    "id": "flutter-cli",
+    "en": "Flutter Cli Essential Cheat Sheet",
+    "ar": "الدليل السريع المختصر لـ Flutter Cli",
+    "items": [
+      [
+        "# flutter-cli quick reference",
+        "Verify Flutter Cli version & help"
+      ],
+      [
+        "flutter --version",
+        "Check installed CLI version"
+      ],
+      [
+        "flutter --help",
+        "List all supported flags & subcommands"
+      ],
+      [
+        "# Zero-latency companion: https://tools.elnemer-ai.com/dev/",
+        "Run interactive browser tools"
+      ]
+    ]
+  },
+  {
+    "id": "cloudflare-wrangler",
+    "en": "Cloudflare Wrangler Essential Cheat Sheet",
+    "ar": "الدليل السريع المختصر لـ Cloudflare Wrangler",
+    "items": [
+      [
+        "# cloudflare-wrangler quick reference",
+        "Verify Cloudflare Wrangler version & help"
+      ],
+      [
+        "cloudflare --version",
+        "Check installed CLI version"
+      ],
+      [
+        "cloudflare --help",
+        "List all supported flags & subcommands"
+      ],
+      [
+        "# Zero-latency companion: https://tools.elnemer-ai.com/dev/",
+        "Run interactive browser tools"
+      ]
+    ]
+  },
+  {
+    "id": "openssl-certs",
+    "en": "Openssl Certs Essential Cheat Sheet",
+    "ar": "الدليل السريع المختصر لـ Openssl Certs",
+    "items": [
+      [
+        "# openssl-certs quick reference",
+        "Verify Openssl Certs version & help"
+      ],
+      [
+        "openssl --version",
+        "Check installed CLI version"
+      ],
+      [
+        "openssl --help",
+        "List all supported flags & subcommands"
+      ],
+      [
+        "# Zero-latency companion: https://tools.elnemer-ai.com/dev/",
+        "Run interactive browser tools"
+      ]
+    ]
+  },
+  {
+    "id": "ssh-tunneling",
+    "en": "Ssh Tunneling Essential Cheat Sheet",
+    "ar": "الدليل السريع المختصر لـ Ssh Tunneling",
+    "items": [
+      [
+        "# ssh-tunneling quick reference",
+        "Verify Ssh Tunneling version & help"
+      ],
+      [
+        "ssh --version",
+        "Check installed CLI version"
+      ],
+      [
+        "ssh --help",
+        "List all supported flags & subcommands"
+      ],
+      [
+        "# Zero-latency companion: https://tools.elnemer-ai.com/dev/",
+        "Run interactive browser tools"
+      ]
+    ]
+  },
+  {
+    "id": "ffmpeg-media",
+    "en": "Ffmpeg Media Essential Cheat Sheet",
+    "ar": "الدليل السريع المختصر لـ Ffmpeg Media",
+    "items": [
+      [
+        "# ffmpeg-media quick reference",
+        "Verify Ffmpeg Media version & help"
+      ],
+      [
+        "ffmpeg --version",
+        "Check installed CLI version"
+      ],
+      [
+        "ffmpeg --help",
+        "List all supported flags & subcommands"
+      ],
+      [
+        "# Zero-latency companion: https://tools.elnemer-ai.com/dev/",
+        "Run interactive browser tools"
+      ]
+    ]
+  },
+  {
+    "id": "jq-json",
+    "en": "Jq Json Essential Cheat Sheet",
+    "ar": "الدليل السريع المختصر لـ Jq Json",
+    "items": [
+      [
+        "# jq-json quick reference",
+        "Verify Jq Json version & help"
+      ],
+      [
+        "jq --version",
+        "Check installed CLI version"
+      ],
+      [
+        "jq --help",
+        "List all supported flags & subcommands"
+      ],
+      [
+        "# Zero-latency companion: https://tools.elnemer-ai.com/dev/",
+        "Run interactive browser tools"
+      ]
+    ]
+  },
+  {
+    "id": "curl-http",
+    "en": "Curl Http Essential Cheat Sheet",
+    "ar": "الدليل السريع المختصر لـ Curl Http",
+    "items": [
+      [
+        "# curl-http quick reference",
+        "Verify Curl Http version & help"
+      ],
+      [
+        "curl --version",
+        "Check installed CLI version"
+      ],
+      [
+        "curl --help",
+        "List all supported flags & subcommands"
+      ],
+      [
+        "# Zero-latency companion: https://tools.elnemer-ai.com/dev/",
+        "Run interactive browser tools"
+      ]
+    ]
+  },
+  {
+    "id": "regex-tokens",
+    "en": "Regex Tokens Essential Cheat Sheet",
+    "ar": "الدليل السريع المختصر لـ Regex Tokens",
+    "items": [
+      [
+        "# regex-tokens quick reference",
+        "Verify Regex Tokens version & help"
+      ],
+      [
+        "regex --version",
+        "Check installed CLI version"
+      ],
+      [
+        "regex --help",
+        "List all supported flags & subcommands"
+      ],
+      [
+        "# Zero-latency companion: https://tools.elnemer-ai.com/dev/",
+        "Run interactive browser tools"
+      ]
+    ]
+  },
+  {
+    "id": "sql-joins-window",
+    "en": "Sql Joins Window Essential Cheat Sheet",
+    "ar": "الدليل السريع المختصر لـ Sql Joins Window",
+    "items": [
+      [
+        "# sql-joins-window quick reference",
+        "Verify Sql Joins Window version & help"
+      ],
+      [
+        "sql --version",
+        "Check installed CLI version"
+      ],
+      [
+        "sql --help",
+        "List all supported flags & subcommands"
+      ],
+      [
+        "# Zero-latency companion: https://tools.elnemer-ai.com/dev/",
+        "Run interactive browser tools"
+      ]
+    ]
+  },
+  {
+    "id": "http-status-codes",
+    "en": "Http Status Codes Essential Cheat Sheet",
+    "ar": "الدليل السريع المختصر لـ Http Status Codes",
+    "items": [
+      [
+        "# http-status-codes quick reference",
+        "Verify Http Status Codes version & help"
+      ],
+      [
+        "http --version",
+        "Check installed CLI version"
+      ],
+      [
+        "http --help",
+        "List all supported flags & subcommands"
+      ],
+      [
+        "# Zero-latency companion: https://tools.elnemer-ai.com/dev/",
+        "Run interactive browser tools"
+      ]
+    ]
+  },
+  {
+    "id": "cron-syntax",
+    "en": "Cron Syntax Essential Cheat Sheet",
+    "ar": "الدليل السريع المختصر لـ Cron Syntax",
+    "items": [
+      [
+        "# cron-syntax quick reference",
+        "Verify Cron Syntax version & help"
+      ],
+      [
+        "cron --version",
+        "Check installed CLI version"
+      ],
+      [
+        "cron --help",
+        "List all supported flags & subcommands"
+      ],
+      [
+        "# Zero-latency companion: https://tools.elnemer-ai.com/dev/",
+        "Run interactive browser tools"
+      ]
+    ]
+  },
+  {
+    "id": "systemd-units",
+    "en": "Systemd Units Essential Cheat Sheet",
+    "ar": "الدليل السريع المختصر لـ Systemd Units",
+    "items": [
+      [
+        "# systemd-units quick reference",
+        "Verify Systemd Units version & help"
+      ],
+      [
+        "systemd --version",
+        "Check installed CLI version"
+      ],
+      [
+        "systemd --help",
+        "List all supported flags & subcommands"
+      ],
+      [
+        "# Zero-latency companion: https://tools.elnemer-ai.com/dev/",
+        "Run interactive browser tools"
+      ]
+    ]
+  },
+  {
+    "id": "ufw-firewall",
+    "en": "Ufw Firewall Essential Cheat Sheet",
+    "ar": "الدليل السريع المختصر لـ Ufw Firewall",
+    "items": [
+      [
+        "# ufw-firewall quick reference",
+        "Verify Ufw Firewall version & help"
+      ],
+      [
+        "ufw --version",
+        "Check installed CLI version"
+      ],
+      [
+        "ufw --help",
+        "List all supported flags & subcommands"
+      ],
+      [
+        "# Zero-latency companion: https://tools.elnemer-ai.com/dev/",
+        "Run interactive browser tools"
+      ]
+    ]
+  },
+  {
+    "id": "tar-zstd",
+    "en": "Tar Zstd Essential Cheat Sheet",
+    "ar": "الدليل السريع المختصر لـ Tar Zstd",
+    "items": [
+      [
+        "# tar-zstd quick reference",
+        "Verify Tar Zstd version & help"
+      ],
+      [
+        "tar --version",
+        "Check installed CLI version"
+      ],
+      [
+        "tar --help",
+        "List all supported flags & subcommands"
+      ],
+      [
+        "# Zero-latency companion: https://tools.elnemer-ai.com/dev/",
+        "Run interactive browser tools"
+      ]
+    ]
+  },
+  {
+    "id": "rsync-sync",
+    "en": "Rsync Sync Essential Cheat Sheet",
+    "ar": "الدليل السريع المختصر لـ Rsync Sync",
+    "items": [
+      [
+        "# rsync-sync quick reference",
+        "Verify Rsync Sync version & help"
+      ],
+      [
+        "rsync --version",
+        "Check installed CLI version"
+      ],
+      [
+        "rsync --help",
+        "List all supported flags & subcommands"
+      ],
+      [
+        "# Zero-latency companion: https://tools.elnemer-ai.com/dev/",
+        "Run interactive browser tools"
+      ]
+    ]
+  },
+  {
+    "id": "awk-sed-grep",
+    "en": "Awk Sed Grep Essential Cheat Sheet",
+    "ar": "الدليل السريع المختصر لـ Awk Sed Grep",
+    "items": [
+      [
+        "# awk-sed-grep quick reference",
+        "Verify Awk Sed Grep version & help"
+      ],
+      [
+        "awk --version",
+        "Check installed CLI version"
+      ],
+      [
+        "awk --help",
+        "List all supported flags & subcommands"
+      ],
+      [
+        "# Zero-latency companion: https://tools.elnemer-ai.com/dev/",
+        "Run interactive browser tools"
+      ]
+    ]
+  },
+  {
+    "id": "gh-github-cli",
+    "en": "Gh Github Cli Essential Cheat Sheet",
+    "ar": "الدليل السريع المختصر لـ Gh Github Cli",
+    "items": [
+      [
+        "# gh-github-cli quick reference",
+        "Verify Gh Github Cli version & help"
+      ],
+      [
+        "gh --version",
+        "Check installed CLI version"
+      ],
+      [
+        "gh --help",
+        "List all supported flags & subcommands"
+      ],
+      [
+        "# Zero-latency companion: https://tools.elnemer-ai.com/dev/",
+        "Run interactive browser tools"
+      ]
+    ]
+  },
+  {
+    "id": "npm-pnpm-bun",
+    "en": "Npm Pnpm Bun Essential Cheat Sheet",
+    "ar": "الدليل السريع المختصر لـ Npm Pnpm Bun",
+    "items": [
+      [
+        "# npm-pnpm-bun quick reference",
+        "Verify Npm Pnpm Bun version & help"
+      ],
+      [
+        "npm --version",
+        "Check installed CLI version"
+      ],
+      [
+        "npm --help",
+        "List all supported flags & subcommands"
+      ],
+      [
+        "# Zero-latency companion: https://tools.elnemer-ai.com/dev/",
+        "Run interactive browser tools"
+      ]
+    ]
+  },
+  {
+    "id": "composer-php",
+    "en": "Composer Php Essential Cheat Sheet",
+    "ar": "الدليل السريع المختصر لـ Composer Php",
+    "items": [
+      [
+        "# composer-php quick reference",
+        "Verify Composer Php version & help"
+      ],
+      [
+        "composer --version",
+        "Check installed CLI version"
+      ],
+      [
+        "composer --help",
+        "List all supported flags & subcommands"
+      ],
+      [
+        "# Zero-latency companion: https://tools.elnemer-ai.com/dev/",
+        "Run interactive browser tools"
+      ]
+    ]
+  },
+  {
+    "id": "laravel-artisan",
+    "en": "Laravel Artisan Essential Cheat Sheet",
+    "ar": "الدليل السريع المختصر لـ Laravel Artisan",
+    "items": [
+      [
+        "# laravel-artisan quick reference",
+        "Verify Laravel Artisan version & help"
+      ],
+      [
+        "laravel --version",
+        "Check installed CLI version"
+      ],
+      [
+        "laravel --help",
+        "List all supported flags & subcommands"
+      ],
+      [
+        "# Zero-latency companion: https://tools.elnemer-ai.com/dev/",
+        "Run interactive browser tools"
+      ]
+    ]
+  },
+  {
+    "id": "fastapi-pydantic",
+    "en": "Fastapi Pydantic Essential Cheat Sheet",
+    "ar": "الدليل السريع المختصر لـ Fastapi Pydantic",
+    "items": [
+      [
+        "# fastapi-pydantic quick reference",
+        "Verify Fastapi Pydantic version & help"
+      ],
+      [
+        "fastapi --version",
+        "Check installed CLI version"
+      ],
+      [
+        "fastapi --help",
+        "List all supported flags & subcommands"
+      ],
+      [
+        "# Zero-latency companion: https://tools.elnemer-ai.com/dev/",
+        "Run interactive browser tools"
+      ]
+    ]
+  },
+  {
+    "id": "django-manage",
+    "en": "Django Manage Essential Cheat Sheet",
+    "ar": "الدليل السريع المختصر لـ Django Manage",
+    "items": [
+      [
+        "# django-manage quick reference",
+        "Verify Django Manage version & help"
+      ],
+      [
+        "django --version",
+        "Check installed CLI version"
+      ],
+      [
+        "django --help",
+        "List all supported flags & subcommands"
+      ],
+      [
+        "# Zero-latency companion: https://tools.elnemer-ai.com/dev/",
+        "Run interactive browser tools"
+      ]
+    ]
+  },
+  {
+    "id": "prisma-cli",
+    "en": "Prisma Cli Essential Cheat Sheet",
+    "ar": "الدليل السريع المختصر لـ Prisma Cli",
+    "items": [
+      [
+        "# prisma-cli quick reference",
+        "Verify Prisma Cli version & help"
+      ],
+      [
+        "prisma --version",
+        "Check installed CLI version"
+      ],
+      [
+        "prisma --help",
+        "List all supported flags & subcommands"
+      ],
+      [
+        "# Zero-latency companion: https://tools.elnemer-ai.com/dev/",
+        "Run interactive browser tools"
+      ]
+    ]
+  },
+  {
+    "id": "drizzle-kit",
+    "en": "Drizzle Kit Essential Cheat Sheet",
+    "ar": "الدليل السريع المختصر لـ Drizzle Kit",
+    "items": [
+      [
+        "# drizzle-kit quick reference",
+        "Verify Drizzle Kit version & help"
+      ],
+      [
+        "drizzle --version",
+        "Check installed CLI version"
+      ],
+      [
+        "drizzle --help",
+        "List all supported flags & subcommands"
+      ],
+      [
+        "# Zero-latency companion: https://tools.elnemer-ai.com/dev/",
+        "Run interactive browser tools"
+      ]
+    ]
+  },
+  {
+    "id": "sqlite3-cli",
+    "en": "Sqlite3 Cli Essential Cheat Sheet",
+    "ar": "الدليل السريع المختصر لـ Sqlite3 Cli",
+    "items": [
+      [
+        "# sqlite3-cli quick reference",
+        "Verify Sqlite3 Cli version & help"
+      ],
+      [
+        "sqlite3 --version",
+        "Check installed CLI version"
+      ],
+      [
+        "sqlite3 --help",
+        "List all supported flags & subcommands"
+      ],
+      [
+        "# Zero-latency companion: https://tools.elnemer-ai.com/dev/",
+        "Run interactive browser tools"
+      ]
+    ]
+  },
+  {
+    "id": "clickhouse-sql",
+    "en": "Clickhouse Sql Essential Cheat Sheet",
+    "ar": "الدليل السريع المختصر لـ Clickhouse Sql",
+    "items": [
+      [
+        "# clickhouse-sql quick reference",
+        "Verify Clickhouse Sql version & help"
+      ],
+      [
+        "clickhouse --version",
+        "Check installed CLI version"
+      ],
+      [
+        "clickhouse --help",
+        "List all supported flags & subcommands"
+      ],
+      [
+        "# Zero-latency companion: https://tools.elnemer-ai.com/dev/",
+        "Run interactive browser tools"
+      ]
+    ]
+  },
+  {
+    "id": "duckdb-cli",
+    "en": "Duckdb Cli Essential Cheat Sheet",
+    "ar": "الدليل السريع المختصر لـ Duckdb Cli",
+    "items": [
+      [
+        "# duckdb-cli quick reference",
+        "Verify Duckdb Cli version & help"
+      ],
+      [
+        "duckdb --version",
+        "Check installed CLI version"
+      ],
+      [
+        "duckdb --help",
+        "List all supported flags & subcommands"
+      ],
+      [
+        "# Zero-latency companion: https://tools.elnemer-ai.com/dev/",
+        "Run interactive browser tools"
+      ]
+    ]
+  },
+  {
+    "id": "terraform-cli",
+    "en": "Terraform Cli Essential Cheat Sheet",
+    "ar": "الدليل السريع المختصر لـ Terraform Cli",
+    "items": [
+      [
+        "# terraform-cli quick reference",
+        "Verify Terraform Cli version & help"
+      ],
+      [
+        "terraform --version",
+        "Check installed CLI version"
+      ],
+      [
+        "terraform --help",
+        "List all supported flags & subcommands"
+      ],
+      [
+        "# Zero-latency companion: https://tools.elnemer-ai.com/dev/",
+        "Run interactive browser tools"
+      ]
+    ]
+  },
+  {
+    "id": "helm-charts",
+    "en": "Helm Charts Essential Cheat Sheet",
+    "ar": "الدليل السريع المختصر لـ Helm Charts",
+    "items": [
+      [
+        "# helm-charts quick reference",
+        "Verify Helm Charts version & help"
+      ],
+      [
+        "helm --version",
+        "Check installed CLI version"
+      ],
+      [
+        "helm --help",
+        "List all supported flags & subcommands"
+      ],
+      [
+        "# Zero-latency companion: https://tools.elnemer-ai.com/dev/",
+        "Run interactive browser tools"
+      ]
+    ]
+  },
+  {
+    "id": "prometheus-promql",
+    "en": "Prometheus Promql Essential Cheat Sheet",
+    "ar": "الدليل السريع المختصر لـ Prometheus Promql",
+    "items": [
+      [
+        "# prometheus-promql quick reference",
+        "Verify Prometheus Promql version & help"
+      ],
+      [
+        "prometheus --version",
+        "Check installed CLI version"
+      ],
+      [
+        "prometheus --help",
+        "List all supported flags & subcommands"
+      ],
+      [
+        "# Zero-latency companion: https://tools.elnemer-ai.com/dev/",
+        "Run interactive browser tools"
+      ]
+    ]
+  },
+  {
+    "id": "playwright-cli",
+    "en": "Playwright Cli Essential Cheat Sheet",
+    "ar": "الدليل السريع المختصر لـ Playwright Cli",
+    "items": [
+      [
+        "# playwright-cli quick reference",
+        "Verify Playwright Cli version & help"
+      ],
+      [
+        "playwright --version",
+        "Check installed CLI version"
+      ],
+      [
+        "playwright --help",
+        "List all supported flags & subcommands"
+      ],
+      [
+        "# Zero-latency companion: https://tools.elnemer-ai.com/dev/",
+        "Run interactive browser tools"
+      ]
+    ]
+  },
+  {
+    "id": "pytest-flags",
+    "en": "Pytest Flags Essential Cheat Sheet",
+    "ar": "الدليل السريع المختصر لـ Pytest Flags",
+    "items": [
+      [
+        "# pytest-flags quick reference",
+        "Verify Pytest Flags version & help"
+      ],
+      [
+        "pytest --version",
+        "Check installed CLI version"
+      ],
+      [
+        "pytest --help",
+        "List all supported flags & subcommands"
+      ],
+      [
+        "# Zero-latency companion: https://tools.elnemer-ai.com/dev/",
+        "Run interactive browser tools"
+      ]
+    ]
+  },
+  {
+    "id": "tailwind-flex-grid",
+    "en": "Tailwind Flex Grid Essential Cheat Sheet",
+    "ar": "الدليل السريع المختصر لـ Tailwind Flex Grid",
+    "items": [
+      [
+        "# tailwind-flex-grid quick reference",
+        "Verify Tailwind Flex Grid version & help"
+      ],
+      [
+        "tailwind --version",
+        "Check installed CLI version"
+      ],
+      [
+        "tailwind --help",
+        "List all supported flags & subcommands"
+      ],
+      [
+        "# Zero-latency companion: https://tools.elnemer-ai.com/dev/",
+        "Run interactive browser tools"
+      ]
+    ]
+  },
+  {
+    "id": "css-modern-layout",
+    "en": "Css Modern Layout Essential Cheat Sheet",
+    "ar": "الدليل السريع المختصر لـ Css Modern Layout",
+    "items": [
+      [
+        "# css-modern-layout quick reference",
+        "Verify Css Modern Layout version & help"
+      ],
+      [
+        "css --version",
+        "Check installed CLI version"
+      ],
+      [
+        "css --help",
+        "List all supported flags & subcommands"
+      ],
+      [
+        "# Zero-latency companion: https://tools.elnemer-ai.com/dev/",
+        "Run interactive browser tools"
+      ]
+    ]
+  },
+  {
+    "id": "webcrypto-api",
+    "en": "Webcrypto Api Essential Cheat Sheet",
+    "ar": "الدليل السريع المختصر لـ Webcrypto Api",
+    "items": [
+      [
+        "# webcrypto-api quick reference",
+        "Verify Webcrypto Api version & help"
+      ],
+      [
+        "webcrypto --version",
+        "Check installed CLI version"
+      ],
+      [
+        "webcrypto --help",
+        "List all supported flags & subcommands"
+      ],
+      [
+        "# Zero-latency companion: https://tools.elnemer-ai.com/dev/",
+        "Run interactive browser tools"
+      ]
+    ]
+  },
+  {
+    "id": "mcp-jsonrpc",
+    "en": "Mcp Jsonrpc Essential Cheat Sheet",
+    "ar": "الدليل السريع المختصر لـ Mcp Jsonrpc",
+    "items": [
+      [
+        "# mcp-jsonrpc quick reference",
+        "Verify Mcp Jsonrpc version & help"
+      ],
+      [
+        "mcp --version",
+        "Check installed CLI version"
+      ],
+      [
+        "mcp --help",
+        "List all supported flags & subcommands"
+      ],
+      [
+        "# Zero-latency companion: https://tools.elnemer-ai.com/dev/",
+        "Run interactive browser tools"
+      ]
+    ]
+  },
+  {
+    "id": "git-rebase-bisect",
+    "en": "Git Rebase Bisect Essential Cheat Sheet",
+    "ar": "الدليل السريع المختصر لـ Git Rebase Bisect",
+    "items": [
+      [
+        "# git-rebase-bisect quick reference",
+        "Verify Git Rebase Bisect version & help"
+      ],
+      [
+        "git --version",
+        "Check installed CLI version"
+      ],
+      [
+        "git --help",
+        "List all supported flags & subcommands"
+      ],
+      [
+        "# Zero-latency companion: https://tools.elnemer-ai.com/dev/",
+        "Run interactive browser tools"
+      ]
+    ]
+  }
+]

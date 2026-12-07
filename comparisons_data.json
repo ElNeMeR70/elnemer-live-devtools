@@ -1,0 +1,352 @@
+[
+  {
+    "id": "uuidv4-vs-uuidv7",
+    "en": "UUIDv4 vs UUIDv7 for Database Primary Keys",
+    "ar": "مقارنة UUIDv4 ضد UUIDv7 لمفاتيح قواعد البيانات",
+    "verdict": "UUIDv7 embeds a 48-bit Unix millisecond prefix, eliminating B-Tree page fragmentation and cutting WAL write amplification by up to 50% compared to random UUIDv4.",
+    "tool": "uuid-ulid-gen"
+  },
+  {
+    "id": "prisma-vs-drizzle",
+    "en": "Prisma vs Drizzle ORM in TypeScript (2026)",
+    "ar": "مقارنة Prisma ضد Drizzle ORM في مشاريع TypeScript",
+    "verdict": "Drizzle compiles 1:1 to single SQL queries with zero Rust binary cold-start overhead on Cloudflare Workers/Edge, while Prisma offers declarative schema migrations.",
+    "tool": "sql-to-orm"
+  },
+  {
+    "id": "postgresql-vs-mysql",
+    "en": "PostgreSQL 17 vs MySQL 8.4 Architecture",
+    "ar": "مقارنة معمارية PostgreSQL 17 ضد MySQL 8.4",
+    "verdict": "PostgreSQL leads in JSONB indexing, pgvector AI search, Row-Level Security (RLS), and transactional DDL; MySQL InnoDB excels at simple clustered-PK read replicas.",
+    "tool": "postgresql-conf-tuner"
+  },
+  {
+    "id": "rest-vs-graphql-vs-grpc",
+    "en": "REST OpenAPI vs GraphQL vs gRPC",
+    "ar": "متى تختار REST أو GraphQL أو gRPC لمشروعك؟",
+    "verdict": "Use REST + OpenAPI 3.1 for public CDN-cacheable APIs, GraphQL for rich multi-entity UIs, and gRPC Protobuf for low-latency internal microservice meshes.",
+    "tool": "api-lab.php"
+  },
+  {
+    "id": "jwt-vs-session-cookies",
+    "en": "Stateless JWT vs HttpOnly Server Sessions",
+    "ar": "مقارنة تذاكر JWT ضد جلسات الكوكيز الآمنة",
+    "verdict": "HttpOnly SameSite cookies allow instant server-side revocation for web apps, whereas short-lived ES256 JWTs shine across stateless mobile & microservice gateways.",
+    "tool": "jwt-debugger"
+  },
+  {
+    "id": "docker-vs-podman",
+    "en": "Docker vs Podman — Engineering Benchmark & Decision Guide",
+    "ar": "مقارنة هندسية شاملة: Docker مقابل Podman",
+    "verdict": "Detailed architectural trade-offs comparing latency, memory footprint, developer ergonomics, and production FinOps between Docker and Podman.",
+    "tool": "index.php"
+  },
+  {
+    "id": "nginx-vs-caddy",
+    "en": "Nginx vs Caddy — Engineering Benchmark & Decision Guide",
+    "ar": "مقارنة هندسية شاملة: Nginx مقابل Caddy",
+    "verdict": "Detailed architectural trade-offs comparing latency, memory footprint, developer ergonomics, and production FinOps between Nginx and Caddy.",
+    "tool": "index.php"
+  },
+  {
+    "id": "cloudflare-workers-vs-aws-lambda",
+    "en": "Cloudflare Workers vs Aws Lambda — Engineering Benchmark & Decision Guide",
+    "ar": "مقارنة هندسية شاملة: Cloudflare Workers مقابل Aws Lambda",
+    "verdict": "Detailed architectural trade-offs comparing latency, memory footprint, developer ergonomics, and production FinOps between Cloudflare Workers and Aws Lambda.",
+    "tool": "index.php"
+  },
+  {
+    "id": "flutter-vs-react-native",
+    "en": "Flutter vs React Native — Engineering Benchmark & Decision Guide",
+    "ar": "مقارنة هندسية شاملة: Flutter مقابل React Native",
+    "verdict": "Detailed architectural trade-offs comparing latency, memory footprint, developer ergonomics, and production FinOps between Flutter and React Native.",
+    "tool": "index.php"
+  },
+  {
+    "id": "sse-vs-websockets",
+    "en": "Sse vs Websockets — Engineering Benchmark & Decision Guide",
+    "ar": "مقارنة هندسية شاملة: Sse مقابل Websockets",
+    "verdict": "Detailed architectural trade-offs comparing latency, memory footprint, developer ergonomics, and production FinOps between Sse and Websockets.",
+    "tool": "index.php"
+  },
+  {
+    "id": "fastapi-vs-golang",
+    "en": "Fastapi vs Golang — Engineering Benchmark & Decision Guide",
+    "ar": "مقارنة هندسية شاملة: Fastapi مقابل Golang",
+    "verdict": "Detailed architectural trade-offs comparing latency, memory footprint, developer ergonomics, and production FinOps between Fastapi and Golang.",
+    "tool": "index.php"
+  },
+  {
+    "id": "redis-vs-valkey",
+    "en": "Redis vs Valkey — Engineering Benchmark & Decision Guide",
+    "ar": "مقارنة هندسية شاملة: Redis مقابل Valkey",
+    "verdict": "Detailed architectural trade-offs comparing latency, memory footprint, developer ergonomics, and production FinOps between Redis and Valkey.",
+    "tool": "index.php"
+  },
+  {
+    "id": "parquet-vs-csv",
+    "en": "Parquet vs Csv — Engineering Benchmark & Decision Guide",
+    "ar": "مقارنة هندسية شاملة: Parquet مقابل Csv",
+    "verdict": "Detailed architectural trade-offs comparing latency, memory footprint, developer ergonomics, and production FinOps between Parquet and Csv.",
+    "tool": "index.php"
+  },
+  {
+    "id": "bcrypt-vs-argon2id",
+    "en": "Bcrypt vs Argon2Id — Engineering Benchmark & Decision Guide",
+    "ar": "مقارنة هندسية شاملة: Bcrypt مقابل Argon2Id",
+    "verdict": "Detailed architectural trade-offs comparing latency, memory footprint, developer ergonomics, and production FinOps between Bcrypt and Argon2Id.",
+    "tool": "index.php"
+  },
+  {
+    "id": "ed25519-vs-rsa4096",
+    "en": "Ed25519 vs Rsa4096 — Engineering Benchmark & Decision Guide",
+    "ar": "مقارنة هندسية شاملة: Ed25519 مقابل Rsa4096",
+    "verdict": "Detailed architectural trade-offs comparing latency, memory footprint, developer ergonomics, and production FinOps between Ed25519 and Rsa4096.",
+    "tool": "index.php"
+  },
+  {
+    "id": "http2-vs-http3-quic",
+    "en": "Http2 vs Http3 Quic — Engineering Benchmark & Decision Guide",
+    "ar": "مقارنة هندسية شاملة: Http2 مقابل Http3 Quic",
+    "verdict": "Detailed architectural trade-offs comparing latency, memory footprint, developer ergonomics, and production FinOps between Http2 and Http3 Quic.",
+    "tool": "index.php"
+  },
+  {
+    "id": "monorepo-vs-polyrepo",
+    "en": "Monorepo vs Polyrepo — Engineering Benchmark & Decision Guide",
+    "ar": "مقارنة هندسية شاملة: Monorepo مقابل Polyrepo",
+    "verdict": "Detailed architectural trade-offs comparing latency, memory footprint, developer ergonomics, and production FinOps between Monorepo and Polyrepo.",
+    "tool": "index.php"
+  },
+  {
+    "id": "pnpm-vs-npm-vs-bun",
+    "en": "Pnpm vs Npm vs Bun — Engineering Benchmark & Decision Guide",
+    "ar": "مقارنة هندسية شاملة: Pnpm مقابل Npm vs Bun",
+    "verdict": "Detailed architectural trade-offs comparing latency, memory footprint, developer ergonomics, and production FinOps between Pnpm and Npm vs Bun.",
+    "tool": "index.php"
+  },
+  {
+    "id": "vitest-vs-jest",
+    "en": "Vitest vs Jest — Engineering Benchmark & Decision Guide",
+    "ar": "مقارنة هندسية شاملة: Vitest مقابل Jest",
+    "verdict": "Detailed architectural trade-offs comparing latency, memory footprint, developer ergonomics, and production FinOps between Vitest and Jest.",
+    "tool": "index.php"
+  },
+  {
+    "id": "playwright-vs-cypress",
+    "en": "Playwright vs Cypress — Engineering Benchmark & Decision Guide",
+    "ar": "مقارنة هندسية شاملة: Playwright مقابل Cypress",
+    "verdict": "Detailed architectural trade-offs comparing latency, memory footprint, developer ergonomics, and production FinOps between Playwright and Cypress.",
+    "tool": "index.php"
+  },
+  {
+    "id": "tailwind-vs-css-modules",
+    "en": "Tailwind vs Css Modules — Engineering Benchmark & Decision Guide",
+    "ar": "مقارنة هندسية شاملة: Tailwind مقابل Css Modules",
+    "verdict": "Detailed architectural trade-offs comparing latency, memory footprint, developer ergonomics, and production FinOps between Tailwind and Css Modules.",
+    "tool": "index.php"
+  },
+  {
+    "id": "nextjs-vs-astro",
+    "en": "Nextjs vs Astro — Engineering Benchmark & Decision Guide",
+    "ar": "مقارنة هندسية شاملة: Nextjs مقابل Astro",
+    "verdict": "Detailed architectural trade-offs comparing latency, memory footprint, developer ergonomics, and production FinOps between Nextjs and Astro.",
+    "tool": "index.php"
+  },
+  {
+    "id": "react-vs-svelte-5",
+    "en": "React vs Svelte 5 — Engineering Benchmark & Decision Guide",
+    "ar": "مقارنة هندسية شاملة: React مقابل Svelte 5",
+    "verdict": "Detailed architectural trade-offs comparing latency, memory footprint, developer ergonomics, and production FinOps between React and Svelte 5.",
+    "tool": "index.php"
+  },
+  {
+    "id": "zustand-vs-redux",
+    "en": "Zustand vs Redux — Engineering Benchmark & Decision Guide",
+    "ar": "مقارنة هندسية شاملة: Zustand مقابل Redux",
+    "verdict": "Detailed architectural trade-offs comparing latency, memory footprint, developer ergonomics, and production FinOps between Zustand and Redux.",
+    "tool": "index.php"
+  },
+  {
+    "id": "tanstack-query-vs-swr",
+    "en": "Tanstack Query vs Swr — Engineering Benchmark & Decision Guide",
+    "ar": "مقارنة هندسية شاملة: Tanstack Query مقابل Swr",
+    "verdict": "Detailed architectural trade-offs comparing latency, memory footprint, developer ergonomics, and production FinOps between Tanstack Query and Swr.",
+    "tool": "index.php"
+  },
+  {
+    "id": "sqlite-wal-vs-postgres",
+    "en": "Sqlite Wal vs Postgres — Engineering Benchmark & Decision Guide",
+    "ar": "مقارنة هندسية شاملة: Sqlite Wal مقابل Postgres",
+    "verdict": "Detailed architectural trade-offs comparing latency, memory footprint, developer ergonomics, and production FinOps between Sqlite Wal and Postgres.",
+    "tool": "index.php"
+  },
+  {
+    "id": "clickhouse-vs-snowflake",
+    "en": "Clickhouse vs Snowflake — Engineering Benchmark & Decision Guide",
+    "ar": "مقارنة هندسية شاملة: Clickhouse مقابل Snowflake",
+    "verdict": "Detailed architectural trade-offs comparing latency, memory footprint, developer ergonomics, and production FinOps between Clickhouse and Snowflake.",
+    "tool": "index.php"
+  },
+  {
+    "id": "duckdb-vs-pandas",
+    "en": "Duckdb vs Pandas — Engineering Benchmark & Decision Guide",
+    "ar": "مقارنة هندسية شاملة: Duckdb مقابل Pandas",
+    "verdict": "Detailed architectural trade-offs comparing latency, memory footprint, developer ergonomics, and production FinOps between Duckdb and Pandas.",
+    "tool": "index.php"
+  },
+  {
+    "id": "polars-vs-pandas",
+    "en": "Polars vs Pandas — Engineering Benchmark & Decision Guide",
+    "ar": "مقارنة هندسية شاملة: Polars مقابل Pandas",
+    "verdict": "Detailed architectural trade-offs comparing latency, memory footprint, developer ergonomics, and production FinOps between Polars and Pandas.",
+    "tool": "index.php"
+  },
+  {
+    "id": "kafka-vs-rabbitmq",
+    "en": "Kafka vs Rabbitmq — Engineering Benchmark & Decision Guide",
+    "ar": "مقارنة هندسية شاملة: Kafka مقابل Rabbitmq",
+    "verdict": "Detailed architectural trade-offs comparing latency, memory footprint, developer ergonomics, and production FinOps between Kafka and Rabbitmq.",
+    "tool": "index.php"
+  },
+  {
+    "id": "terraform-vs-pulumi",
+    "en": "Terraform vs Pulumi — Engineering Benchmark & Decision Guide",
+    "ar": "مقارنة هندسية شاملة: Terraform مقابل Pulumi",
+    "verdict": "Detailed architectural trade-offs comparing latency, memory footprint, developer ergonomics, and production FinOps between Terraform and Pulumi.",
+    "tool": "index.php"
+  },
+  {
+    "id": "kubernetes-vs-nomad",
+    "en": "Kubernetes vs Nomad — Engineering Benchmark & Decision Guide",
+    "ar": "مقارنة هندسية شاملة: Kubernetes مقابل Nomad",
+    "verdict": "Detailed architectural trade-offs comparing latency, memory footprint, developer ergonomics, and production FinOps between Kubernetes and Nomad.",
+    "tool": "index.php"
+  },
+  {
+    "id": "github-actions-vs-gitlab-ci",
+    "en": "Github Actions vs Gitlab Ci — Engineering Benchmark & Decision Guide",
+    "ar": "مقارنة هندسية شاملة: Github Actions مقابل Gitlab Ci",
+    "verdict": "Detailed architectural trade-offs comparing latency, memory footprint, developer ergonomics, and production FinOps between Github Actions and Gitlab Ci.",
+    "tool": "index.php"
+  },
+  {
+    "id": "cursor-vs-claude-code",
+    "en": "Cursor vs Claude Code — Engineering Benchmark & Decision Guide",
+    "ar": "مقارنة هندسية شاملة: Cursor مقابل Claude Code",
+    "verdict": "Detailed architectural trade-offs comparing latency, memory footprint, developer ergonomics, and production FinOps between Cursor and Claude Code.",
+    "tool": "index.php"
+  },
+  {
+    "id": "bm25-vs-vector-search",
+    "en": "Bm25 vs Vector Search — Engineering Benchmark & Decision Guide",
+    "ar": "مقارنة هندسية شاملة: Bm25 مقابل Vector Search",
+    "verdict": "Detailed architectural trade-offs comparing latency, memory footprint, developer ergonomics, and production FinOps between Bm25 and Vector Search.",
+    "tool": "index.php"
+  },
+  {
+    "id": "rag-vs-fine-tuning",
+    "en": "Rag vs Fine Tuning — Engineering Benchmark & Decision Guide",
+    "ar": "مقارنة هندسية شاملة: Rag مقابل Fine Tuning",
+    "verdict": "Detailed architectural trade-offs comparing latency, memory footprint, developer ergonomics, and production FinOps between Rag and Fine Tuning.",
+    "tool": "index.php"
+  },
+  {
+    "id": "batch-api-vs-realtime-llm",
+    "en": "Batch Api vs Realtime Llm — Engineering Benchmark & Decision Guide",
+    "ar": "مقارنة هندسية شاملة: Batch Api مقابل Realtime Llm",
+    "verdict": "Detailed architectural trade-offs comparing latency, memory footprint, developer ergonomics, and production FinOps between Batch Api and Realtime Llm.",
+    "tool": "index.php"
+  },
+  {
+    "id": "json-vs-protobuf-vs-msgpack",
+    "en": "Json vs Protobuf vs Msgpack — Engineering Benchmark & Decision Guide",
+    "ar": "مقارنة هندسية شاملة: Json مقابل Protobuf vs Msgpack",
+    "verdict": "Detailed architectural trade-offs comparing latency, memory footprint, developer ergonomics, and production FinOps between Json and Protobuf vs Msgpack.",
+    "tool": "index.php"
+  },
+  {
+    "id": "yaml-vs-toml-vs-jsonc",
+    "en": "Yaml vs Toml vs Jsonc — Engineering Benchmark & Decision Guide",
+    "ar": "مقارنة هندسية شاملة: Yaml مقابل Toml vs Jsonc",
+    "verdict": "Detailed architectural trade-offs comparing latency, memory footprint, developer ergonomics, and production FinOps between Yaml and Toml vs Jsonc.",
+    "tool": "index.php"
+  },
+  {
+    "id": "ulid-vs-uuidv7",
+    "en": "Ulid vs Uuidv7 — Engineering Benchmark & Decision Guide",
+    "ar": "مقارنة هندسية شاملة: Ulid مقابل Uuidv7",
+    "verdict": "Detailed architectural trade-offs comparing latency, memory footprint, developer ergonomics, and production FinOps between Ulid and Uuidv7.",
+    "tool": "index.php"
+  },
+  {
+    "id": "cursor-pagination-vs-offset",
+    "en": "Cursor Pagination vs Offset — Engineering Benchmark & Decision Guide",
+    "ar": "مقارنة هندسية شاملة: Cursor Pagination مقابل Offset",
+    "verdict": "Detailed architectural trade-offs comparing latency, memory footprint, developer ergonomics, and production FinOps between Cursor Pagination and Offset.",
+    "tool": "index.php"
+  },
+  {
+    "id": "optimistic-vs-pessimistic-locking",
+    "en": "Optimistic vs Pessimistic Locking — Engineering Benchmark & Decision Guide",
+    "ar": "مقارنة هندسية شاملة: Optimistic مقابل Pessimistic Locking",
+    "verdict": "Detailed architectural trade-offs comparing latency, memory footprint, developer ergonomics, and production FinOps between Optimistic and Pessimistic Locking.",
+    "tool": "index.php"
+  },
+  {
+    "id": "rbac-vs-abac",
+    "en": "Rbac vs Abac — Engineering Benchmark & Decision Guide",
+    "ar": "مقارنة هندسية شاملة: Rbac مقابل Abac",
+    "verdict": "Detailed architectural trade-offs comparing latency, memory footprint, developer ergonomics, and production FinOps between Rbac and Abac.",
+    "tool": "index.php"
+  },
+  {
+    "id": "oauth2-pkce-vs-implicit",
+    "en": "Oauth2 Pkce vs Implicit — Engineering Benchmark & Decision Guide",
+    "ar": "مقارنة هندسية شاملة: Oauth2 Pkce مقابل Implicit",
+    "verdict": "Detailed architectural trade-offs comparing latency, memory footprint, developer ergonomics, and production FinOps between Oauth2 Pkce and Implicit.",
+    "tool": "index.php"
+  },
+  {
+    "id": "tls12-vs-tls13",
+    "en": "Tls12 vs Tls13 — Engineering Benchmark & Decision Guide",
+    "ar": "مقارنة هندسية شاملة: Tls12 مقابل Tls13",
+    "verdict": "Detailed architectural trade-offs comparing latency, memory footprint, developer ergonomics, and production FinOps between Tls12 and Tls13.",
+    "tool": "index.php"
+  },
+  {
+    "id": "zstd-vs-gzip-vs-brotli",
+    "en": "Zstd vs Gzip vs Brotli — Engineering Benchmark & Decision Guide",
+    "ar": "مقارنة هندسية شاملة: Zstd مقابل Gzip vs Brotli",
+    "verdict": "Detailed architectural trade-offs comparing latency, memory footprint, developer ergonomics, and production FinOps between Zstd and Gzip vs Brotli.",
+    "tool": "index.php"
+  },
+  {
+    "id": "webp-vs-avif",
+    "en": "Webp vs Avif — Engineering Benchmark & Decision Guide",
+    "ar": "مقارنة هندسية شاملة: Webp مقابل Avif",
+    "verdict": "Detailed architectural trade-offs comparing latency, memory footprint, developer ergonomics, and production FinOps between Webp and Avif.",
+    "tool": "index.php"
+  },
+  {
+    "id": "svg-inline-vs-img",
+    "en": "Svg Inline vs Img — Engineering Benchmark & Decision Guide",
+    "ar": "مقارنة هندسية شاملة: Svg Inline مقابل Img",
+    "verdict": "Detailed architectural trade-offs comparing latency, memory footprint, developer ergonomics, and production FinOps between Svg Inline and Img.",
+    "tool": "index.php"
+  },
+  {
+    "id": "rem-vs-px-vs-clamp",
+    "en": "Rem vs Px vs Clamp — Engineering Benchmark & Decision Guide",
+    "ar": "مقارنة هندسية شاملة: Rem مقابل Px vs Clamp",
+    "verdict": "Detailed architectural trade-offs comparing latency, memory footprint, developer ergonomics, and production FinOps between Rem and Px vs Clamp.",
+    "tool": "index.php"
+  },
+  {
+    "id": "squash-merge-vs-rebase",
+    "en": "Squash Merge vs Rebase — Engineering Benchmark & Decision Guide",
+    "ar": "مقارنة هندسية شاملة: Squash Merge مقابل Rebase",
+    "verdict": "Detailed architectural trade-offs comparing latency, memory footprint, developer ergonomics, and production FinOps between Squash Merge and Rebase.",
+    "tool": "index.php"
+  }
+]
