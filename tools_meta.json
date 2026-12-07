@@ -2248,5 +2248,455 @@
     "ar": "محول مسارات OpenAPI 3 إلى مصفوفة أدوات MCP تلقائياً",
     "desc_en": "Transform existing REST OpenAPI `paths` directly into Model Context Protocol `TOOLS` definitions.",
     "desc_ar": "حوّل أي واجهة REST API موجودة لديك فوراً إلى أدوات يفهمها ويستدعيها وكيل الذكاء الاصطناعي."
+  },
+  {
+    "id": "zatca-qr-tlv-encoder",
+    "icon": "💳",
+    "cat": "FinTech",
+    "en": "ZATCA Phase-1/2 TLV Base64 QR Encoder",
+    "ar": "مولد باركود الفاتورة الإلكترونية ZATCA TLV Base64",
+    "desc_en": "ZATCA Phase-1/2 TLV Base64 QR Encoder — 100% client-side zero-latency developer tool in your browser.",
+    "desc_ar": "مولد باركود الفاتورة الإلكترونية ZATCA TLV Base64 — أداة فورية تعمل محلياً داخل متصفحك بخصوصية 100% بدون رفع بياناتك."
+  },
+  {
+    "id": "zatca-qr-tlv-decoder",
+    "icon": "🧾",
+    "cat": "FinTech",
+    "en": "ZATCA e-Invoice TLV Base64 QR Decoder",
+    "ar": "مفكك وفاحص باركود الفاتورة الإلكترونية ZATCA",
+    "desc_en": "ZATCA e-Invoice TLV Base64 QR Decoder — 100% client-side zero-latency developer tool in your browser.",
+    "desc_ar": "مفكك وفاحص باركود الفاتورة الإلكترونية ZATCA — أداة فورية تعمل محلياً داخل متصفحك بخصوصية 100% بدون رفع بياناتك."
+  },
+  {
+    "id": "mena-iban-mod97-validator",
+    "icon": "🏦",
+    "cat": "FinTech",
+    "en": "MENA & Global IBAN Mod-97 Validator",
+    "ar": "فاحص رقم الآيبان البنكي IBAN للدول العربية والعالمية",
+    "desc_en": "MENA & Global IBAN Mod-97 Validator — 100% client-side zero-latency developer tool in your browser.",
+    "desc_ar": "فاحص رقم الآيبان البنكي IBAN للدول العربية والعالمية — أداة فورية تعمل محلياً داخل متصفحك بخصوصية 100% بدون رفع بياناتك."
+  },
+  {
+    "id": "luhn-card-checksum-auditor",
+    "icon": "💳",
+    "cat": "FinTech",
+    "en": "Luhn Checksum & BIN Format Auditor",
+    "ar": "فاحص خوارزمية Luhn وصحة أرقام البطاقات",
+    "desc_en": "Luhn Checksum & BIN Format Auditor — 100% client-side zero-latency developer tool in your browser.",
+    "desc_ar": "فاحص خوارزمية Luhn وصحة أرقام البطاقات — أداة فورية تعمل محلياً داخل متصفحك بخصوصية 100% بدون رفع بياناتك."
+  },
+  {
+    "id": "vat-invoice-minor-units",
+    "icon": "🧮",
+    "cat": "FinTech",
+    "en": "Zero-Float Minor-Unit VAT Calculator",
+    "ar": "حاسبة ضريبة القيمة المضافة الدقيقة بدون أخطاء العشرية",
+    "desc_en": "Zero-Float Minor-Unit VAT Calculator — 100% client-side zero-latency developer tool in your browser.",
+    "desc_ar": "حاسبة ضريبة القيمة المضافة الدقيقة بدون أخطاء العشرية — أداة فورية تعمل محلياً داخل متصفحك بخصوصية 100% بدون رفع بياناتك."
+  },
+  {
+    "id": "zakat-nisab-ledger-calc",
+    "icon": "🕌",
+    "cat": "FinTech",
+    "en": "Corporate & Gold Zakat Calculator (2.5% / 2.577%)",
+    "ar": "حاسبة زكاة المال والشركات والذهب المعيارية",
+    "desc_en": "Corporate & Gold Zakat Calculator (2.5% / 2.577%) — 100% client-side zero-latency developer tool in your browser.",
+    "desc_ar": "حاسبة زكاة المال والشركات والذهب المعيارية — أداة فورية تعمل محلياً داخل متصفحك بخصوصية 100% بدون رفع بياناتك."
+  },
+  {
+    "id": "iso20022-pain001-xml-gen",
+    "icon": "🏛️",
+    "cat": "FinTech",
+    "en": "ISO 20022 pain.001 Wire Transfer XML Builder",
+    "ar": "مولد رسائل التحويل البنكي ISO 20022 pain.001 XML",
+    "desc_en": "ISO 20022 pain.001 Wire Transfer XML Builder — 100% client-side zero-latency developer tool in your browser.",
+    "desc_ar": "مولد رسائل التحويل البنكي ISO 20022 pain.001 XML — أداة فورية تعمل محلياً داخل متصفحك بخصوصية 100% بدون رفع بياناتك."
+  },
+  {
+    "id": "webhook-hmac-replay-guard",
+    "icon": "🔏",
+    "cat": "FinTech",
+    "en": "Payment Webhook Timestamp & Replay Auditor",
+    "ar": "فاحص تواقيع وحماية تكرار Webhooks للدفع الإلكتروني",
+    "desc_en": "Payment Webhook Timestamp & Replay Auditor — 100% client-side zero-latency developer tool in your browser.",
+    "desc_ar": "فاحص تواقيع وحماية تكرار Webhooks للدفع الإلكتروني — أداة فورية تعمل محلياً داخل متصفحك بخصوصية 100% بدون رفع بياناتك."
+  },
+  {
+    "id": "currency-minor-unit-scaler",
+    "icon": "💱",
+    "cat": "FinTech",
+    "en": "ISO 4217 Currency Minor-Unit Exponent Mapper",
+    "ar": "محول وحدات العملات الصغرى (هللة / قرش / فلس / سنت)",
+    "desc_en": "ISO 4217 Currency Minor-Unit Exponent Mapper — 100% client-side zero-latency developer tool in your browser.",
+    "desc_ar": "محول وحدات العملات الصغرى (هللة / قرش / فلس / سنت) — أداة فورية تعمل محلياً داخل متصفحك بخصوصية 100% بدون رفع بياناتك."
+  },
+  {
+    "id": "hijri-gregorian-iso-mapper",
+    "icon": "📅",
+    "cat": "FinTech",
+    "en": "Civil Hijri & Gregorian ISO Date Converter",
+    "ar": "محول التاريخ الهجري والميلادي الفوري بصيغة ISO",
+    "desc_en": "Civil Hijri & Gregorian ISO Date Converter — 100% client-side zero-latency developer tool in your browser.",
+    "desc_ar": "محول التاريخ الهجري والميلادي الفوري بصيغة ISO — أداة فورية تعمل محلياً داخل متصفحك بخصوصية 100% بدون رفع بياناتك."
+  },
+  {
+    "id": "arabic-diacritics-stripper",
+    "icon": "🔤",
+    "cat": "Arabic & i18n",
+    "en": "Arabic Tashkeel & Diacritics Stripper",
+    "ar": "مزيل التشكيل والحركات من النصوص العربية",
+    "desc_en": "Arabic Tashkeel & Diacritics Stripper — 100% client-side zero-latency developer tool in your browser.",
+    "desc_ar": "مزيل التشكيل والحركات من النصوص العربية — أداة فورية تعمل محلياً داخل متصفحك بخصوصية 100% بدون رفع بياناتك."
+  },
+  {
+    "id": "arabic-tatweel-normalizer",
+    "icon": "✍️",
+    "cat": "Arabic & i18n",
+    "en": "Arabic Alef/Ya/Tatweel Search Normalizer",
+    "ar": "موحد الهمزات والألف والتطويل لمحركات البحث العربية",
+    "desc_en": "Arabic Alef/Ya/Tatweel Search Normalizer — 100% client-side zero-latency developer tool in your browser.",
+    "desc_ar": "موحد الهمزات والألف والتطويل لمحركات البحث العربية — أداة فورية تعمل محلياً داخل متصفحك بخصوصية 100% بدون رفع بياناتك."
+  },
+  {
+    "id": "arabic-buckwalter-translit",
+    "icon": "🔡",
+    "cat": "Arabic & i18n",
+    "en": "Arabic to Buckwalter & Safe Latin Transliterator",
+    "ar": "محول النص العربي إلى حروف لاتينية معيارية (Transliteration)",
+    "desc_en": "Arabic to Buckwalter & Safe Latin Transliterator — 100% client-side zero-latency developer tool in your browser.",
+    "desc_ar": "محول النص العربي إلى حروف لاتينية معيارية (Transliteration) — أداة فورية تعمل محلياً داخل متصفحك بخصوصية 100% بدون رفع بياناتك."
+  },
+  {
+    "id": "arabic-numerals-converter",
+    "icon": "🔢",
+    "cat": "Arabic & i18n",
+    "en": "Eastern/Western Arabic Numerals Converter",
+    "ar": "محول الأرقام الهندية (٠١٢٣) والعربية (0123)",
+    "desc_en": "Eastern/Western Arabic Numerals Converter — 100% client-side zero-latency developer tool in your browser.",
+    "desc_ar": "محول الأرقام الهندية (٠١٢٣) والعربية (0123) — أداة فورية تعمل محلياً داخل متصفحك بخصوصية 100% بدون رفع بياناتك."
+  },
+  {
+    "id": "rtl-bidi-isolate-wrapper",
+    "icon": "↔️",
+    "cat": "Arabic & i18n",
+    "en": "Unicode Bidi Isolate Wrapper for Mixed RTL/LTR",
+    "ar": "معالج تداخل النصوص العربية مع الإنجليزية والأكواد (Unicode Bidi)",
+    "desc_en": "Unicode Bidi Isolate Wrapper for Mixed RTL/LTR — 100% client-side zero-latency developer tool in your browser.",
+    "desc_ar": "معالج تداخل النصوص العربية مع الإنجليزية والأكواد (Unicode Bidi) — أداة فورية تعمل محلياً داخل متصفحك بخصوصية 100% بدون رفع بياناتك."
+  },
+  {
+    "id": "gettext-po-to-json-i18n",
+    "icon": "🌐",
+    "cat": "Arabic & i18n",
+    "en": "Gettext .PO to Nested i18n JSON Converter",
+    "ar": "محول ملفات الترجمة Gettext PO إلى JSON",
+    "desc_en": "Gettext .PO to Nested i18n JSON Converter — 100% client-side zero-latency developer tool in your browser.",
+    "desc_ar": "محول ملفات الترجمة Gettext PO إلى JSON — أداة فورية تعمل محلياً داخل متصفحك بخصوصية 100% بدون رفع بياناتك."
+  },
+  {
+    "id": "arb-flutter-l10n-validator",
+    "icon": "📱",
+    "cat": "Arabic & i18n",
+    "en": "Flutter .ARB Localization Placeholder Auditor",
+    "ar": "فاحص ملفات ترجمة فلاتر ARB والمتغيرات المفقودة",
+    "desc_en": "Flutter .ARB Localization Placeholder Auditor — 100% client-side zero-latency developer tool in your browser.",
+    "desc_ar": "فاحص ملفات ترجمة فلاتر ARB والمتغيرات المفقودة — أداة فورية تعمل محلياً داخل متصفحك بخصوصية 100% بدون رفع بياناتك."
+  },
+  {
+    "id": "arabic-seo-slug-generator",
+    "icon": "🔗",
+    "cat": "Arabic & i18n",
+    "en": "Bilingual Arabic/English SEO URL Slugifier",
+    "ar": "مولد روابط السيو النظيفة بالعربية والإنجليزية",
+    "desc_en": "Bilingual Arabic/English SEO URL Slugifier — 100% client-side zero-latency developer tool in your browser.",
+    "desc_ar": "مولد روابط السيو النظيفة بالعربية والإنجليزية — أداة فورية تعمل محلياً داخل متصفحك بخصوصية 100% بدون رفع بياناتك."
+  },
+  {
+    "id": "oauth2-pkce-challenge-gen",
+    "icon": "🔑",
+    "cat": "Security",
+    "en": "OAuth 2.1 PKCE Code Verifier & S256 Challenge",
+    "ar": "مولد OAuth 2.1 PKCE Verifier & S256 Challenge",
+    "desc_en": "OAuth 2.1 PKCE Code Verifier & S256 Challenge — 100% client-side zero-latency developer tool in your browser.",
+    "desc_ar": "مولد OAuth 2.1 PKCE Verifier & S256 Challenge — أداة فورية تعمل محلياً داخل متصفحك بخصوصية 100% بدون رفع بياناتك."
+  },
+  {
+    "id": "webauthn-relying-party-cfg",
+    "icon": "🪪",
+    "cat": "Security",
+    "en": "WebAuthn / Passkeys Relying Party JSON Builder",
+    "ar": "مولد إعدادات الدخول بالبصمة Passkeys / WebAuthn",
+    "desc_en": "WebAuthn / Passkeys Relying Party JSON Builder — 100% client-side zero-latency developer tool in your browser.",
+    "desc_ar": "مولد إعدادات الدخول بالبصمة Passkeys / WebAuthn — أداة فورية تعمل محلياً داخل متصفحك بخصوصية 100% بدون رفع بياناتك."
+  },
+  {
+    "id": "jwks-rsa-keyset-linter",
+    "icon": "🛡️",
+    "cat": "Security",
+    "en": "OIDC /.well-known/jwks.json Security Linter",
+    "ar": "فاحص مفاتيح التوثيق العلنية OIDC JWKS",
+    "desc_en": "OIDC /.well-known/jwks.json Security Linter — 100% client-side zero-latency developer tool in your browser.",
+    "desc_ar": "فاحص مفاتيح التوثيق العلنية OIDC JWKS — أداة فورية تعمل محلياً داخل متصفحك بخصوصية 100% بدون رفع بياناتك."
+  },
+  {
+    "id": "totp-otpauth-uri-builder",
+    "icon": "⏱️",
+    "cat": "Security",
+    "en": "2FA TOTP otpauth:// URI & Setup Formatter",
+    "ar": "مولد روابط المصادقة الثنائية Google Authenticator TOTP",
+    "desc_en": "2FA TOTP otpauth:// URI & Setup Formatter — 100% client-side zero-latency developer tool in your browser.",
+    "desc_ar": "مولد روابط المصادقة الثنائية Google Authenticator TOTP — أداة فورية تعمل محلياً داخل متصفحك بخصوصية 100% بدون رفع بياناتك."
+  },
+  {
+    "id": "security-txt-rfc9116-gen",
+    "icon": "📜",
+    "cat": "Security",
+    "en": "RFC 9116 /.well-known/security.txt Generator",
+    "ar": "مولد ملف الإفصاح الأمني القياسي RFC 9116 security.txt",
+    "desc_en": "RFC 9116 /.well-known/security.txt Generator — 100% client-side zero-latency developer tool in your browser.",
+    "desc_ar": "مولد ملف الإفصاح الأمني القياسي RFC 9116 security.txt — أداة فورية تعمل محلياً داخل متصفحك بخصوصية 100% بدون رفع بياناتك."
+  },
+  {
+    "id": "subresource-integrity-sri",
+    "icon": "🔒",
+    "cat": "Security",
+    "en": "Subresource Integrity (SRI sha384) Tag Builder",
+    "ar": "مولد بصمة حماية ملفات CDN الخارجية (SRI sha384)",
+    "desc_en": "Subresource Integrity (SRI sha384) Tag Builder — 100% client-side zero-latency developer tool in your browser.",
+    "desc_ar": "مولد بصمة حماية ملفات CDN الخارجية (SRI sha384) — أداة فورية تعمل محلياً داخل متصفحك بخصوصية 100% بدون رفع بياناتك."
+  },
+  {
+    "id": "cors-header-matrix-tester",
+    "icon": "🚦",
+    "cat": "Security",
+    "en": "CORS Preflight & Credentials Policy Simulator",
+    "ar": "محاكي وفاحص توافق ترويسات CORS مع الكوكيز",
+    "desc_en": "CORS Preflight & Credentials Policy Simulator — 100% client-side zero-latency developer tool in your browser.",
+    "desc_ar": "محاكي وفاحص توافق ترويسات CORS مع الكوكيز — أداة فورية تعمل محلياً داخل متصفحك بخصوصية 100% بدون رفع بياناتك."
+  },
+  {
+    "id": "cookie-security-flags-audit",
+    "icon": "🍪",
+    "cat": "Security",
+    "en": "Set-Cookie HttpOnly/SameSite/Prefix Auditor",
+    "ar": "فاحص أمان ترويسة الكوكيز Set-Cookie",
+    "desc_en": "Set-Cookie HttpOnly/SameSite/Prefix Auditor — 100% client-side zero-latency developer tool in your browser.",
+    "desc_ar": "فاحص أمان ترويسة الكوكيز Set-Cookie — أداة فورية تعمل محلياً داخل متصفحك بخصوصية 100% بدون رفع بياناتك."
+  },
+  {
+    "id": "json-to-protobuf-proto3",
+    "icon": "📦",
+    "cat": "Codegen",
+    "en": "JSON Payload to Protocol Buffers (.proto3)",
+    "ar": "محول JSON إلى ملفات gRPC Protobuf v3",
+    "desc_en": "JSON Payload to Protocol Buffers (.proto3) — 100% client-side zero-latency developer tool in your browser.",
+    "desc_ar": "محول JSON إلى ملفات gRPC Protobuf v3 — أداة فورية تعمل محلياً داخل متصفحك بخصوصية 100% بدون رفع بياناتك."
+  },
+  {
+    "id": "json-to-graphql-sdl",
+    "icon": "🕸️",
+    "cat": "Codegen",
+    "en": "JSON Object to GraphQL Schema SDL Generator",
+    "ar": "محول JSON إلى مخطط GraphQL Type SDL",
+    "desc_en": "JSON Object to GraphQL Schema SDL Generator — 100% client-side zero-latency developer tool in your browser.",
+    "desc_ar": "محول JSON إلى مخطط GraphQL Type SDL — أداة فورية تعمل محلياً داخل متصفحك بخصوصية 100% بدون رفع بياناتك."
+  },
+  {
+    "id": "csv-to-markdown-table",
+    "icon": "📊",
+    "cat": "Data",
+    "en": "CSV / TSV to Aligned GFM Markdown Table",
+    "ar": "محول بيانات CSV إلى جداول Markdown منسقة",
+    "desc_en": "CSV / TSV to Aligned GFM Markdown Table — 100% client-side zero-latency developer tool in your browser.",
+    "desc_ar": "محول بيانات CSV إلى جداول Markdown منسقة — أداة فورية تعمل محلياً داخل متصفحك بخصوصية 100% بدون رفع بياناتك."
+  },
+  {
+    "id": "csv-to-sql-insert-batch",
+    "icon": "🗄️",
+    "cat": "Database",
+    "en": "CSV to Parameterized SQL Batch INSERT",
+    "ar": "محول ملفات CSV إلى أوامر SQL INSERT مجمعة",
+    "desc_en": "CSV to Parameterized SQL Batch INSERT — 100% client-side zero-latency developer tool in your browser.",
+    "desc_ar": "محول ملفات CSV إلى أوامر SQL INSERT مجمعة — أداة فورية تعمل محلياً داخل متصفحك بخصوصية 100% بدون رفع بياناتك."
+  },
+  {
+    "id": "ndjson-log-aggregator",
+    "icon": "📈",
+    "cat": "Observability",
+    "en": "NDJSON / JSONL Log Level & Latency Summarizer",
+    "ar": "محلل سجلات NDJSON وإحصائيات الأخطاء وزمن الاستجابة",
+    "desc_en": "NDJSON / JSONL Log Level & Latency Summarizer — 100% client-side zero-latency developer tool in your browser.",
+    "desc_ar": "محلل سجلات NDJSON وإحصائيات الأخطاء وزمن الاستجابة — أداة فورية تعمل محلياً داخل متصفحك بخصوصية 100% بدون رفع بياناتك."
+  },
+  {
+    "id": "toml-to-json-parser",
+    "icon": "⚙️",
+    "cat": "Data",
+    "en": "TOML Config (Cargo / pyproject) to JSON",
+    "ar": "محول ملفات الإعدادات TOML إلى JSON",
+    "desc_en": "TOML Config (Cargo / pyproject) to JSON — 100% client-side zero-latency developer tool in your browser.",
+    "desc_ar": "محول ملفات الإعدادات TOML إلى JSON — أداة فورية تعمل محلياً داخل متصفحك بخصوصية 100% بدون رفع بياناتك."
+  },
+  {
+    "id": "env-to-k8s-secret-manifest",
+    "icon": "☸️",
+    "cat": "DevOps",
+    "en": ".env File to Kubernetes Secret & ConfigMap YAML",
+    "ar": "محول ملف .env إلى Kubernetes Secret/ConfigMap",
+    "desc_en": ".env File to Kubernetes Secret & ConfigMap YAML — 100% client-side zero-latency developer tool in your browser.",
+    "desc_ar": "محول ملف .env إلى Kubernetes Secret/ConfigMap — أداة فورية تعمل محلياً داخل متصفحك بخصوصية 100% بدون رفع بياناتك."
+  },
+  {
+    "id": "har-network-waterfall-sum",
+    "icon": "🌊",
+    "cat": "Observability",
+    "en": "HAR JSON Slowest Endpoints & Payload Analyzer",
+    "ar": "محلل ملفات الشبكة HAR لاكتشاف أبطأ الطلبات",
+    "desc_en": "HAR JSON Slowest Endpoints & Payload Analyzer — 100% client-side zero-latency developer tool in your browser.",
+    "desc_ar": "محلل ملفات الشبكة HAR لاكتشاف أبطأ الطلبات — أداة فورية تعمل محلياً داخل متصفحك بخصوصية 100% بدون رفع بياناتك."
+  },
+  {
+    "id": "k8s-networkpolicy-zero-trust",
+    "icon": "🧱",
+    "cat": "DevOps",
+    "en": "Kubernetes Zero-Trust NetworkPolicy Generator",
+    "ar": "مولد سياسات عزل الشبكة Kubernetes Zero-Trust NetworkPolicy",
+    "desc_en": "Kubernetes Zero-Trust NetworkPolicy Generator — 100% client-side zero-latency developer tool in your browser.",
+    "desc_ar": "مولد سياسات عزل الشبكة Kubernetes Zero-Trust NetworkPolicy — أداة فورية تعمل محلياً داخل متصفحك بخصوصية 100% بدون رفع بياناتك."
+  },
+  {
+    "id": "k8s-hpa-autoscaler-yaml",
+    "icon": "⚖️",
+    "cat": "DevOps",
+    "en": "Kubernetes HPA v2 CPU/Memory Autoscaler Builder",
+    "ar": "مولد التوسع التلقائي Kubernetes HorizontalPodAutoscaler v2",
+    "desc_en": "Kubernetes HPA v2 CPU/Memory Autoscaler Builder — 100% client-side zero-latency developer tool in your browser.",
+    "desc_ar": "مولد التوسع التلقائي Kubernetes HorizontalPodAutoscaler v2 — أداة فورية تعمل محلياً داخل متصفحك بخصوصية 100% بدون رفع بياناتك."
+  },
+  {
+    "id": "helm-values-schema-gen",
+    "icon": "⎈",
+    "cat": "DevOps",
+    "en": "Helm values.yaml to values.schema.json Builder",
+    "ar": "مولد مخطط التحقق values.schema.json لحزم Helm",
+    "desc_en": "Helm values.yaml to values.schema.json Builder — 100% client-side zero-latency developer tool in your browser.",
+    "desc_ar": "مولد مخطط التحقق values.schema.json لحزم Helm — أداة فورية تعمل محلياً داخل متصفحك بخصوصية 100% بدون رفع بياناتك."
+  },
+  {
+    "id": "systemd-timer-cron-builder",
+    "icon": "⏲️",
+    "cat": "DevOps",
+    "en": "Linux systemd .service + .timer Unit Pair Builder",
+    "ar": "مولد مهام لينكس المجدولة systemd Service & Timer",
+    "desc_en": "Linux systemd .service + .timer Unit Pair Builder — 100% client-side zero-latency developer tool in your browser.",
+    "desc_ar": "مولد مهام لينكس المجدولة systemd Service & Timer — أداة فورية تعمل محلياً داخل متصفحك بخصوصية 100% بدون رفع بياناتك."
+  },
+  {
+    "id": "logrotate-conf-generator",
+    "icon": "🔄",
+    "cat": "DevOps",
+    "en": "Linux /etc/logrotate.d Config Generator",
+    "ar": "مولد إعدادات تدوير وضغط السجلات Linux logrotate",
+    "desc_en": "Linux /etc/logrotate.d Config Generator — 100% client-side zero-latency developer tool in your browser.",
+    "desc_ar": "مولد إعدادات تدوير وضغط السجلات Linux logrotate — أداة فورية تعمل محلياً داخل متصفحك بخصوصية 100% بدون رفع بياناتك."
+  },
+  {
+    "id": "wireguard-peer-config-gen",
+    "icon": "🛡️",
+    "cat": "DevOps",
+    "en": "WireGuard wg0.conf Hub & Peer Tunnel Template",
+    "ar": "مولد قوالب شبكات VPN السريعة WireGuard wg0.conf",
+    "desc_en": "WireGuard wg0.conf Hub & Peer Tunnel Template — 100% client-side zero-latency developer tool in your browser.",
+    "desc_ar": "مولد قوالب شبكات VPN السريعة WireGuard wg0.conf — أداة فورية تعمل محلياً داخل متصفحك بخصوصية 100% بدون رفع بياناتك."
+  },
+  {
+    "id": "cloudflare-wrangler-toml-gen",
+    "icon": "☁️",
+    "cat": "DevOps",
+    "en": "Cloudflare Workers wrangler.toml Binding Builder",
+    "ar": "مولد ملف إعدادات Cloudflare Workers wrangler.toml",
+    "desc_en": "Cloudflare Workers wrangler.toml Binding Builder — 100% client-side zero-latency developer tool in your browser.",
+    "desc_ar": "مولد ملف إعدادات Cloudflare Workers wrangler.toml — أداة فورية تعمل محلياً داخل متصفحك بخصوصية 100% بدون رفع بياناتك."
+  },
+  {
+    "id": "github-dependabot-yml-gen",
+    "icon": "🤖",
+    "cat": "DevOps",
+    "en": "GitHub .github/dependabot.yml Multi-Ecosystem Gen",
+    "ar": "مولد تحديثات الحزم التلقائية GitHub Dependabot YAML",
+    "desc_en": "GitHub .github/dependabot.yml Multi-Ecosystem Gen — 100% client-side zero-latency developer tool in your browser.",
+    "desc_ar": "مولد تحديثات الحزم التلقائية GitHub Dependabot YAML — أداة فورية تعمل محلياً داخل متصفحك بخصوصية 100% بدون رفع بياناتك."
+  },
+  {
+    "id": "rag-chunk-overlap-simulator",
+    "icon": "✂️",
+    "cat": "AI & LLM",
+    "en": "RAG Text Chunker & Sliding Overlap Visualizer",
+    "ar": "مقسم نصوص RAG مع محاكاة التداخل Sliding Window Overlap",
+    "desc_en": "RAG Text Chunker & Sliding Overlap Visualizer — 100% client-side zero-latency developer tool in your browser.",
+    "desc_ar": "مقسم نصوص RAG مع محاكاة التداخل Sliding Window Overlap — أداة فورية تعمل محلياً داخل متصفحك بخصوصية 100% بدون رفع بياناتك."
+  },
+  {
+    "id": "mcp-claude-desktop-cfg-gen",
+    "icon": "🔌",
+    "cat": "AI & LLM",
+    "en": "MCP Server JSON Config Builder (Cursor / Claude)",
+    "ar": "مولد ملف ربط خوادم MCP لـ Cursor وClaude Desktop",
+    "desc_en": "MCP Server JSON Config Builder (Cursor / Claude) — 100% client-side zero-latency developer tool in your browser.",
+    "desc_ar": "مولد ملف ربط خوادم MCP لـ Cursor وClaude Desktop — أداة فورية تعمل محلياً داخل متصفحك بخصوصية 100% بدون رفع بياناتك."
+  },
+  {
+    "id": "llm-latency-ttft-tps-calc",
+    "icon": "⚡",
+    "cat": "AI & LLM",
+    "en": "LLM Streaming TTFT & Tokens/Sec UX Benchmark",
+    "ar": "حاسبة سرعة تدفق نماذج الذكاء الاصطناعي TTFT & TPS",
+    "desc_en": "LLM Streaming TTFT & Tokens/Sec UX Benchmark — 100% client-side zero-latency developer tool in your browser.",
+    "desc_ar": "حاسبة سرعة تدفق نماذج الذكاء الاصطناعي TTFT & TPS — أداة فورية تعمل محلياً داخل متصفحك بخصوصية 100% بدون رفع بياناتك."
+  },
+  {
+    "id": "vector-hnsw-ram-estimator",
+    "icon": "🧠",
+    "cat": "AI & LLM",
+    "en": "Vector DB HNSW Index RAM & Disk Estimator",
+    "ar": "حاسبة استهلاك الذاكرة لقواعد البيانات المتجهة pgvector / Qdrant",
+    "desc_en": "Vector DB HNSW Index RAM & Disk Estimator — 100% client-side zero-latency developer tool in your browser.",
+    "desc_ar": "حاسبة استهلاك الذاكرة لقواعد البيانات المتجهة pgvector / Qdrant — أداة فورية تعمل محلياً داخل متصفحك بخصوصية 100% بدون رفع بياناتك."
+  },
+  {
+    "id": "cosine-dot-product-calc",
+    "icon": "📐",
+    "cat": "AI & LLM",
+    "en": "Embedding Vector Cosine Similarity & L2 Distance",
+    "ar": "حاسبة تشابه المتجهات Cosine Similarity & L2 Distance",
+    "desc_en": "Embedding Vector Cosine Similarity & L2 Distance — 100% client-side zero-latency developer tool in your browser.",
+    "desc_ar": "حاسبة تشابه المتجهات Cosine Similarity & L2 Distance — أداة فورية تعمل محلياً داخل متصفحك بخصوصية 100% بدون رفع بياناتك."
+  },
+  {
+    "id": "jsonl-fine-tune-validator",
+    "icon": "🎯",
+    "cat": "AI & LLM",
+    "en": "LLM Fine-Tuning Chat JSONL Dataset Validator",
+    "ar": "فاحص سلامة ملفات تدريب النماذج JSONL Fine-Tuning",
+    "desc_en": "LLM Fine-Tuning Chat JSONL Dataset Validator — 100% client-side zero-latency developer tool in your browser.",
+    "desc_ar": "فاحص سلامة ملفات تدريب النماذج JSONL Fine-Tuning — أداة فورية تعمل محلياً داخل متصفحك بخصوصية 100% بدون رفع بياناتك."
+  },
+  {
+    "id": "prompt-template-var-linter",
+    "icon": "📝",
+    "cat": "AI & LLM",
+    "en": "Prompt Template {{variable}} & Unclosed Tag Linter",
+    "ar": "فاحص متغيرات قوالب الأوامر البرمجية Prompt Templates",
+    "desc_en": "Prompt Template {{variable}} & Unclosed Tag Linter — 100% client-side zero-latency developer tool in your browser.",
+    "desc_ar": "فاحص متغيرات قوالب الأوامر البرمجية Prompt Templates — أداة فورية تعمل محلياً داخل متصفحك بخصوصية 100% بدون رفع بياناتك."
+  },
+  {
+    "id": "agent-tool-schema-minifier",
+    "icon": "🗜️",
+    "cat": "AI & LLM",
+    "en": "MCP / Function-Calling JSON Schema Token Minifier",
+    "ar": "ضواغط مخططات أدوات الوكلاء لتقليل استهلاك التوكنز بنسبة 45%",
+    "desc_en": "MCP / Function-Calling JSON Schema Token Minifier — 100% client-side zero-latency developer tool in your browser.",
+    "desc_ar": "ضواغط مخططات أدوات الوكلاء لتقليل استهلاك التوكنز بنسبة 45% — أداة فورية تعمل محلياً داخل متصفحك بخصوصية 100% بدون رفع بياناتك."
   }
 ]

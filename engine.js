@@ -1976,3 +1976,390 @@ window.runDevTool = async function(toolId, rawInput) {
     return `Execution / Parse Error:\n${err.message}`;
   }
 };
+
+// ==================== WAVE 10 (v9.0.0): TOOLS #251-#300 ====================
+Object.assign(window.TOOL_SAMPLES, {
+  "zatca-qr-tlv-encoder": "seller=شركة حلول النمر الرقمية\nvat=300000000000003\ntime=2026-12-07T18:00:00Z\ntotal=1150.00\ntax=150.00",
+  "zatca-qr-tlv-decoder": "AQpFbE5lbWVyIEFJAg8zMDAwMDAwMDAwMDAwMDMDFDIwMjYtMTItMDdUMTg6MDA6MDBaBAcxMTUwLjAwBQUxNTAuMDA=",
+  "mena-iban-mod97-validator": "SA03 8000 0000 6080 1016 7519",
+  "luhn-card-checksum-auditor": "4532015112830366",
+  "vat-invoice-minor-units": "subtotal=1000.00\nrate=15\ncurrency=SAR",
+  "zakat-nisab-ledger-calc": "cash=250000\nreceivables=50000\nliabilities=20000\ngold_gram_price=320",
+  "iso20022-pain001-xml-gen": "msg_id=NEMER-2026-001\ndebtor=ElNemer Digital\niban=SA0380000000608010167519\namount=5000.00\ncurrency=SAR",
+  "webhook-hmac-replay-guard": "timestamp=1796660000\ntolerance_sec=300\npayload={\"event\":\"invoice.paid\",\"id\":\"evt_01\"}",
+  "currency-minor-unit-scaler": "amount=149.95\ncurrency=KWD",
+  "hijri-gregorian-iso-mapper": "2026-12-07",
+  "arabic-diacritics-stripper": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ — مَوْسُوعَةُ النَّمِرِ الْعَالَمِيَّةُ",
+  "arabic-tatweel-normalizer": "إِنَّ الذَّكـــاءَ الاصْطِنَاعِيَّ فِي مِصْرَ وَالسُّعُودِيَّةِ يتطوّرُ سريعاً",
+  "arabic-buckwalter-translit": "محمود النمر للحلول الرقمية",
+  "arabic-numerals-converter": "طلب رقم ٢٠٢٦/٩٨٧ بقيمة ١٤٥٠.٧٥ ج.م",
+  "rtl-bidi-isolate-wrapper": "تم دمج PR #486 في مستودع Hexagon/croner بنجاح",
+  "gettext-po-to-json-i18n": "msgid \"welcome_title\"\nmsgstr \"مرحباً بك في استوديو النمر\"\n\nmsgid \"save_btn\"\nmsgstr \"حفظ التعديلات\"",
+  "arb-flutter-l10n-validator": "{\"@@locale\":\"ar\",\"helloUser\":\"أهلاً {username}\",\"@helloUser\":{\"placeholders\":{\"username\":{\"type\":\"String\"}}}}",
+  "arabic-seo-slug-generator": "أفضل 10 أدوات الذكاء الاصطناعي للمبرمجين 2026!",
+  "oauth2-pkce-challenge-gen": "verifier_seed=elnemer-oauth2-pkce-demo-verifier-2026-secure-random",
+  "webauthn-relying-party-cfg": "rp_id=elnemer-ai.com\nrp_name=ElNemer Digital\nchallenge=dGVzdC1jaGFsbGVuZ2UtMjAyNg",
+  "jwks-rsa-keyset-linter": "{\"keys\":[{\"kty\":\"RSA\",\"kid\":\"2026-key-1\",\"use\":\"sig\",\"alg\":\"RS256\",\"n\":\"0vx7agoebGcQSuuPiLJXZptN9nndrQmbXEps2aiAFbWhM78LhWx4cbbfAAtVT86zwu1RK7aPFFxuhDR1L6tSoc_BJECPebWKRXjBZCiFV4n3oknjhMstn64tZ_2W-5JsGY4Hc5n9yBXArwl93lqt7_RN5w6Cf0h4QyQ5v-65YGjQR0_FDW2QvzqY368QQMicAtaSqzs8KJZgnYb9c7d0zgdAZHzu6qMQvRL5hajrn1n91CbOpbISD08qNLyrdkt-bFTWhAI4vMQFh6WeZu0fM4lFd2NcRwr3XPksINHaQ-G_xBniIqbw0Ls1jF44-csFCur-kEgU8awapJzKnqDKgw\",\"e\":\"AQAB\"}]}",
+  "totp-otpauth-uri-builder": "issuer=ElNeMeR Cloud\naccount=admin@elnemer-ai.com\nsecret=JBSWY3DPEHPK3PXP\ndigits=6\nperiod=30",
+  "security-txt-rfc9116-gen": "contact=mailto:security@elnemer-ai.com\nexpires=2027-12-31T23:59:59Z\nlang=ar,en\ncanonical=https://elnemer-ai.com/.well-known/security.txt",
+  "subresource-integrity-sri": "console.log('ElNeMeR Verified Script v9.0.0');",
+  "cors-header-matrix-tester": "origin=https://app.elnemer-ai.com\nallow_origin=https://app.elnemer-ai.com\ncredentials=true\nmethod=POST",
+  "cookie-security-flags-audit": "Set-Cookie: __Host-sid=abc123xyz; Path=/; Secure; HttpOnly; SameSite=Lax",
+  "json-to-protobuf-proto3": "{\"id\":101,\"email\":\"eng@elnemer-ai.com\",\"is_verified\":true,\"tags\":[\"ai\",\"cloud\"]}",
+  "json-to-graphql-sdl": "{\"id\":\"usr_1\",\"name\":\"Mahmoud\",\"points\":3000,\"active\":true}",
+  "csv-to-markdown-table": "Tool,Stars,Language\nelnemer-devtools,120,Python\ncreate-elnemer-stack,85,Node.js",
+  "csv-to-sql-insert-batch": "id,name,role\n1,Mahmoud,Architect\n2,Ahmed,Engineer",
+  "ndjson-log-aggregator": "{\"level\":\"info\",\"ms\":24}\n{\"level\":\"error\",\"ms\":410}\n{\"level\":\"info\",\"ms\":31}",
+  "toml-to-json-parser": "[package]\nname = \"elnemer-core\"\nversion = \"9.0.0\"\nedition = \"2021\"",
+  "env-to-k8s-secret-manifest": "APP_ENV=production\nLOG_LEVEL=info\nAPI_TIMEOUT_MS=5000",
+  "har-network-waterfall-sum": "{\"log\":{\"entries\":[{\"request\":{\"method\":\"GET\",\"url\":\"https://api.example.com/users\"},\"time\":340,\"response\":{\"status\":200,\"bodySize\":18400}},{\"request\":{\"method\":\"POST\",\"url\":\"https://api.example.com/report\"},\"time\":920,\"response\":{\"status\":201,\"bodySize\":2100}}]}}",
+  "k8s-networkpolicy-zero-trust": "namespace=production\napp=payments-api\nallow_from_app=api-gateway\nport=8080",
+  "k8s-hpa-autoscaler-yaml": "name=web-api\nnamespace=prod\nmin=2\nmax=20\ncpu_pct=70",
+  "helm-values-schema-gen": "replicaCount=3\nimageTag=v9.0.0\nenableMetrics=true",
+  "systemd-timer-cron-builder": "name=elnemer-backup\ncmd=/usr/local/bin/backup.sh\ncalendar=*-*-* 03:00:00\nuser=www-data",
+  "logrotate-conf-generator": "path=/var/log/myapp/*.log\nrotate=14\nsize=50M",
+  "wireguard-peer-config-gen": "endpoint=vpn.example.com:51820\nsubnet=10.88.0.1/24\npeer_ip=10.88.0.2/32",
+  "cloudflare-wrangler-toml-gen": "name=elnemer-edge-api\nd1_db=prod_db\nkv_ns=CACHE_KV",
+  "github-dependabot-yml-gen": "ecosystems=npm,pip,docker,github-actions\nschedule=weekly",
+  "rag-chunk-overlap-simulator": "ElNeMeR Global Cloud Encyclopedia spans 7,000,000 volumes across 78 languages with Dual SHA-256 and Merkle verification for open-access scientific knowledge.",
+  "mcp-claude-desktop-cfg-gen": "name=elnemer-devtools\ncommand=npx\nargs=-y,elnemer-ai-rules",
+  "llm-latency-ttft-tps-calc": "ttft_ms=320\ntps=85\noutput_tokens=600",
+  "vector-hnsw-ram-estimator": "vectors=1000000\ndims=1536\nm_links=16\nquantization=fp16",
+  "cosine-dot-product-calc": "[0.12, 0.85, -0.34, 0.41]\n[0.15, 0.81, -0.29, 0.44]",
+  "jsonl-fine-tune-validator": "{\"messages\":[{\"role\":\"system\",\"content\":\"You are helpful.\"},{\"role\":\"user\",\"content\":\"Hi\"},{\"role\":\"assistant\",\"content\":\"Hello!\"}]}",
+  "prompt-template-var-linter": "You are reviewing {{repo_name}} in {{language}}. Focus on {{focus_area}} and return JSON.",
+  "agent-tool-schema-minifier": "{\"name\":\"search_docs\",\"description\":\"Search technical documentation\",\"parameters\":{\"type\":\"object\",\"properties\":{\"query\":{\"type\":\"string\",\"description\":\"The search query string to execute against the index\"}},\"required\":[\"query\"]}}"
+});
+const _prevRun250 = window.runDevTool;
+window.runDevTool = async function(toolId, rawInput) {
+  const input = String(rawInput || '').trim();
+  const kv = (txt) => Object.fromEntries(txt.split(/\r?\n/).map(l => l.split('=')).filter(p => p.length >= 2).map(p => [p[0].trim(), p.slice(1).join('=').trim()]));
+  const bytesToB64 = (u8) => {
+    if (typeof Buffer !== 'undefined') return Buffer.from(u8).toString('base64');
+    let s = ''; for (const b of u8) s += String.fromCharCode(b); return btoa(s);
+  };
+  const b64ToBytes = (b64) => {
+    if (typeof Buffer !== 'undefined') return new Uint8Array(Buffer.from(b64, 'base64'));
+    const bin = atob(b64); const u8 = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i); return u8;
+  };
+  try {
+    switch (toolId) {
+      case 'zatca-qr-tlv-encoder': {
+        const d = kv(input);
+        const fields = [[1, d.seller || 'ElNemer'], [2, d.vat || '300000000000003'], [3, d.time || '2026-12-07T18:00:00Z'], [4, d.total || '115.00'], [5, d.tax || '15.00']];
+        const enc = new TextEncoder();
+        const parts = [];
+        let totalLen = 0;
+        for (const [tag, val] of fields) {
+          const vb = enc.encode(val);
+          parts.push(new Uint8Array([tag, vb.length]), vb);
+          totalLen += 2 + vb.length;
+        }
+        const merged = new Uint8Array(totalLen);
+        let off = 0;
+        for (const p of parts) { merged.set(p, off); off += p.length; }
+        return JSON.stringify({ zatca_tlv_base64: bytesToB64(merged), byte_length: totalLen, fields: Object.fromEntries(fields) }, null, 2);
+      }
+      case 'zatca-qr-tlv-decoder': {
+        const u8 = b64ToBytes(input);
+        const dec = new TextDecoder();
+        const names = { 1: 'seller_name', 2: 'vat_registration', 3: 'invoice_timestamp', 4: 'invoice_total', 5: 'vat_total' };
+        const out = {};
+        let i = 0;
+        while (i + 2 <= u8.length) {
+          const tag = u8[i], len = u8[i + 1]; i += 2;
+          out[names[tag] || `tag_${tag}`] = dec.decode(u8.slice(i, i + len));
+          i += len;
+        }
+        return JSON.stringify(out, null, 2);
+      }
+      case 'mena-iban-mod97-validator': {
+        const clean = input.replace(/\s+/g, '').toUpperCase();
+        const lens = { SA: 24, EG: 29, AE: 23, KW: 30, QA: 29, BH: 22, JO: 30, DE: 22, GB: 22, FR: 27 };
+        const cc = clean.slice(0, 2);
+        const rearr = clean.slice(4) + clean.slice(0, 4);
+        let num = '';
+        for (const c of rearr) { const k = c.charCodeAt(0); num += (k >= 65 && k <= 90) ? String(k - 55) : c; }
+        let rem = 0n;
+        for (let i = 0; i < num.length; i += 9) rem = BigInt(String(rem) + num.slice(i, i + 9)) % 97n;
+        const lenOk = !lens[cc] || lens[cc] === clean.length;
+        return JSON.stringify({ iban: clean.replace(/(.{4})/g, '$1 ').trim(), country: cc, length: clean.length, expected_length: lens[cc] || 'standard', mod97_valid: rem === 1n && lenOk }, null, 2);
+      }
+      case 'luhn-card-checksum-auditor': {
+        const digits = input.replace(/\D/g, '');
+        let sum = 0, alt = false;
+        for (let i = digits.length - 1; i >= 0; i--) {
+          let n = Number(digits[i]);
+          if (alt) { n *= 2; if (n > 9) n -= 9; }
+          sum += n; alt = !alt;
+        }
+        const net = digits.startsWith('4') ? 'Visa' : /^5[1-5]/.test(digits) ? 'Mastercard' : /^3[47]/.test(digits) ? 'Amex' : 'Card';
+        return JSON.stringify({ network: net, length: digits.length, masked: digits.slice(0, 6) + '******' + digits.slice(-4), luhn_valid: digits.length >= 13 && sum % 10 === 0 }, null, 2);
+      }
+      case 'vat-invoice-minor-units': {
+        const d = kv(input);
+        const subMinor = Math.round(Number(d.subtotal || 100) * 100);
+        const rateBp = Math.round(Number(d.rate || 15) * 100);
+        const vatMinor = Math.round((subMinor * rateBp) / 10000);
+        const totMinor = subMinor + vatMinor;
+        return JSON.stringify({ currency: d.currency || 'SAR', subtotal_minor: subMinor, vat_minor: vatMinor, total_minor: totMinor, formatted_total: `${(totMinor / 100).toFixed(2)} ${d.currency || 'SAR'}` }, null, 2);
+      }
+      case 'zakat-nisab-ledger-calc': {
+        const d = kv(input);
+        const net = Number(d.cash || 0) + Number(d.receivables || 0) - Number(d.liabilities || 0);
+        const nisab = 85 * Number(d.gold_gram_price || 300);
+        const eligible = net >= nisab;
+        return JSON.stringify({ net_zakatable_wealth: net, gold_85g_nisab: nisab, zakat_due_hijri_2_5pct: eligible ? Number((net * 0.025).toFixed(2)) : 0, zakat_due_gregorian_2_577pct: eligible ? Number((net * 0.02577).toFixed(2)) : 0 }, null, 2);
+      }
+      case 'iso20022-pain001-xml-gen': {
+        const d = kv(input);
+        return `<?xml version="1.0" encoding="UTF-8"?>\n<Document xmlns="urn:iso:std:iso:20022:tech:xsd:pain.001.001.09">\n  <CstmrCdtTrfInitn>\n    <GrpHdr><MsgId>${d.msg_id || 'MSG-1'}</MsgId><NbOfTxs>1</NbOfTxs></GrpHdr>\n    <PmtInf><Dbtr><Nm>${d.debtor || 'Corp'}</Nm></Dbtr><DbtrAcct><Id><IBAN>${d.iban || ''}</IBAN></Id></DbtrAcct><Amt><InstdAmt Ccy="${d.currency || 'SAR'}">${d.amount || '100.00'}</InstdAmt></Amt></PmtInf>\n  </CstmrCdtTrfInitn>\n</Document>`;
+      }
+      case 'webhook-hmac-replay-guard': {
+        const d = kv(input);
+        const nowSec = Math.floor(Date.now() / 1000);
+        const skew = Math.abs(nowSec - Number(d.timestamp || nowSec));
+        const tol = Number(d.tolerance_sec || 300);
+        return JSON.stringify({ timestamp: Number(d.timestamp), tolerance_sec: tol, clock_skew_sec: skew, replay_window_safe: skew <= tol, canonical_signing_input: `${d.timestamp}.${d.payload || '{}'}` }, null, 2);
+      }
+      case 'currency-minor-unit-scaler': {
+        const d = kv(input);
+        const expMap = { KWD: 3, BHD: 3, OMR: 3, JOD: 3, JPY: 0, SAR: 2, EGP: 2, AED: 2, USD: 2, EUR: 2 };
+        const cur = (d.currency || 'USD').toUpperCase();
+        const exp = expMap[cur] ?? 2;
+        const minor = Math.round(Number(d.amount || 0) * (10 ** exp));
+        return JSON.stringify({ currency: cur, decimals: exp, major_amount: Number(d.amount || 0), integer_minor_units: minor }, null, 2);
+      }
+      case 'hijri-gregorian-iso-mapper': {
+        const dt = new Date(input || '2026-12-07');
+        const hijri = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura', { dateStyle: 'full' }).format(dt);
+        const hijriEn = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { year: 'numeric', month: 'long', day: 'numeric' }).format(dt);
+        return JSON.stringify({ iso_gregorian: dt.toISOString().slice(0, 10), umm_al_qura_ar: hijri, umm_al_qura_en: hijriEn }, null, 2);
+      }
+      case 'arabic-diacritics-stripper':
+        return input.replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]/g, '');
+      case 'arabic-tatweel-normalizer':
+        return input.replace(/\u0640/g, '').replace(/[إأآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/[\u064B-\u065F]/g, '');
+      case 'arabic-buckwalter-translit': {
+        const map = {'ا':'a','أ':'a','إ':'i','آ':'aa','ب':'b','ت':'t','ث':'th','ج':'j','ح':'h','خ':'kh','د':'d','ذ':'dh','ر':'r','ز':'z','س':'s','ش':'sh','ص':'s','ض':'d','ط':'t','ظ':'z','ع':'a','غ':'gh','ف':'f','ق':'q','ك':'k','ل':'l','م':'m','ن':'n','ه':'h','ة':'a','و':'w','ي':'y','ى':'a','ء':'','ئ':'y','ؤ':'w'};
+        return [...input].map(c => map[c] !== undefined ? map[c] : c).join('');
+      }
+      case 'arabic-numerals-converter': {
+        const e2w = input.replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
+        const w2e = e2w.replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[Number(d)]);
+        return JSON.stringify({ western_digits: e2w, eastern_arabic_digits: w2e }, null, 2);
+      }
+      case 'rtl-bidi-isolate-wrapper':
+        return input.replace(/([A-Za-z0-9_./#:-]+[A-Za-z0-9])/g, '\u2066$1\u2069');
+      case 'gettext-po-to-json-i18n': {
+        const out = {};
+        const rx = /msgid\s+"([^"]+)"\s+msgstr\s+"([^"]*)"/g;
+        let m; while ((m = rx.exec(input)) !== null) out[m[1]] = m[2];
+        return JSON.stringify(out, null, 2);
+      }
+      case 'arb-flutter-l10n-validator': {
+        const obj = JSON.parse(input);
+        const keys = Object.keys(obj).filter(k => !k.startsWith('@'));
+        const report = keys.map(k => {
+          const vars = [...String(obj[k]).matchAll(/\{(\w+)\}/g)].map(m => m[1]);
+          const declared = Object.keys(obj[`@${k}`]?.placeholders || {});
+          return { key: k, template_vars: vars, declared_placeholders: declared, synced: vars.every(v => declared.includes(v)) };
+        });
+        return JSON.stringify({ locale: obj['@@locale'] || 'unknown', entries: report }, null, 2);
+      }
+      case 'arabic-seo-slug-generator': {
+        const arSlug = input.trim().toLowerCase().replace(/[^\u0621-\u064Aa-z0-9\s-]/g, '').replace(/\s+/g, '-');
+        return JSON.stringify({ utf8_arabic_slug: arSlug, url_encoded: encodeURIComponent(arSlug) }, null, 2);
+      }
+      case 'oauth2-pkce-challenge-gen': {
+        const seed = (kv(input).verifier_seed || input || 'elnemer-pkce-seed-2026').padEnd(43, 'x').slice(0, 64);
+        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(seed));
+        const chal = bytesToB64(new Uint8Array(buf)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        return JSON.stringify({ code_challenge_method: 'S256', code_verifier: seed, code_challenge: chal }, null, 2);
+      }
+      case 'webauthn-relying-party-cfg': {
+        const d = kv(input);
+        return JSON.stringify({ publicKey: { rp: { id: d.rp_id || 'example.com', name: d.rp_name || 'App' }, challenge: d.challenge || 'Y2hhbGxlbmdl', pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }], userVerification: 'preferred', timeout: 60000 } }, null, 2);
+      }
+      case 'jwks-rsa-keyset-linter': {
+        const jwks = JSON.parse(input);
+        const audits = (jwks.keys || []).map(k => ({ kid: k.kid || 'MISSING_KID', kty: k.kty, alg: k.alg || 'UNPINNED_ALG', has_private_leak: Boolean(k.d || k.p || k.q), status: (k.d ? 'CRITICAL_PRIVATE_KEY_LEAK' : 'PUBLIC_SAFE') }));
+        return JSON.stringify({ key_count: audits.length, audits }, null, 2);
+      }
+      case 'totp-otpauth-uri-builder': {
+        const d = kv(input);
+        const iss = encodeURIComponent(d.issuer || 'ElNeMeR');
+        const acc = encodeURIComponent(d.account || 'user@example.com');
+        return `otpauth://totp/${iss}:${acc}?secret=${d.secret || 'JBSWY3DPEHPK3PXP'}&issuer=${iss}&algorithm=SHA1&digits=${d.digits || 6}&period=${d.period || 30}`;
+      }
+      case 'security-txt-rfc9116-gen': {
+        const d = kv(input);
+        return `Contact: ${d.contact || 'mailto:security@example.com'}\nExpires: ${d.expires || '2027-12-31T23:59:59Z'}\nPreferred-Languages: ${d.lang || 'en, ar'}\nCanonical: ${d.canonical || 'https://example.com/.well-known/security.txt'}`;
+      }
+      case 'subresource-integrity-sri': {
+        const buf = await crypto.subtle.digest('SHA-384', new TextEncoder().encode(input));
+        const h = `sha384-${bytesToB64(new Uint8Array(buf))}`;
+        return JSON.stringify({ integrity: h, html_tag: `<script src="https://cdn.example.com/app.min.js" integrity="${h}" crossorigin="anonymous"></script>` }, null, 2);
+      }
+      case 'cors-header-matrix-tester': {
+        const d = kv(input);
+        const cred = d.credentials === 'true';
+        const wild = d.allow_origin === '*';
+        const valid = !(cred && wild) && (wild || d.origin === d.allow_origin);
+        return JSON.stringify({ browser_allows_response: valid, warning: (cred && wild) ? 'Wildcard * forbidden when Access-Control-Allow-Credentials is true' : 'Clean CORS configuration' }, null, 2);
+      }
+      case 'cookie-security-flags-audit': {
+        const low = input.toLowerCase();
+        return JSON.stringify({ secure: low.includes('secure'), http_only: low.includes('httponly'), same_site: (low.match(/samesite=(\w+)/) || [null, 'missing'])[1], host_prefix_locked: input.includes('__Host-') }, null, 2);
+      }
+      case 'json-to-protobuf-proto3': {
+        const obj = JSON.parse(input);
+        const fields = Object.entries(obj).map(([k, v], i) => {
+          const t = Array.isArray(v) ? 'repeated string' : typeof v === 'boolean' ? 'bool' : typeof v === 'number' ? (Number.isInteger(v) ? 'int64' : 'double') : 'string';
+          return `  ${t} ${k} = ${i + 1};`;
+        }).join('\n');
+        return `syntax = "proto3";\npackage elnemer.v1;\n\nmessage GeneratedPayload {\n${fields}\n}`;
+      }
+      case 'json-to-graphql-sdl': {
+        const obj = JSON.parse(input);
+        const fields = Object.entries(obj).map(([k, v]) => `  ${k}: ${typeof v === 'boolean' ? 'Boolean!' : typeof v === 'number' ? (Number.isInteger(v) ? 'Int!' : 'Float!') : 'String!'}`).join('\n');
+        return `type GeneratedEntity {\n${fields}\n}`;
+      }
+      case 'csv-to-markdown-table': {
+        const rows = input.split(/\r?\n/).filter(Boolean).map(r => r.split(','));
+        const hdr = `| ${rows[0].join(' | ')} |`;
+        const sep = `| ${rows[0].map(() => '---').join(' | ')} |`;
+        const body = rows.slice(1).map(r => `| ${r.join(' | ')} |`).join('\n');
+        return [hdr, sep, body].join('\n');
+      }
+      case 'csv-to-sql-insert-batch': {
+        const rows = input.split(/\r?\n/).filter(Boolean).map(r => r.split(','));
+        const cols = rows[0].join(', ');
+        const vals = rows.slice(1).map(r => `(${r.map(v => /^\d+$/.test(v.trim()) ? v.trim() : `'${v.trim().replace(/'/g, "''")}'`).join(', ')})`).join(',\n  ');
+        return `INSERT INTO target_table (${cols})\nVALUES\n  ${vals};`;
+      }
+      case 'ndjson-log-aggregator': {
+        const items = input.split(/\r?\n/).filter(Boolean).map(l => JSON.parse(l));
+        const counts = {}; let lat = 0;
+        for (const it of items) { counts[it.level || 'unknown'] = (counts[it.level || 'unknown'] || 0) + 1; lat += Number(it.ms || 0); }
+        return JSON.stringify({ total_events: items.length, levels: counts, avg_latency_ms: Number((lat / Math.max(1, items.length)).toFixed(2)) }, null, 2);
+      }
+      case 'toml-to-json-parser': {
+        const out = {}; let sec = out;
+        for (const line of input.split(/\r?\n/)) {
+          const t = line.trim(); if (!t || t.startsWith('#')) continue;
+          if (t.startsWith('[') && t.endsWith(']')) { const k = t.slice(1, -1); out[k] = {}; sec = out[k]; }
+          else if (t.includes('=')) { const [k, ...r] = t.split('='); sec[k.trim()] = r.join('=').trim().replace(/^"|"$/g, ''); }
+        }
+        return JSON.stringify(out, null, 2);
+      }
+      case 'env-to-k8s-secret-manifest': {
+        const d = kv(input);
+        const dataLines = Object.entries(d).map(([k, v]) => `  ${k}: "${v}"`).join('\n');
+        return `apiVersion: v1\nkind: ConfigMap\nmetadata:\n  name: app-env-config\ndata:\n${dataLines}`;
+      }
+      case 'har-network-waterfall-sum': {
+        const har = JSON.parse(input);
+        const entries = (har.log?.entries || []).map(e => ({ method: e.request.method, url: e.request.url, status: e.response.status, time_ms: e.time, bytes: e.response.bodySize })).sort((a, b) => b.time_ms - a.time_ms);
+        return JSON.stringify({ slowest_requests: entries }, null, 2);
+      }
+      case 'k8s-networkpolicy-zero-trust': {
+        const d = kv(input);
+        return `apiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: ${d.app || 'api'}-zero-trust\n  namespace: ${d.namespace || 'default'}\nspec:\n  podSelector:\n    matchLabels: { app: ${d.app || 'api'} }\n  policyTypes: [Ingress, Egress]\n  ingress:\n    - from:\n        - podSelector:\n            matchLabels: { app: ${d.allow_from_app || 'gateway'} }\n      ports:\n        - protocol: TCP\n          port: ${d.port || 8080}`;
+      }
+      case 'k8s-hpa-autoscaler-yaml': {
+        const d = kv(input);
+        return `apiVersion: autoscaling/v2\nkind: HorizontalPodAutoscaler\nmetadata:\n  name: ${d.name || 'app'}-hpa\n  namespace: ${d.namespace || 'prod'}\nspec:\n  scaleTargetRef: { apiVersion: apps/v1, kind: Deployment, name: ${d.name || 'app'} }\n  minReplicas: ${d.min || 2}\n  maxReplicas: ${d.max || 15}\n  metrics:\n    - type: Resource\n      resource: { name: cpu, target: { type: Utilization, averageUtilization: ${d.cpu_pct || 70} } }`;
+      }
+      case 'helm-values-schema-gen': {
+        const d = kv(input);
+        const props = Object.fromEntries(Object.entries(d).map(([k, v]) => [k, { type: v === 'true' || v === 'false' ? 'boolean' : /^\d+$/.test(v) ? 'integer' : 'string' }]));
+        return JSON.stringify({ $schema: 'https://json-schema.org/draft-07/schema#', type: 'object', properties: props, required: Object.keys(props) }, null, 2);
+      }
+      case 'systemd-timer-cron-builder': {
+        const d = kv(input);
+        return `# /etc/systemd/system/${d.name || 'job'}.service\n[Unit]\nDescription=${d.name || 'job'} task\n[Service]\nType=oneshot\nUser=${d.user || 'root'}\nExecStart=${d.cmd || '/bin/true'}\n\n# /etc/systemd/system/${d.name || 'job'}.timer\n[Timer]\nOnCalendar=${d.calendar || 'daily'}\nPersistent=true\n[Install]\nWantedBy=timers.target`;
+      }
+      case 'logrotate-conf-generator': {
+        const d = kv(input);
+        return `${d.path || '/var/log/app/*.log'} {\n  daily\n  rotate ${d.rotate || 14}\n  size ${d.size || '50M'}\n  compress\n  delaycompress\n  missingok\n  notifempty\n  copytruncate\n}`;
+      }
+      case 'wireguard-peer-config-gen': {
+        const d = kv(input);
+        return `[Interface]\nAddress = ${d.peer_ip || '10.88.0.2/32'}\nPrivateKey = <CLIENT_PRIVATE_KEY>\nDNS = 1.1.1.1\n\n[Peer]\nPublicKey = <SERVER_PUBLIC_KEY>\nEndpoint = ${d.endpoint || 'vpn.example.com:51820'}\nAllowedIPs = ${d.subnet || '10.88.0.0/24'}\nPersistentKeepalive = 25`;
+      }
+      case 'cloudflare-wrangler-toml-gen': {
+        const d = kv(input);
+        return `name = "${d.name || 'edge-worker'}"\nmain = "src/index.ts"\ncompatibility_date = "2026-12-01"\n\n[[kv_namespaces]]\nbinding = "${d.kv_ns || 'CACHE'}"\nid = "00000000000000000000000000000000"`;
+      }
+      case 'github-dependabot-yml-gen': {
+        const d = kv(input);
+        const ecos = (d.ecosystems || 'npm').split(',').map(e => `  - package-ecosystem: "${e.trim()}"\n    directory: "/"\n    schedule:\n      interval: "${d.schedule || 'weekly'}"`).join('\n');
+        return `version: 2\nupdates:\n${ecos}`;
+      }
+      case 'rag-chunk-overlap-simulator': {
+        const words = input.split(/\s+/).filter(Boolean);
+        const size = 10, overlap = 3, chunks = [];
+        for (let i = 0; i < words.length; i += (size - overlap)) {
+          chunks.push(words.slice(i, i + size).join(' '));
+          if (i + size >= words.length) break;
+        }
+        return JSON.stringify({ total_words: words.length, chunk_count: chunks.length, chunks }, null, 2);
+      }
+      case 'mcp-claude-desktop-cfg-gen': {
+        const d = kv(input);
+        return JSON.stringify({ mcpServers: { [d.name || 'elnemer']: { command: d.command || 'npx', args: (d.args || '').split(',').filter(Boolean) } } }, null, 2);
+      }
+      case 'llm-latency-ttft-tps-calc': {
+        const d = kv(input);
+        const ttft = Number(d.ttft_ms || 300), tps = Number(d.tps || 80), out = Number(d.output_tokens || 500);
+        const totalMs = Math.round(ttft + (out / Math.max(1, tps)) * 1000);
+        return JSON.stringify({ ttft_ms: ttft, generation_ms: totalMs - ttft, total_end_to_end_ms: totalMs, words_per_minute_equiv: Math.round(tps * 0.75 * 60) }, null, 2);
+      }
+      case 'vector-hnsw-ram-estimator': {
+        const d = kv(input);
+        const n = Number(d.vectors || 1e6), dims = Number(d.dims || 1536), m = Number(d.m_links || 16);
+        const bPerDim = d.quantization === 'int8' ? 1 : d.quantization === 'fp16' ? 2 : 4;
+        const vecGb = (n * dims * bPerDim) / (1024 ** 3);
+        const graphGb = (n * m * 2 * 4) / (1024 ** 3);
+        return JSON.stringify({ raw_vectors_gb: Number(vecGb.toFixed(2)), hnsw_graph_overhead_gb: Number(graphGb.toFixed(2)), recommended_ram_gb: Math.ceil((vecGb + graphGb) * 1.25) }, null, 2);
+      }
+      case 'cosine-dot-product-calc': {
+        const [a, b] = input.split(/\r?\n/).map(l => JSON.parse(l));
+        const dot = a.reduce((s, v, i) => s + v * b[i], 0);
+        const na = Math.hypot(...a), nb = Math.hypot(...b);
+        const l2 = Math.hypot(...a.map((v, i) => v - b[i]));
+        return JSON.stringify({ dot_product: Number(dot.toFixed(6)), cosine_similarity: Number((dot / (na * nb)).toFixed(6)), euclidean_l2_distance: Number(l2.toFixed(6)) }, null, 2);
+      }
+      case 'jsonl-fine-tune-validator': {
+        const rows = input.split(/\r?\n/).filter(Boolean).map((l, idx) => {
+          const o = JSON.parse(l);
+          const roles = (o.messages || []).map(m => m.role);
+          return { line: idx + 1, turns: roles.length, has_assistant_target: roles.includes('assistant') };
+        });
+        return JSON.stringify({ valid_jsonl: rows.every(r => r.has_assistant_target), samples: rows }, null, 2);
+      }
+      case 'prompt-template-var-linter': {
+        const vars = [...new Set([...input.matchAll(/\{\{\s*(\w+)\s*\}\}/g)].map(m => m[1]))];
+        const openCnt = (input.match(/\{\{/g) || []).length, closeCnt = (input.match(/\}\}/g) || []).length;
+        return JSON.stringify({ extracted_variables: vars, balanced_braces: openCnt === closeCnt }, null, 2);
+      }
+      case 'agent-tool-schema-minifier': {
+        const s = JSON.parse(input);
+        const compact = JSON.stringify(s);
+        if (s.parameters?.properties) {
+          for (const v of Object.values(s.parameters.properties)) {
+            if (v.description && v.description.length > 36) v.description = v.description.slice(0, 34).trim();
+          }
+        }
+        const min = JSON.stringify(s);
+        return JSON.stringify({ before_chars: compact.length, after_chars: min.length, minified_schema: JSON.parse(min) }, null, 2);
+      }
+      default:
+        return _prevRun250(toolId, rawInput);
+    }
+  } catch (err) {
+    return `Execution / Parse Error:\n${err.message}`;
+  }
+};

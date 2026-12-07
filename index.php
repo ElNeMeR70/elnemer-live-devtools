@@ -9,8 +9,8 @@ $cats = array_values(array_unique(array_map(function($t) { return $t['cat']; }, 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title><?= $isAr ? '250 أداة متصفح فورية للمبرمجين والمهندسين — م. محمود بك النمر | tools.elnemer-ai.com' : '250 Instant Online Developer Tools Studio — Eng. Mahmoud Bek ElNemer' ?></title>
-  <meta name="description" content="<?= $isAr ? 'استوديو يضم 250 أداة برمجية تفاعلية تعمل فوراً داخل المتصفح بخصوصية 100%: محول JSON وSQL وPrisma، فاحص JWT وCORS وDockerfile، مولد Nginx وKubernetes، وحاسبة التوكنز.' : '60 zero-latency client-side developer tools in your browser: JSON/SQL/Prisma codegen, offline JWT & HMAC auditor, Nginx & K8s generators, cURL converter, and LLM token calculator.' ?>">
+  <title><?= $isAr ? '300 أداة متصفح فورية للمبرمجين والمهندسين — م. محمود بك النمر | tools.elnemer-ai.com' : '300 Instant Online Developer Tools Studio — Eng. Mahmoud Bek ElNemer' ?></title>
+  <meta name="description" content="<?= $isAr ? 'استوديو يضم 300 أداة برمجية تفاعلية تعمل فوراً داخل المتصفح بخصوصية 100%: محول JSON وSQL وPrisma، فاحص JWT وCORS وDockerfile، مولد Nginx وKubernetes، وحاسبة التوكنز.' : '60 zero-latency client-side developer tools in your browser: JSON/SQL/Prisma codegen, offline JWT & HMAC auditor, Nginx & K8s generators, cURL converter, and LLM token calculator.' ?>">
   <meta name="keywords" content="developer tools, online json to typescript, jwt decoder offline, sql to prisma, nginx config generator, docker compose generator, أدوات المبرمجين, محمود بك النمر">
   <link rel="canonical" href="https://tools.elnemer-ai.com/dev/<?= $isAr ? '' : '?lang=en' ?>">
   <link rel="alternate" hreflang="ar" href="https://tools.elnemer-ai.com/dev/?lang=ar">
@@ -27,12 +27,14 @@ $cats = array_values(array_unique(array_map(function($t) { return $t['cat']; }, 
       <a href="index.php?lang=<?= $lang ?>" class="brand">
         <div class="brand-icon">⚡</div>
         <div>
-          <h1><?= $isAr ? 'استوديو النمر لأدوات المبرمجين (250 أداة حية)' : 'ElNeMeR Live DevTools Studio (250 Tools)' ?></h1>
+          <h1><?= $isAr ? 'استوديو النمر لأدوات المبرمجين (300 أداة حية)' : 'ElNeMeR Live DevTools Studio (300 Tools)' ?></h1>
           <p><?= $isAr ? 'المهندس محمود بك النمر · يعمل 100% داخل المتصفح بخصوصية تامة' : 'Eng. Mahmoud Bek ElNemer · 100% Private Client-Side Execution' ?></p>
         </div>
       </a>
       <div class="nav-btns">
         <a href="?lang=<?= $isAr ? 'en' : 'ar' ?>" class="btn">🌐 <?= $isAr ? 'English' : 'العربية' ?></a>
+        <a href="system-design.php?lang=<?= $lang ?>" class="btn btn-primary">🏛️ <?= $isAr ? "تصميم الأنظمة (50)" : "System Design (50)" ?></a>
+        <a href="api-docs.php?lang=<?= $lang ?>" class="btn">⚡ Free API</a>
         <a href="radar.php?lang=<?= $lang ?>" class="btn btn-primary">🛡️ <?= $isAr ? "رادار المواقع" : "Site Radar" ?></a>
         <a href="ai-rules.php?lang=<?= $lang ?>" class="btn">🤖 AI Rules</a>
         <a href="arena.php?lang=<?= $lang ?>" class="btn">🎮 Arena</a>
@@ -50,7 +52,7 @@ $cats = array_values(array_unique(array_map(function($t) { return $t['cat']; }, 
 
   <main class="container">
     <section class="hero">
-      <span class="pill"><?= $isAr ? '🚀 250 أداة هندسية فورية بدون رفع بياناتك لأي سيرفر' : '🚀 250 Zero-Latency 100% Client-Side Engineering Utilities' ?></span>
+      <span class="pill"><?= $isAr ? '🚀 300 أداة هندسية فورية بدون رفع بياناتك لأي سيرفر' : '🚀 300 Zero-Latency 100% Client-Side Engineering Utilities' ?></span>
       <h2><?= $isAr ? 'ترسانة المبرمجين اليومية الشاملة في المتصفح' : 'Complete Everyday Browser Workbench for Software Engineers' ?></h2>
       <p><?= $isAr ? 'حوّل الجداول والنماذج، افحص التوكنز والترويسات الأمنية، ولّد ملفات Nginx وDocker وKubernetes، واحسب ميزانيات السحابة والذكاء الاصطناعي بنقرة واحدة.' : 'Generate TypeScript/Prisma/Go schemas, audit JWTs & CSP headers, build Nginx/Docker/Kubernetes configs, and calculate cloud & LLM budgets instantly.' ?></p>
           <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:0.9rem; margin:1.1rem 0;">
@@ -72,10 +74,10 @@ $cats = array_values(array_unique(array_map(function($t) { return $t['cat']; }, 
       </a>
     </div>
       <div class="search-bar">
-        <input type="text" id="q" placeholder="<?= $isAr ? 'ابحث في 250 أداة (مثال: JSON, SQL, Prisma, Nginx, Docker, JWT, CORS, SVG)...' : 'Search 250 tools (e.g., JSON, SQL, Prisma, Nginx, Docker, JWT, CORS, SVG)...' ?>" oninput="applyFilters()">
+        <input type="text" id="q" placeholder="<?= $isAr ? 'ابحث في 300 أداة (مثال: JSON, SQL, Prisma, Nginx, Docker, JWT, CORS, SVG)...' : 'Search 300 tools (e.g., JSON, SQL, Prisma, Nginx, Docker, JWT, CORS, SVG)...' ?>" oninput="applyFilters()">
       </div>
       <div class="cat-bar" id="catBar">
-        <button class="cat-chip active" data-cat="ALL" onclick="selectCat(this)"><?= $isAr ? 'الكل (250)' : 'All (250)' ?></button>
+        <button class="cat-chip active" data-cat="ALL" onclick="selectCat(this)"><?= $isAr ? 'الكل (300)' : 'All (300)' ?></button>
         <?php foreach ($cats as $c): ?>
           <button class="cat-chip" data-cat="<?= htmlspecialchars($c) ?>" onclick="selectCat(this)"><?= htmlspecialchars($c) ?></button>
         <?php endforeach; ?>
@@ -136,7 +138,7 @@ $cats = array_values(array_unique(array_map(function($t) { return $t['cat']; }, 
 
     
     <section class="seo-box" style="margin-top:2rem;">
-      <h3><?= $isAr ? '📂 تصفح الـ 250 أداة حسب القسم الهندسي (صفحات SEO متخصصة)' : '📂 Browse All 250 Developer Tools by Engineering Category' ?></h3>
+      <h3><?= $isAr ? '📂 تصفح الـ 300 أداة حسب القسم الهندسي (صفحات SEO متخصصة)' : '📂 Browse All 300 Developer Tools by Engineering Category' ?></h3>
       <div class="kw-wrap">
         <?php foreach ($cats as $c): ?>
           <a class="btn" href="category.php?cat=<?= urlencode($c) ?>&lang=<?= $lang ?>">📁 <?= htmlspecialchars($c) ?></a>

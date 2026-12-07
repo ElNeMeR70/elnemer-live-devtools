@@ -5,9 +5,10 @@ $rules = json_decode(file_get_contents(__DIR__ . '/ai_rules_data.json'), true);
 $sheets = json_decode(file_get_contents(__DIR__ . '/cheatsheets_data.json'), true);
 $comps = json_decode(file_get_contents(__DIR__ . '/comparisons_data.json'), true);
 $errors = json_decode(file_get_contents(__DIR__ . '/errors_data.json'), true);
+$designs = json_decode(file_get_contents(__DIR__ . '/system_designs_data.json'), true);
 $cats = array_values(array_unique(array_map(function($t) { return $t['cat']; }, $tools)));
 $now = date('Y-m-d');
-$hubs = ['', 'errors.php', 'finops.php', 'stack-builder.php', 'card-studio.php', 'radar.php', 'ai-rules.php', 'arena.php', 'cheatsheets.php', 'compare.php', 'status.php', 'sql-studio.php', 'api-lab.php', 'mcp-builder.php', 'readme-studio.php'];
+$hubs = ['', 'system-design.php', 'api-docs.php', 'errors.php', 'finops.php', 'stack-builder.php', 'card-studio.php', 'radar.php', 'ai-rules.php', 'arena.php', 'cheatsheets.php', 'compare.php', 'status.php', 'sql-studio.php', 'api-lab.php', 'mcp-builder.php', 'readme-studio.php'];
 echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
 ?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -22,6 +23,10 @@ echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
 <?php foreach ($tools as $t): ?>
   <url><loc>https://tools.elnemer-ai.com/dev/tool.php?id=<?= urlencode($t['id']) ?></loc><lastmod><?= $now ?></lastmod><priority>0.86</priority></url>
   <url><loc>https://tools.elnemer-ai.com/dev/tool.php?id=<?= urlencode($t['id']) ?>&amp;lang=en</loc><lastmod><?= $now ?></lastmod><priority>0.86</priority></url>
+<?php endforeach; ?>
+<?php foreach ($designs as $d): ?>
+  <url><loc>https://tools.elnemer-ai.com/dev/system-design.php?id=<?= urlencode($d['id']) ?></loc><lastmod><?= $now ?></lastmod><priority>0.88</priority></url>
+  <url><loc>https://tools.elnemer-ai.com/dev/system-design.php?id=<?= urlencode($d['id']) ?>&amp;lang=en</loc><lastmod><?= $now ?></lastmod><priority>0.88</priority></url>
 <?php endforeach; ?>
 <?php foreach ($errors as $e): ?>
   <url><loc>https://tools.elnemer-ai.com/dev/errors.php?id=<?= urlencode($e['id']) ?></loc><lastmod><?= $now ?></lastmod><priority>0.87</priority></url>
