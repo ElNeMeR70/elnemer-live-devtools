@@ -53,6 +53,24 @@ $cats = array_values(array_unique(array_map(function($t) { return $t['cat']; }, 
       <span class="pill"><?= $isAr ? '🚀 250 أداة هندسية فورية بدون رفع بياناتك لأي سيرفر' : '🚀 250 Zero-Latency 100% Client-Side Engineering Utilities' ?></span>
       <h2><?= $isAr ? 'ترسانة المبرمجين اليومية الشاملة في المتصفح' : 'Complete Everyday Browser Workbench for Software Engineers' ?></h2>
       <p><?= $isAr ? 'حوّل الجداول والنماذج، افحص التوكنز والترويسات الأمنية، ولّد ملفات Nginx وDocker وKubernetes، واحسب ميزانيات السحابة والذكاء الاصطناعي بنقرة واحدة.' : 'Generate TypeScript/Prisma/Go schemas, audit JWTs & CSP headers, build Nginx/Docker/Kubernetes configs, and calculate cloud & LLM budgets instantly.' ?></p>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:0.9rem; margin:1.1rem 0;">
+      <a href="errors.php?lang=<?= $lang ?>" class="tool-card" style="text-decoration:none; color:inherit; border-left:4px solid #ef4444; padding:1rem;">
+        <strong>🩺 <?= $isAr ? 'موسوعة إصلاح 200 خطأ برمجي' : '200 Error Decoder & Fixer' ?></strong>
+        <p style="font-size:0.84rem; color:#475569; margin:0.3rem 0 0;"><?= $isAr ? 'تشخيص فوري لـ Nginx وDocker وPrisma وNext.js' : 'Paste any stack trace for instant production fixes' ?></p>
+      </a>
+      <a href="finops.php?lang=<?= $lang ?>" class="tool-card" style="text-decoration:none; color:inherit; border-left:4px solid #059669; padding:1rem;">
+        <strong>💰 <?= $isAr ? 'حاسبة تكاليف السحابة والـ AI' : 'LLM & Cloud FinOps 2026' ?></strong>
+        <p style="font-size:0.84rem; color:#475569; margin:0.3rem 0 0;"><?= $isAr ? 'مقارنة Gemini 2.5 وGPT-4.1 وClaude 4 وWorkers' : 'Compare monthly token, KV-cache & serverless ROI' ?></p>
+      </a>
+      <a href="stack-builder.php?lang=<?= $lang ?>" class="tool-card" style="text-decoration:none; color:inherit; border-left:4px solid #0284c7; padding:1rem;">
+        <strong>🏗️ <?= $isAr ? 'مصنع Docker وDevContainer' : '12-Stack Infrastructure Studio' ?></strong>
+        <p style="font-size:0.84rem; color:#475569; margin:0.3rem 0 0;"><?= $isAr ? 'توليد Compose وCI + أداة npx create-elnemer-stack' : 'Generate Compose, Codespaces & GitHub Actions' ?></p>
+      </a>
+      <a href="card-studio.php?lang=<?= $lang ?>" class="tool-card" style="text-decoration:none; color:inherit; border-left:4px solid #4f46e5; padding:1rem;">
+        <strong>🪪 <?= $isAr ? 'بطاقات مشاريع GitHub الحية' : 'Dynamic GitHub SVG Cards' ?></strong>
+        <p style="font-size:0.84rem; color:#475569; margin:0.3rem 0 0;"><?= $isAr ? 'بطاقات SVG سريعة لتضمينها في ملفات README' : 'Embeddable live SVG repository cards for READMEs' ?></p>
+      </a>
+    </div>
       <div class="search-bar">
         <input type="text" id="q" placeholder="<?= $isAr ? 'ابحث في 250 أداة (مثال: JSON, SQL, Prisma, Nginx, Docker, JWT, CORS, SVG)...' : 'Search 250 tools (e.g., JSON, SQL, Prisma, Nginx, Docker, JWT, CORS, SVG)...' ?>" oninput="applyFilters()">
       </div>

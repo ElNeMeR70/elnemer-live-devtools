@@ -1,0 +1,2002 @@
+[
+  {
+    "id": "http-502-bad-gateway-nginx",
+    "cat": "HTTP & Nginx",
+    "sig": "502 Bad Gateway (nginx)",
+    "title_en": "Fix: 502 Bad Gateway (nginx) — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: 502 Bad Gateway (nginx) — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Upstream PHP-FPM, Node.js, or Gunicorn process crashed or socket path mismatched.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (HTTP & Nginx): Upstream PHP-FPM, Node.js, or Gunicorn process crashed or socket path mismatched.",
+    "fix": "fastcgi_pass unix:/run/php/php8.3-fpm.sock;\nproxy_read_timeout 120s;\nsystemctl restart php8.3-fpm nginx"
+  },
+  {
+    "id": "http-504-gateway-timeout",
+    "cat": "HTTP & Nginx",
+    "sig": "504 Gateway Time-out",
+    "title_en": "Fix: 504 Gateway Time-out — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: 504 Gateway Time-out — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Upstream worker took longer than proxy_read_timeout or database query deadlocked.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (HTTP & Nginx): Upstream worker took longer than proxy_read_timeout or database query deadlocked.",
+    "fix": "proxy_connect_timeout 60s;\nproxy_send_timeout 180s;\nproxy_read_timeout 180s;"
+  },
+  {
+    "id": "http-413-request-entity-too-large",
+    "cat": "HTTP & Nginx",
+    "sig": "413 Request Entity Too Large",
+    "title_en": "Fix: 413 Request Entity Too Large — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: 413 Request Entity Too Large — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Uploaded payload exceeds Nginx client_max_body_size or PHP upload_max_filesize.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (HTTP & Nginx): Uploaded payload exceeds Nginx client_max_body_size or PHP upload_max_filesize.",
+    "fix": "client_max_body_size 64M;\n# php.ini:\nupload_max_filesize = 64M\npost_max_size = 64M"
+  },
+  {
+    "id": "http-429-too-many-requests",
+    "cat": "HTTP & Nginx",
+    "sig": "429 Too Many Requests",
+    "title_en": "Fix: 429 Too Many Requests — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: 429 Too Many Requests — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Rate limiter bucket exhausted or upstream API quota exceeded without exponential backoff.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (HTTP & Nginx): Rate limiter bucket exhausted or upstream API quota exceeded without exponential backoff.",
+    "fix": "Retry-After: 5\n# Client fix: exponential backoff with jitter (2^attempt * 250ms)"
+  },
+  {
+    "id": "http-403-forbidden-nginx",
+    "cat": "HTTP & Nginx",
+    "sig": "403 Forbidden (nginx)",
+    "title_en": "Fix: 403 Forbidden (nginx) — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: 403 Forbidden (nginx) — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Missing index file, SELinux/file permission mismatch (chmod 755/644), or WAF rule.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (HTTP & Nginx): Missing index file, SELinux/file permission mismatch (chmod 755/644), or WAF rule.",
+    "fix": "chown -R www-data:www-data /var/www/html\nfind /var/www/html -type d -exec chmod 755 {} +\nfind /var/www/html -type f -exec chmod 644 {} +"
+  },
+  {
+    "id": "http-499-client-closed-request",
+    "cat": "HTTP & Nginx",
+    "sig": "499 Client Closed Request",
+    "title_en": "Fix: 499 Client Closed Request — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: 499 Client Closed Request — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Client or load balancer canceled the request before upstream responded.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (HTTP & Nginx): Client or load balancer canceled the request before upstream responded.",
+    "fix": "proxy_ignore_client_abort off;\n# Optimize slow DB endpoint below 2000ms TTFB"
+  },
+  {
+    "id": "nginx-upstream-prematurely-closed",
+    "cat": "HTTP & Nginx",
+    "sig": "upstream prematurely closed connection while reading response header",
+    "title_en": "Fix: upstream prematurely closed connection while reading response header — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: upstream prematurely closed connection while reading response header — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Backend worker crashed (OOM/segfault) or keepalive timeout race condition.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (HTTP & Nginx): Backend worker crashed (OOM/segfault) or keepalive timeout race condition.",
+    "fix": "proxy_http_version 1.1;\nproxy_set_header Connection \"\";\nkeepalive_timeout 65;"
+  },
+  {
+    "id": "nginx-ssl-protocol-error",
+    "cat": "HTTP & Nginx",
+    "sig": "ERR_SSL_PROTOCOL_ERROR",
+    "title_en": "Fix: ERR_SSL_PROTOCOL_ERROR — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: ERR_SSL_PROTOCOL_ERROR — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Port 443 server block missing `ssl` directive or invalid fullchain PEM bundle.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (HTTP & Nginx): Port 443 server block missing `ssl` directive or invalid fullchain PEM bundle.",
+    "fix": "listen 443 ssl;\nhttp2 on;\nssl_certificate /etc/letsencrypt/live/example.com/fullchain.pem;\nssl_certificate_key /etc/letsencrypt/live/example.com/privkey.pem;"
+  },
+  {
+    "id": "nginx-emerg-bind-98-address-in-use",
+    "cat": "HTTP & Nginx",
+    "sig": "nginx: [emerg] bind() to 0.0.0.0:80 failed (98: Address already in use)",
+    "title_en": "Fix: nginx: [emerg] bind() to 0.0.0.0:80 failed (98: Address already in use) — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: nginx: [emerg] bind() to 0.0.0.0:80 failed (98: Address already in use) — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Apache2 or an orphaned nginx master process is already bound to port 80.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (HTTP & Nginx): Apache2 or an orphaned nginx master process is already bound to port 80.",
+    "fix": "ss -tulpn | grep ':80 '\nsystemctl stop apache2 && systemctl restart nginx"
+  },
+  {
+    "id": "http-431-request-header-fields-too-large",
+    "cat": "HTTP & Nginx",
+    "sig": "431 Request Header Fields Too Large",
+    "title_en": "Fix: 431 Request Header Fields Too Large — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: 431 Request Header Fields Too Large — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Oversized cookies or JWT session headers exceed server header buffer size.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (HTTP & Nginx): Oversized cookies or JWT session headers exceed server header buffer size.",
+    "fix": "large_client_header_buffers 4 32k;\n# Node CLI: node --max-http-header-size=32768 server.js"
+  },
+  {
+    "id": "http-405-method-not-allowed",
+    "cat": "HTTP & Nginx",
+    "sig": "405 Method Not Allowed",
+    "title_en": "Fix: 405 Method Not Allowed — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: 405 Method Not Allowed — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "POST/PUT sent to static file handler or route registered only for GET.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (HTTP & Nginx): POST/PUT sent to static file handler or route registered only for GET.",
+    "fix": "Allow: GET, POST, OPTIONS\n# Verify router method registration and trailing slash redirects"
+  },
+  {
+    "id": "http-415-unsupported-media-type",
+    "cat": "HTTP & Nginx",
+    "sig": "415 Unsupported Media Type",
+    "title_en": "Fix: 415 Unsupported Media Type — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: 415 Unsupported Media Type — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Missing Content-Type: application/json header on REST payload.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (HTTP & Nginx): Missing Content-Type: application/json header on REST payload.",
+    "fix": "curl -X POST https://api.example.com/v1/items \\\n  -H 'Content-Type: application/json' \\\n  -d '{\"name\":\"demo\"}'"
+  },
+  {
+    "id": "http-422-unprocessable-entity",
+    "cat": "HTTP & Nginx",
+    "sig": "422 Unprocessable Content",
+    "title_en": "Fix: 422 Unprocessable Content — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: 422 Unprocessable Content — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "JSON syntax is valid, but schema validation rejected required fields or types.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (HTTP & Nginx): JSON syntax is valid, but schema validation rejected required fields or types.",
+    "fix": "// Inspect response.errors[] array and align payload types with OpenAPI/Zod schema"
+  },
+  {
+    "id": "http-503-service-unavailable",
+    "cat": "HTTP & Nginx",
+    "sig": "503 Service Unavailable",
+    "title_en": "Fix: 503 Service Unavailable — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: 503 Service Unavailable — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Zero healthy backend pods in target group or maintenance mode active.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (HTTP & Nginx): Zero healthy backend pods in target group or maintenance mode active.",
+    "fix": "kubectl get endpoints\n# Verify /healthz returns HTTP 200 within timeout"
+  },
+  {
+    "id": "http-500-internal-server-error",
+    "cat": "HTTP & Nginx",
+    "sig": "500 Internal Server Error",
+    "title_en": "Fix: 500 Internal Server Error — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: 500 Internal Server Error — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Unhandled runtime exception in server application code or corrupt .htaccess.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (HTTP & Nginx): Unhandled runtime exception in server application code or corrupt .htaccess.",
+    "fix": "tail -n 100 /var/log/nginx/error.log\n# Check syntax of .htaccess and storage/logs"
+  },
+  {
+    "id": "cloudflare-error-520",
+    "cat": "HTTP & Nginx",
+    "sig": "Cloudflare Error 520: Web server is returning an unknown error",
+    "title_en": "Fix: Cloudflare Error 520: Web server is returning an unknown error — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: Cloudflare Error 520: Web server is returning an unknown error — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Origin reset TCP connection or returned malformed/oversized HTTP headers (>16KB).",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (HTTP & Nginx): Origin reset TCP connection or returned malformed/oversized HTTP headers (>16KB).",
+    "fix": "# Reduce Set-Cookie header bloat & align origin keepalive_timeout >= 60s"
+  },
+  {
+    "id": "cloudflare-error-521-web-server-down",
+    "cat": "HTTP & Nginx",
+    "sig": "Cloudflare Error 521: Web server is down",
+    "title_en": "Fix: Cloudflare Error 521: Web server is down — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: Cloudflare Error 521: Web server is down — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Origin refused TCP port 443 or firewall blocked Cloudflare IPv4/IPv6 ranges.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (HTTP & Nginx): Origin refused TCP port 443 or firewall blocked Cloudflare IPv4/IPv6 ranges.",
+    "fix": "ufw allow 443/tcp\nsystemctl status nginx"
+  },
+  {
+    "id": "cloudflare-error-522-connection-timed-out",
+    "cat": "HTTP & Nginx",
+    "sig": "Cloudflare Error 522: Connection timed out",
+    "title_en": "Fix: Cloudflare Error 522: Connection timed out — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: Cloudflare Error 522: Connection timed out — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Origin SYN packet dropped by firewall, SYN flood exhaustion, or wrong DNS A record.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (HTTP & Nginx): Origin SYN packet dropped by firewall, SYN flood exhaustion, or wrong DNS A record.",
+    "fix": "# Whitelist https://www.cloudflare.com/ips/ in origin iptables/ufw"
+  },
+  {
+    "id": "cloudflare-error-524-timeout",
+    "cat": "HTTP & Nginx",
+    "sig": "Cloudflare Error 524: A timeout occurred",
+    "title_en": "Fix: Cloudflare Error 524: A timeout occurred — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: Cloudflare Error 524: A timeout occurred — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Origin established TCP handshake but took >100 seconds to send HTTP response.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (HTTP & Nginx): Origin established TCP handshake but took >100 seconds to send HTTP response.",
+    "fix": "# Offload heavy jobs (>30s) to background queue + poll job status endpoint"
+  },
+  {
+    "id": "cloudflare-error-525-ssl-handshake-failed",
+    "cat": "HTTP & Nginx",
+    "sig": "Cloudflare Error 525: SSL handshake failed",
+    "title_en": "Fix: Cloudflare Error 525: SSL handshake failed — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: Cloudflare Error 525: SSL handshake failed — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Cloudflare SSL mode is Full (Strict) while origin lacks valid TLS certificate on 443.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (HTTP & Nginx): Cloudflare SSL mode is Full (Strict) while origin lacks valid TLS certificate on 443.",
+    "fix": "# Install Cloudflare Origin CA certificate on port 443 & enable TLS 1.2/1.3"
+  },
+  {
+    "id": "cors-no-access-control-allow-origin",
+    "cat": "CORS, Auth & Browser Security",
+    "sig": "blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present",
+    "title_en": "Fix: blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Cross-origin API response omitted Access-Control-Allow-Origin or crashed with 500.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (CORS, Auth & Browser Security): Cross-origin API response omitted Access-Control-Allow-Origin or crashed with 500.",
+    "fix": "Access-Control-Allow-Origin: https://app.example.com\nAccess-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS\nAccess-Control-Allow-Headers: Content-Type, Authorization\nVary: Origin"
+  },
+  {
+    "id": "cors-preflight-invalid-http-status",
+    "cat": "CORS, Auth & Browser Security",
+    "sig": "Response to preflight request doesn't pass access control check: It does not have HTTP ok status",
+    "title_en": "Fix: Response to preflight request doesn't pass access control check: It does not have HTTP ok status — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: Response to preflight request doesn't pass access control check: It does not have HTTP ok status — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "OPTIONS preflight request hit auth middleware returning 401/404 instead of 204.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (CORS, Auth & Browser Security): OPTIONS preflight request hit auth middleware returning 401/404 instead of 204.",
+    "fix": "if (req.method === 'OPTIONS') {\n  return new Response(null, { status: 204, headers: corsHeaders });\n}"
+  },
+  {
+    "id": "cors-credentials-wildcard-origin",
+    "cat": "CORS, Auth & Browser Security",
+    "sig": "The value of the 'Access-Control-Allow-Origin' header must not be the wildcard '*' when credentials mode is 'include'",
+    "title_en": "Fix: The value of the 'Access-Control-Allow-Origin' header must not be the wildcard '*' when credentials mode is 'include' — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: The value of the 'Access-Control-Allow-Origin' header must not be the wildcard '*' when credentials mode is 'include' — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Browser forbids wildcard '*' when fetch uses credentials: 'include' or cookies.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (CORS, Auth & Browser Security): Browser forbids wildcard '*' when fetch uses credentials: 'include' or cookies.",
+    "fix": "Access-Control-Allow-Origin: https://app.example.com\nAccess-Control-Allow-Credentials: true\nVary: Origin"
+  },
+  {
+    "id": "csp-refused-to-load-script",
+    "cat": "CORS, Auth & Browser Security",
+    "sig": "Refused to load the script because it violates Content Security Policy directive 'script-src'",
+    "title_en": "Fix: Refused to load the script because it violates Content Security Policy directive 'script-src' — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: Refused to load the script because it violates Content Security Policy directive 'script-src' — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "External JS domain or inline script missing nonce/hash in Content-Security-Policy.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (CORS, Auth & Browser Security): External JS domain or inline script missing nonce/hash in Content-Security-Policy.",
+    "fix": "Content-Security-Policy: default-src 'self'; script-src 'self' 'nonce-rAnd0m123' https://pagead2.googlesyndication.com;"
+  },
+  {
+    "id": "csp-refused-to-frame-ancestor",
+    "cat": "CORS, Auth & Browser Security",
+    "sig": "Refused to frame because an ancestor violates Content Security Policy directive 'frame-ancestors'",
+    "title_en": "Fix: Refused to frame because an ancestor violates Content Security Policy directive 'frame-ancestors' — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: Refused to frame because an ancestor violates Content Security Policy directive 'frame-ancestors' — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Target page blocks iframe embedding via frame-ancestors 'none' or 'self'.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (CORS, Auth & Browser Security): Target page blocks iframe embedding via frame-ancestors 'none' or 'self'.",
+    "fix": "Content-Security-Policy: frame-ancestors 'self' https://partner.example.com;"
+  },
+  {
+    "id": "mixed-content-blocked-https",
+    "cat": "CORS, Auth & Browser Security",
+    "sig": "Mixed Content: The page at 'https://...' was loaded over HTTPS, but requested an insecure resource 'http://...'",
+    "title_en": "Fix: Mixed Content: The page at 'https://...' was loaded over HTTPS, but requested an insecure resource 'http://...' — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: Mixed Content: The page at 'https://...' was loaded over HTTPS, but requested an insecure resource 'http://...' — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Hardcoded http:// asset/API URL inside an HTTPS web application.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (CORS, Auth & Browser Security): Hardcoded http:// asset/API URL inside an HTTPS web application.",
+    "fix": "Content-Security-Policy: upgrade-insecure-requests;\n// Replace http:// asset links with https://"
+  },
+  {
+    "id": "samesite-cookie-blocked-cross-site",
+    "cat": "CORS, Auth & Browser Security",
+    "sig": "Cookie has been blocked because SameSite=Lax prevents cross-site POST/iframe delivery",
+    "title_en": "Fix: Cookie has been blocked because SameSite=Lax prevents cross-site POST/iframe delivery — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: Cookie has been blocked because SameSite=Lax prevents cross-site POST/iframe delivery — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Cross-site cookie requires SameSite=None and Secure over HTTPS.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (CORS, Auth & Browser Security): Cross-site cookie requires SameSite=None and Secure over HTTPS.",
+    "fix": "Set-Cookie: sid=xyz; Path=/; HttpOnly; Secure; SameSite=None"
+  },
+  {
+    "id": "jwt-expired-signature-exp",
+    "cat": "CORS, Auth & Browser Security",
+    "sig": "JsonWebTokenError / TokenExpiredError: jwt expired",
+    "title_en": "Fix: JsonWebTokenError / TokenExpiredError: jwt expired — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: JsonWebTokenError / TokenExpiredError: jwt expired — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Access token exp timestamp is in the past or server NTP clock drifted.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (CORS, Auth & Browser Security): Access token exp timestamp is in the past or server NTP clock drifted.",
+    "fix": "// Trigger silent refresh token rotation on 401 token_expired & sync chronyd/NTP"
+  },
+  {
+    "id": "jwt-invalid-signature-hs256",
+    "cat": "CORS, Auth & Browser Security",
+    "sig": "JsonWebTokenError: invalid signature",
+    "title_en": "Fix: JsonWebTokenError: invalid signature — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: JsonWebTokenError: invalid signature — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Verifier secret/public key differs from signing key or algorithm mismatch (HS256 vs RS256).",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (CORS, Auth & Browser Security): Verifier secret/public key differs from signing key or algorithm mismatch (HS256 vs RS256).",
+    "fix": "// Verify exact JWT_SECRET bytes (no trailing newline) and pin algorithms: ['RS256']"
+  },
+  {
+    "id": "jwt-malformed-token-segments",
+    "cat": "CORS, Auth & Browser Security",
+    "sig": "JsonWebTokenError: jwt malformed",
+    "title_en": "Fix: JsonWebTokenError: jwt malformed — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: JsonWebTokenError: jwt malformed — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Authorization header sent 'Bearer undefined' or missing 3 base64url dot segments.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (CORS, Auth & Browser Security): Authorization header sent 'Bearer undefined' or missing 3 base64url dot segments.",
+    "fix": "const token = authHeader?.startsWith('Bearer ') ? authHeader.slice(7).trim() : null;\nif (!token || token.split('.').length !== 3) throw new Error('Missing valid JWT');"
+  },
+  {
+    "id": "oauth-redirect-uri-mismatch",
+    "cat": "CORS, Auth & Browser Security",
+    "sig": "Error 400: redirect_uri_mismatch",
+    "title_en": "Fix: Error 400: redirect_uri_mismatch — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: Error 400: redirect_uri_mismatch — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "OAuth callback URL differs in scheme (http vs https), trailing slash, or www subdomain.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (CORS, Auth & Browser Security): OAuth callback URL differs in scheme (http vs https), trailing slash, or www subdomain.",
+    "fix": "# Register exact callback URI in Google/GitHub Console: https://example.com/api/auth/callback"
+  },
+  {
+    "id": "csrf-token-mismatch-419",
+    "cat": "CORS, Auth & Browser Security",
+    "sig": "CSRF token mismatch (HTTP 419)",
+    "title_en": "Fix: CSRF token mismatch (HTTP 419) — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: CSRF token mismatch (HTTP 419) — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Missing X-CSRF-TOKEN header, expired session cookie, or wrong SESSION_DOMAIN.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (CORS, Auth & Browser Security): Missing X-CSRF-TOKEN header, expired session cookie, or wrong SESSION_DOMAIN.",
+    "fix": "headers: { 'X-CSRF-TOKEN': document.querySelector('meta[name=\"csrf-token\"]').content }"
+  },
+  {
+    "id": "ssl-err-cert-authority-invalid",
+    "cat": "CORS, Auth & Browser Security",
+    "sig": "NET::ERR_CERT_AUTHORITY_INVALID",
+    "title_en": "Fix: NET::ERR_CERT_AUTHORITY_INVALID — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: NET::ERR_CERT_AUTHORITY_INVALID — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Self-signed certificate or missing intermediate CA chain in server certificate file.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (CORS, Auth & Browser Security): Self-signed certificate or missing intermediate CA chain in server certificate file.",
+    "fix": "# Serve fullchain.pem (leaf + intermediate CA) instead of cert.pem alone"
+  },
+  {
+    "id": "ssl-err-cert-common-name-invalid",
+    "cat": "CORS, Auth & Browser Security",
+    "sig": "NET::ERR_CERT_COMMON_NAME_INVALID",
+    "title_en": "Fix: NET::ERR_CERT_COMMON_NAME_INVALID — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: NET::ERR_CERT_COMMON_NAME_INVALID — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "TLS certificate SAN list does not include the requested subdomain.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (CORS, Auth & Browser Security): TLS certificate SAN list does not include the requested subdomain.",
+    "fix": "certbot --nginx -d example.com -d www.example.com -d api.example.com"
+  },
+  {
+    "id": "err-ssl-version-or-cipher-mismatch",
+    "cat": "CORS, Auth & Browser Security",
+    "sig": "ERR_SSL_VERSION_OR_CIPHER_MISMATCH",
+    "title_en": "Fix: ERR_SSL_VERSION_OR_CIPHER_MISMATCH — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: ERR_SSL_VERSION_OR_CIPHER_MISMATCH — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Legacy TLS 1.0/1.1 cipher only or Universal SSL edge certificate still provisioning.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (CORS, Auth & Browser Security): Legacy TLS 1.0/1.1 cipher only or Universal SSL edge certificate still provisioning.",
+    "fix": "ssl_protocols TLSv1.2 TLSv1.3;\nssl_prefer_server_ciphers off;"
+  },
+  {
+    "id": "hsts-net-err-cert-date-invalid",
+    "cat": "CORS, Auth & Browser Security",
+    "sig": "NET::ERR_CERT_DATE_INVALID (HSTS blocked)",
+    "title_en": "Fix: NET::ERR_CERT_DATE_INVALID (HSTS blocked) — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: NET::ERR_CERT_DATE_INVALID (HSTS blocked) — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Let's Encrypt 90-day certificate expired because renewal timer failed.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (CORS, Auth & Browser Security): Let's Encrypt 90-day certificate expired because renewal timer failed.",
+    "fix": "certbot renew --dry-run\nsystemctl enable --now certbot.timer"
+  },
+  {
+    "id": "x-frame-options-deny-blocked",
+    "cat": "CORS, Auth & Browser Security",
+    "sig": "Refused to display in a frame because it set 'X-Frame-Options' to 'deny'",
+    "title_en": "Fix: Refused to display in a frame because it set 'X-Frame-Options' to 'deny' — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: Refused to display in a frame because it set 'X-Frame-Options' to 'deny' — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Server sends X-Frame-Options: DENY preventing embed inside iframe.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (CORS, Auth & Browser Security): Server sends X-Frame-Options: DENY preventing embed inside iframe.",
+    "fix": "X-Frame-Options: SAMEORIGIN"
+  },
+  {
+    "id": "webcrypto-subtle-undefined-insecure",
+    "cat": "CORS, Auth & Browser Security",
+    "sig": "TypeError: Cannot read properties of undefined (reading 'digest') — crypto.subtle",
+    "title_en": "Fix: TypeError: Cannot read properties of undefined (reading 'digest') — crypto.subtle — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: TypeError: Cannot read properties of undefined (reading 'digest') — crypto.subtle — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Web Crypto API requires a Secure Context (HTTPS or http://localhost), not plain HTTP IP.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (CORS, Auth & Browser Security): Web Crypto API requires a Secure Context (HTTPS or http://localhost), not plain HTTP IP.",
+    "fix": "// Serve local dev over http://localhost:3000 or HTTPS reverse proxy"
+  },
+  {
+    "id": "cors-private-network-access-blocked",
+    "cat": "CORS, Auth & Browser Security",
+    "sig": "Access to fetch from public origin to local network blocked by Private Network Access",
+    "title_en": "Fix: Access to fetch from public origin to local network blocked by Private Network Access — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: Access to fetch from public origin to local network blocked by Private Network Access — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Public HTTPS page fetching 127.0.0.1/LAN without Access-Control-Allow-Private-Network.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (CORS, Auth & Browser Security): Public HTTPS page fetching 127.0.0.1/LAN without Access-Control-Allow-Private-Network.",
+    "fix": "Access-Control-Allow-Private-Network: true"
+  },
+  {
+    "id": "http-401-unauthorized-bearer",
+    "cat": "CORS, Auth & Browser Security",
+    "sig": "HTTP 401 Unauthorized (WWW-Authenticate: Bearer)",
+    "title_en": "Fix: HTTP 401 Unauthorized (WWW-Authenticate: Bearer) — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: HTTP 401 Unauthorized (WWW-Authenticate: Bearer) — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Apache/FastCGI stripped Authorization header or token missing required scope.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (CORS, Auth & Browser Security): Apache/FastCGI stripped Authorization header or token missing required scope.",
+    "fix": "# .htaccess (Apache/LiteSpeed):\nRewriteEngine On\nRewriteCond %{HTTP:Authorization} ^(.*)\nRewriteRule .* - [e=HTTP_AUTHORIZATION:%1]"
+  },
+  {
+    "id": "nextjs-hydration-failed-ui-mismatch",
+    "cat": "Node.js, TypeScript & Next.js",
+    "sig": "Error: Hydration failed because the initial UI does not match what was rendered on the server",
+    "title_en": "Fix: Error: Hydration failed because the initial UI does not match what was rendered on the server — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: Error: Hydration failed because the initial UI does not match what was rendered on the server — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Non-deterministic Date.now()/Math.random(), browser extension DOM mutation, or invalid <p><div> nesting.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Node.js, TypeScript & Next.js): Non-deterministic Date.now()/Math.random(), browser extension DOM mutation, or invalid <p><div> nesting.",
+    "fix": "const [mounted, setMounted] = useState(false);\nuseEffect(() => setMounted(true), []);\nif (!mounted) return null;"
+  },
+  {
+    "id": "node-econnrefused-127-0-0-1",
+    "cat": "Node.js, TypeScript & Next.js",
+    "sig": "Error: connect ECONNREFUSED 127.0.0.1:5432",
+    "title_en": "Fix: Error: connect ECONNREFUSED 127.0.0.1:5432 — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: Error: connect ECONNREFUSED 127.0.0.1:5432 — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Target service is stopped or listening on ::1 / container hostname instead of 127.0.0.1.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Node.js, TypeScript & Next.js): Target service is stopped or listening on ::1 / container hostname instead of 127.0.0.1.",
+    "fix": "# Inside Docker Compose use service hostname (e.g., postgres:5432), not 127.0.0.1"
+  },
+  {
+    "id": "node-eaddrinuse-address-already-in-use",
+    "cat": "Node.js, TypeScript & Next.js",
+    "sig": "Error: listen EADDRINUSE: address already in use :::3000",
+    "title_en": "Fix: Error: listen EADDRINUSE: address already in use :::3000 — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: Error: listen EADDRINUSE: address already in use :::3000 — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Previous Node dev server process is still occupying port 3000.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Node.js, TypeScript & Next.js): Previous Node dev server process is still occupying port 3000.",
+    "fix": "npx kill-port 3000\n# Windows PowerShell:\nStop-Process -Id (Get-NetTCPConnection -LocalPort 3000).OwningProcess -Force"
+  },
+  {
+    "id": "node-err-module-not-found-esm",
+    "cat": "Node.js, TypeScript & Next.js",
+    "sig": "Error [ERR_MODULE_NOT_FOUND]: Cannot find module imported from ESM",
+    "title_en": "Fix: Error [ERR_MODULE_NOT_FOUND]: Cannot find module imported from ESM — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: Error [ERR_MODULE_NOT_FOUND]: Cannot find module imported from ESM — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Node native ESM requires explicit file extensions (.js / .mjs) on relative imports.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Node.js, TypeScript & Next.js): Node native ESM requires explicit file extensions (.js / .mjs) on relative imports.",
+    "fix": "import { helper } from './utils/helper.js'; // Always include .js in ESM"
+  },
+  {
+    "id": "node-heap-out-of-memory-v8",
+    "cat": "Node.js, TypeScript & Next.js",
+    "sig": "FATAL ERROR: Reached heap limit Allocation failed - JavaScript heap out of memory",
+    "title_en": "Fix: FATAL ERROR: Reached heap limit Allocation failed - JavaScript heap out of memory — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: FATAL ERROR: Reached heap limit Allocation failed - JavaScript heap out of memory — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Large bundler AST or unbounded in-memory array exceeded default V8 heap (~2GB).",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Node.js, TypeScript & Next.js): Large bundler AST or unbounded in-memory array exceeded default V8 heap (~2GB).",
+    "fix": "NODE_OPTIONS=\"--max-old-space-size=4096\" npm run build"
+  },
+  {
+    "id": "node-enospc-file-watchers-limit",
+    "cat": "Node.js, TypeScript & Next.js",
+    "sig": "Error: ENOSPC: System limit for number of file watchers reached",
+    "title_en": "Fix: Error: ENOSPC: System limit for number of file watchers reached — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: Error: ENOSPC: System limit for number of file watchers reached — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Linux fs.inotify.max_user_watches exhausted by node_modules watcher.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Node.js, TypeScript & Next.js): Linux fs.inotify.max_user_watches exhausted by node_modules watcher.",
+    "fix": "echo fs.inotify.max_user_watches=524288 | sudo tee -a /etc/sysctl.conf && sudo sysctl -p"
+  },
+  {
+    "id": "node-self-signed-certificate-in-chain",
+    "cat": "Node.js, TypeScript & Next.js",
+    "sig": "Error: self-signed certificate in certificate chain (DEPTH_ZERO_SELF_SIGNED_CERT)",
+    "title_en": "Fix: Error: self-signed certificate in certificate chain (DEPTH_ZERO_SELF_SIGNED_CERT) — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: Error: self-signed certificate in certificate chain (DEPTH_ZERO_SELF_SIGNED_CERT) — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Corporate proxy or internal CA not loaded into Node's OpenSSL trust store.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Node.js, TypeScript & Next.js): Corporate proxy or internal CA not loaded into Node's OpenSSL trust store.",
+    "fix": "NODE_EXTRA_CA_CERTS=/etc/ssl/certs/internal-root-ca.pem node server.mjs"
+  },
+  {
+    "id": "ts2322-type-is-not-assignable",
+    "cat": "Node.js, TypeScript & Next.js",
+    "sig": "error TS2322: Type 'string | undefined' is not assignable to type 'string'",
+    "title_en": "Fix: error TS2322: Type 'string | undefined' is not assignable to type 'string' — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: error TS2322: Type 'string | undefined' is not assignable to type 'string' — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Strict null checks caught an optional value passed where non-null string is required.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Node.js, TypeScript & Next.js): Strict null checks caught an optional value passed where non-null string is required.",
+    "fix": "const safeVal: string = rawInput ?? 'default_value';"
+  },
+  {
+    "id": "ts2339-property-does-not-exist",
+    "cat": "Node.js, TypeScript & Next.js",
+    "sig": "error TS2339: Property 'user' does not exist on type 'Request'",
+    "title_en": "Fix: error TS2339: Property 'user' does not exist on type 'Request' — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: error TS2339: Property 'user' does not exist on type 'Request' — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Custom middleware property added at runtime without TypeScript module augmentation.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Node.js, TypeScript & Next.js): Custom middleware property added at runtime without TypeScript module augmentation.",
+    "fix": "declare global {\n  namespace Express { interface Request { user?: AuthUser; } }\n}"
+  },
+  {
+    "id": "ts2307-cannot-find-module",
+    "cat": "Node.js, TypeScript & Next.js",
+    "sig": "error TS2307: Cannot find module '@/lib/db' or its corresponding type declarations",
+    "title_en": "Fix: error TS2307: Cannot find module '@/lib/db' or its corresponding type declarations — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: error TS2307: Cannot find module '@/lib/db' or its corresponding type declarations — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Missing paths alias in tsconfig.json or missing @types/* package.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Node.js, TypeScript & Next.js): Missing paths alias in tsconfig.json or missing @types/* package.",
+    "fix": "// tsconfig.json -> compilerOptions:\n\"baseUrl\": \".\",\n\"paths\": { \"@/*\": [\"./src/*\"] }"
+  },
+  {
+    "id": "ts7006-parameter-implicitly-has-any",
+    "cat": "Node.js, TypeScript & Next.js",
+    "sig": "error TS7006: Parameter 'item' implicitly has an 'any' type",
+    "title_en": "Fix: error TS7006: Parameter 'item' implicitly has an 'any' type — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: error TS7006: Parameter 'item' implicitly has an 'any' type — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "strict/noImplicitAny enabled without annotating callback or function parameter.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Node.js, TypeScript & Next.js): strict/noImplicitAny enabled without annotating callback or function parameter.",
+    "fix": "items.map((item: ProductItem) => item.id);"
+  },
+  {
+    "id": "react-too-many-re-renders",
+    "cat": "Node.js, TypeScript & Next.js",
+    "sig": "Error: Too many re-renders. React limits the number of renders to prevent an infinite loop",
+    "title_en": "Fix: Error: Too many re-renders. React limits the number of renders to prevent an infinite loop — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: Error: Too many re-renders. React limits the number of renders to prevent an infinite loop — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Calling setState directly in render body or passing onClick={setCount(count + 1)}.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Node.js, TypeScript & Next.js): Calling setState directly in render body or passing onClick={setCount(count + 1)}.",
+    "fix": "<button onClick={() => setCount(c => c + 1)}>Increment</button>"
+  },
+  {
+    "id": "react-hooks-called-conditionally",
+    "cat": "Node.js, TypeScript & Next.js",
+    "sig": "Error: Rendered more hooks than during the previous render",
+    "title_en": "Fix: Error: Rendered more hooks than during the previous render — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: Error: Rendered more hooks than during the previous render — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "useEffect/useMemo placed after an early `if (!data) return null;` branch.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Node.js, TypeScript & Next.js): useEffect/useMemo placed after an early `if (!data) return null;` branch.",
+    "fix": "// Always declare all React Hooks unconditionally at the top of the component"
+  },
+  {
+    "id": "nextjs-dynamic-server-usage",
+    "cat": "Node.js, TypeScript & Next.js",
+    "sig": "DynamicServerError: Dynamic server usage: Route couldn't be rendered statically because it used cookies/headers",
+    "title_en": "Fix: DynamicServerError: Dynamic server usage: Route couldn't be rendered statically because it used cookies/headers — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: DynamicServerError: Dynamic server usage: Route couldn't be rendered statically because it used cookies/headers — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Route handler or page reads cookies()/headers() while configured for static export.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Node.js, TypeScript & Next.js): Route handler or page reads cookies()/headers() while configured for static export.",
+    "fix": "export const dynamic = 'force-dynamic';"
+  },
+  {
+    "id": "nextjs-window-is-not-defined-ssr",
+    "cat": "Node.js, TypeScript & Next.js",
+    "sig": "ReferenceError: window is not defined",
+    "title_en": "Fix: ReferenceError: window is not defined — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: ReferenceError: window is not defined — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Browser-only global accessed during Node/Edge Server-Side Rendering.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Node.js, TypeScript & Next.js): Browser-only global accessed during Node/Edge Server-Side Rendering.",
+    "fix": "if (typeof window !== 'undefined') {\n  localStorage.setItem('theme', 'light');\n}"
+  },
+  {
+    "id": "npm-eresolve-unable-to-resolve-tree",
+    "cat": "Node.js, TypeScript & Next.js",
+    "sig": "npm ERR! code ERESOLVE unable to resolve dependency tree",
+    "title_en": "Fix: npm ERR! code ERESOLVE unable to resolve dependency tree — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: npm ERR! code ERESOLVE unable to resolve dependency tree — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Peer dependency version conflict between React 19 / Next.js and older plugin.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Node.js, TypeScript & Next.js): Peer dependency version conflict between React 19 / Next.js and older plugin.",
+    "fix": "npm view <pkg> peerDependencies\n# Upgrade conflicting plugin or add overrides in package.json"
+  },
+  {
+    "id": "node-epipe-broken-pipe",
+    "cat": "Node.js, TypeScript & Next.js",
+    "sig": "Error: write EPIPE (broken pipe)",
+    "title_en": "Fix: Error: write EPIPE (broken pipe) — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: Error: write EPIPE (broken pipe) — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Child process or HTTP client closed stdin/socket before writer finished streaming.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Node.js, TypeScript & Next.js): Child process or HTTP client closed stdin/socket before writer finished streaming.",
+    "fix": "stream.on('error', (err) => { if (err.code !== 'EPIPE') console.error(err); });"
+  },
+  {
+    "id": "node-etimedout-fetch-undici",
+    "cat": "Node.js, TypeScript & Next.js",
+    "sig": "TypeError: fetch failed (ConnectTimeoutError: UND_ERR_CONNECT_TIMEOUT)",
+    "title_en": "Fix: TypeError: fetch failed (ConnectTimeoutError: UND_ERR_CONNECT_TIMEOUT) — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: TypeError: fetch failed (ConnectTimeoutError: UND_ERR_CONNECT_TIMEOUT) — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Node 18+ Undici happy-eyeballs IPv6 timeout or 10s connect timeout.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Node.js, TypeScript & Next.js): Node 18+ Undici happy-eyeballs IPv6 timeout or 10s connect timeout.",
+    "fix": "import { setGlobalDispatcher, Agent } from 'undici';\nsetGlobalDispatcher(new Agent({ connect: { timeout: 30_000 } }));"
+  },
+  {
+    "id": "vite-failed-to-resolve-import",
+    "cat": "Node.js, TypeScript & Next.js",
+    "sig": "[plugin:vite:import-analysis] Failed to resolve import",
+    "title_en": "Fix: [plugin:vite:import-analysis] Failed to resolve import — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: [plugin:vite:import-analysis] Failed to resolve import — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Case-sensitive filename mismatch on Linux CI vs Windows/macOS local disk.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Node.js, TypeScript & Next.js): Case-sensitive filename mismatch on Linux CI vs Windows/macOS local disk.",
+    "fix": "git config core.ignorecase false\n# Verify exact file casing in import path"
+  },
+  {
+    "id": "json-unexpected-token-at-position-0",
+    "cat": "Node.js, TypeScript & Next.js",
+    "sig": "SyntaxError: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON",
+    "title_en": "Fix: SyntaxError: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: SyntaxError: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "fetch() received an HTML 404/502 error page and called res.json() without checking res.ok.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Node.js, TypeScript & Next.js): fetch() received an HTML 404/502 error page and called res.json() without checking res.ok.",
+    "fix": "if (!res.ok) throw new Error(`HTTP ${res.status}: ${(await res.text()).slice(0, 160)}`);\nconst data = await res.json();"
+  },
+  {
+    "id": "k8s-oomkilled-exit-code-137",
+    "cat": "Docker & Kubernetes",
+    "sig": "OOMKilled (Exit Code 137)",
+    "title_en": "Fix: OOMKilled (Exit Code 137) — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: OOMKilled (Exit Code 137) — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Container memory usage exceeded resources.limits.memory, triggering Linux cgroup OOM killer.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Docker & Kubernetes): Container memory usage exceeded resources.limits.memory, triggering Linux cgroup OOM killer.",
+    "fix": "resources:\n  requests: { memory: \"512Mi\", cpu: \"250m\" }\n  limits:   { memory: \"1Gi\" }"
+  },
+  {
+    "id": "k8s-crashloopbackoff-pod",
+    "cat": "Docker & Kubernetes",
+    "sig": "CrashLoopBackOff",
+    "title_en": "Fix: CrashLoopBackOff — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: CrashLoopBackOff — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Main container process exits repeatedly due to missing env var, failed migration, or panic.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Docker & Kubernetes): Main container process exits repeatedly due to missing env var, failed migration, or panic.",
+    "fix": "kubectl logs <pod-name> --previous\nkubectl describe pod <pod-name>"
+  },
+  {
+    "id": "k8s-imagepullbackoff-errimagepull",
+    "cat": "Docker & Kubernetes",
+    "sig": "ImagePullBackOff / ErrImagePull",
+    "title_en": "Fix: ImagePullBackOff / ErrImagePull — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: ImagePullBackOff / ErrImagePull — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Invalid image tag, private registry missing imagePullSecrets, or Docker Hub rate limit.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Docker & Kubernetes): Invalid image tag, private registry missing imagePullSecrets, or Docker Hub rate limit.",
+    "fix": "kubectl create secret docker-registry regcred --docker-server=ghcr.io --docker-username=USER --docker-password=TOKEN"
+  },
+  {
+    "id": "k8s-createcontainerconfigerror",
+    "cat": "Docker & Kubernetes",
+    "sig": "CreateContainerConfigError",
+    "title_en": "Fix: CreateContainerConfigError — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: CreateContainerConfigError — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Referenced ConfigMap or Secret key does not exist in the pod's namespace.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Docker & Kubernetes): Referenced ConfigMap or Secret key does not exist in the pod's namespace.",
+    "fix": "kubectl get configmap,secret -n <namespace>\n# Verify exact secretKeyRef name and key"
+  },
+  {
+    "id": "k8s-0-nodes-available-insufficient-cpu",
+    "cat": "Docker & Kubernetes",
+    "sig": "0/3 nodes are available: 3 Insufficient cpu / memory",
+    "title_en": "Fix: 0/3 nodes are available: 3 Insufficient cpu / memory — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: 0/3 nodes are available: 3 Insufficient cpu / memory — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Pod resource requests exceed allocatable capacity on all cluster worker nodes.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Docker & Kubernetes): Pod resource requests exceed allocatable capacity on all cluster worker nodes.",
+    "fix": "kubectl describe nodes | grep -A 5 \"Allocated resources\""
+  },
+  {
+    "id": "k8s-readiness-probe-failed-connection-refused",
+    "cat": "Docker & Kubernetes",
+    "sig": "Readiness probe failed: dial tcp: connect: connection refused",
+    "title_en": "Fix: Readiness probe failed: dial tcp: connect: connection refused — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: Readiness probe failed: dial tcp: connect: connection refused — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "App bound to 127.0.0.1 instead of 0.0.0.0 or probe port differs from containerPort.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Docker & Kubernetes): App bound to 127.0.0.1 instead of 0.0.0.0 or probe port differs from containerPort.",
+    "fix": "# Bind app to 0.0.0.0:8080 and configure startupProbe for slow-booting apps"
+  },
+  {
+    "id": "k8s-pvc-pending-unbound",
+    "cat": "Docker & Kubernetes",
+    "sig": "PersistentVolumeClaim is stuck in Pending (no persistent volumes available)",
+    "title_en": "Fix: PersistentVolumeClaim is stuck in Pending (no persistent volumes available) — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: PersistentVolumeClaim is stuck in Pending (no persistent volumes available) — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Missing default StorageClass or CSI driver not installed in cluster.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Docker & Kubernetes): Missing default StorageClass or CSI driver not installed in cluster.",
+    "fix": "kubectl get storageclass\nkubectl describe pvc <pvc-name>"
+  },
+  {
+    "id": "k8s-ingress-default-backend-404",
+    "cat": "Docker & Kubernetes",
+    "sig": "404 Not Found from ingress-nginx default backend",
+    "title_en": "Fix: 404 Not Found from ingress-nginx default backend — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: 404 Not Found from ingress-nginx default backend — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Host header does not match Ingress spec.rules[].host or missing ingressClassName: nginx.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Docker & Kubernetes): Host header does not match Ingress spec.rules[].host or missing ingressClassName: nginx.",
+    "fix": "spec:\n  ingressClassName: nginx"
+  },
+  {
+    "id": "docker-exit-code-139-segfault",
+    "cat": "Docker & Kubernetes",
+    "sig": "Container exited with code 139 (SIGSEGV)",
+    "title_en": "Fix: Container exited with code 139 (SIGSEGV) — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: Container exited with code 139 (SIGSEGV) — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Native C/C++ binary ABI mismatch (glibc vs Alpine musl) caused segmentation fault.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Docker & Kubernetes): Native C/C++ binary ABI mismatch (glibc vs Alpine musl) caused segmentation fault.",
+    "fix": "# Switch base image from node:22-alpine (musl) to node:22-bookworm-slim (glibc)"
+  },
+  {
+    "id": "docker-exit-code-127-command-not-found",
+    "cat": "Docker & Kubernetes",
+    "sig": "Container exited with code 127 (command not found)",
+    "title_en": "Fix: Container exited with code 127 (command not found) — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: Container exited with code 127 (command not found) — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "ENTRYPOINT binary missing from PATH or Windows CRLF line endings in entrypoint.sh.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Docker & Kubernetes): ENTRYPOINT binary missing from PATH or Windows CRLF line endings in entrypoint.sh.",
+    "fix": "sed -i 's/\\r$//' entrypoint.sh\nchmod +x entrypoint.sh"
+  },
+  {
+    "id": "docker-exit-code-126-permission-denied",
+    "cat": "Docker & Kubernetes",
+    "sig": "Container exited with code 126 (permission denied)",
+    "title_en": "Fix: Container exited with code 126 (permission denied) — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: Container exited with code 126 (permission denied) — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Entrypoint script lacks executable bit (+x) or volume mount masked permissions.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Docker & Kubernetes): Entrypoint script lacks executable bit (+x) or volume mount masked permissions.",
+    "fix": "COPY --chmod=0755 docker-entrypoint.sh /usr/local/bin/"
+  },
+  {
+    "id": "docker-exec-format-error-arm64-amd64",
+    "cat": "Docker & Kubernetes",
+    "sig": "exec /usr/local/bin/app: exec format error",
+    "title_en": "Fix: exec /usr/local/bin/app: exec format error — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: exec /usr/local/bin/app: exec format error — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "ARM64 (Apple Silicon) image run on AMD64 Linux server without multi-arch buildx.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Docker & Kubernetes): ARM64 (Apple Silicon) image run on AMD64 Linux server without multi-arch buildx.",
+    "fix": "docker buildx build --platform linux/amd64,linux/arm64 -t org/app:v1 --push ."
+  },
+  {
+    "id": "docker-bind-address-already-allocated",
+    "cat": "Docker & Kubernetes",
+    "sig": "Bind for 0.0.0.0:5432 failed: port is already allocated",
+    "title_en": "Fix: Bind for 0.0.0.0:5432 failed: port is already allocated — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: Bind for 0.0.0.0:5432 failed: port is already allocated — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Host port 5432 is already bound by local Postgres or another running container.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Docker & Kubernetes): Host port 5432 is already bound by local Postgres or another running container.",
+    "fix": "docker ps --filter \"publish=5432\"\n# Map alternative host port: -p 5433:5432"
+  },
+  {
+    "id": "docker-no-space-left-on-device",
+    "cat": "Docker & Kubernetes",
+    "sig": "write /var/lib/docker/...: no space left on device",
+    "title_en": "Fix: write /var/lib/docker/...: no space left on device — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: write /var/lib/docker/...: no space left on device — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Dangling Docker build cache, unused images, or unrotated JSON container logs filled disk.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Docker & Kubernetes): Dangling Docker build cache, unused images, or unrotated JSON container logs filled disk.",
+    "fix": "docker system prune -af --volumes\ndocker builder prune -af"
+  },
+  {
+    "id": "docker-network-has-active-endpoints",
+    "cat": "Docker & Kubernetes",
+    "sig": "error while removing network: network has active endpoints",
+    "title_en": "Fix: error while removing network: network has active endpoints — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: error while removing network: network has active endpoints — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Stopped or zombie containers are still attached to the Docker bridge network.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Docker & Kubernetes): Stopped or zombie containers are still attached to the Docker bridge network.",
+    "fix": "docker compose down --remove-orphans"
+  },
+  {
+    "id": "docker-manifest-unknown-not-found",
+    "cat": "Docker & Kubernetes",
+    "sig": "manifest for image:tag not found: manifest unknown",
+    "title_en": "Fix: manifest for image:tag not found: manifest unknown — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: manifest for image:tag not found: manifest unknown — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Requested tag does not exist on registry (e.g., alpine3.29 or v-prefixed tag mismatch).",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Docker & Kubernetes): Requested tag does not exist on registry (e.g., alpine3.29 or v-prefixed tag mismatch).",
+    "fix": "docker buildx imagetools inspect <image>:<tag>"
+  },
+  {
+    "id": "docker-toomanyrequests-pull-rate-limit",
+    "cat": "Docker & Kubernetes",
+    "sig": "toomanyrequests: You have reached your pull rate limit",
+    "title_en": "Fix: toomanyrequests: You have reached your pull rate limit — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: toomanyrequests: You have reached your pull rate limit — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Unauthenticated Docker Hub pulls capped at 100 pulls / 6 hours per IP.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Docker & Kubernetes): Unauthenticated Docker Hub pulls capped at 100 pulls / 6 hours per IP.",
+    "fix": "docker login\n# Or mirror base images on ghcr.io / public.ecr.aws"
+  },
+  {
+    "id": "docker-cannot-connect-to-daemon",
+    "cat": "Docker & Kubernetes",
+    "sig": "Cannot connect to the Docker daemon at unix:///var/run/docker.sock",
+    "title_en": "Fix: Cannot connect to the Docker daemon at unix:///var/run/docker.sock — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: Cannot connect to the Docker daemon at unix:///var/run/docker.sock — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Docker Desktop/daemon stopped or user not in `docker` Linux group.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Docker & Kubernetes): Docker Desktop/daemon stopped or user not in `docker` Linux group.",
+    "fix": "sudo systemctl start docker\nsudo usermod -aG docker $USER"
+  },
+  {
+    "id": "docker-copy-failed-file-not-found",
+    "cat": "Docker & Kubernetes",
+    "sig": "COPY failed: file not found in build context or excluded by .dockerignore",
+    "title_en": "Fix: COPY failed: file not found in build context or excluded by .dockerignore — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: COPY failed: file not found in build context or excluded by .dockerignore — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Path lies outside Docker build context or matches a rule in .dockerignore.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Docker & Kubernetes): Path lies outside Docker build context or matches a rule in .dockerignore.",
+    "fix": "# Check .dockerignore rules and run docker build from repository root"
+  },
+  {
+    "id": "k8s-forbidden-user-serviceaccount-rbac",
+    "cat": "Docker & Kubernetes",
+    "sig": "Error from server (Forbidden): pods is forbidden: User system:serviceaccount cannot list resource",
+    "title_en": "Fix: Error from server (Forbidden): pods is forbidden: User system:serviceaccount cannot list resource — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: Error from server (Forbidden): pods is forbidden: User system:serviceaccount cannot list resource — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Pod ServiceAccount lacks Role/ClusterRole and RoleBinding permissions.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Docker & Kubernetes): Pod ServiceAccount lacks Role/ClusterRole and RoleBinding permissions.",
+    "fix": "kubectl create rolebinding app-reader --clusterrole=view --serviceaccount=default:app-sa"
+  },
+  {
+    "id": "postgres-fatal-too-many-clients",
+    "cat": "PostgreSQL, MySQL & Redis",
+    "sig": "FATAL: sorry, too many clients already",
+    "title_en": "Fix: FATAL: sorry, too many clients already — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: FATAL: sorry, too many clients already — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Serverless functions opened direct connections exceeding PostgreSQL max_connections.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (PostgreSQL, MySQL & Redis): Serverless functions opened direct connections exceeding PostgreSQL max_connections.",
+    "fix": "# Route serverless traffic through PgBouncer transaction pooler (pool_mode = transaction)"
+  },
+  {
+    "id": "postgres-deadlock-detected-40p01",
+    "cat": "PostgreSQL, MySQL & Redis",
+    "sig": "ERROR: deadlock detected (SQLSTATE 40P01)",
+    "title_en": "Fix: ERROR: deadlock detected (SQLSTATE 40P01) — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: ERROR: deadlock detected (SQLSTATE 40P01) — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Two concurrent transactions locked rows in opposite order.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (PostgreSQL, MySQL & Redis): Two concurrent transactions locked rows in opposite order.",
+    "fix": "-- Always sort row IDs ascending before multi-row UPDATE / SELECT ... FOR UPDATE"
+  },
+  {
+    "id": "postgres-duplicate-key-23505",
+    "cat": "PostgreSQL, MySQL & Redis",
+    "sig": "ERROR: duplicate key value violates unique constraint (SQLSTATE 23505)",
+    "title_en": "Fix: ERROR: duplicate key value violates unique constraint (SQLSTATE 23505) — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: ERROR: duplicate key value violates unique constraint (SQLSTATE 23505) — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Concurrent insert collision or out-of-sync SERIAL sequence after manual ID import.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (PostgreSQL, MySQL & Redis): Concurrent insert collision or out-of-sync SERIAL sequence after manual ID import.",
+    "fix": "INSERT INTO users (email, name) VALUES ($1, $2)\nON CONFLICT (email) DO UPDATE SET name = EXCLUDED.name;"
+  },
+  {
+    "id": "postgres-foreign-key-violation-23503",
+    "cat": "PostgreSQL, MySQL & Redis",
+    "sig": "ERROR: insert or update on table violates foreign key constraint (SQLSTATE 23503)",
+    "title_en": "Fix: ERROR: insert or update on table violates foreign key constraint (SQLSTATE 23503) — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: ERROR: insert or update on table violates foreign key constraint (SQLSTATE 23503) — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Referenced parent ID does not exist or child rows block parent DELETE.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (PostgreSQL, MySQL & Redis): Referenced parent ID does not exist or child rows block parent DELETE.",
+    "fix": "-- Verify parent row exists in same transaction or add ON DELETE CASCADE"
+  },
+  {
+    "id": "postgres-permission-denied-schema-public",
+    "cat": "PostgreSQL, MySQL & Redis",
+    "sig": "ERROR: permission denied for schema public (PostgreSQL 15+)",
+    "title_en": "Fix: ERROR: permission denied for schema public (PostgreSQL 15+) — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: ERROR: permission denied for schema public (PostgreSQL 15+) — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "PostgreSQL 15 revoked default CREATE privilege on schema public from PUBLIC.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (PostgreSQL, MySQL & Redis): PostgreSQL 15 revoked default CREATE privilege on schema public from PUBLIC.",
+    "fix": "GRANT ALL ON SCHEMA public TO app_user;\nALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON TABLES TO app_user;"
+  },
+  {
+    "id": "postgres-password-authentication-failed",
+    "cat": "PostgreSQL, MySQL & Redis",
+    "sig": "FATAL: password authentication failed for user",
+    "title_en": "Fix: FATAL: password authentication failed for user — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: FATAL: password authentication failed for user — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Wrong password in DATABASE_URL or pg_hba.conf scram-sha-256 mismatch.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (PostgreSQL, MySQL & Redis): Wrong password in DATABASE_URL or pg_hba.conf scram-sha-256 mismatch.",
+    "fix": "# URL-encode special characters (@, :, #, /) in DATABASE_URL password"
+  },
+  {
+    "id": "postgres-relation-does-not-exist-42p01",
+    "cat": "PostgreSQL, MySQL & Redis",
+    "sig": "ERROR: relation \"users\" does not exist (SQLSTATE 42P01)",
+    "title_en": "Fix: ERROR: relation \"users\" does not exist (SQLSTATE 42P01) — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: ERROR: relation \"users\" does not exist (SQLSTATE 42P01) — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Pending database migrations, wrong search_path schema, or quoted MixedCase identifier.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (PostgreSQL, MySQL & Redis): Pending database migrations, wrong search_path schema, or quoted MixedCase identifier.",
+    "fix": "SET search_path TO public;\n-- Avoid unquoted uppercase table names or quote \"Users\" consistently"
+  },
+  {
+    "id": "postgres-could-not-serialize-access",
+    "cat": "PostgreSQL, MySQL & Redis",
+    "sig": "ERROR: could not serialize access due to concurrent update (SQLSTATE 40001)",
+    "title_en": "Fix: ERROR: could not serialize access due to concurrent update (SQLSTATE 40001) — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: ERROR: could not serialize access due to concurrent update (SQLSTATE 40001) — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Serializable/Repeatable Read transaction conflicted with a concurrent commit.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (PostgreSQL, MySQL & Redis): Serializable/Repeatable Read transaction conflicted with a concurrent commit.",
+    "fix": "// Catch SQLSTATE 40001 and retry the entire unit-of-work transaction up to 3 times"
+  },
+  {
+    "id": "mysql-sqlstate-hy000-2002-connection-refused",
+    "cat": "PostgreSQL, MySQL & Redis",
+    "sig": "SQLSTATE[HY000] [2002] Connection refused / No such file or directory",
+    "title_en": "Fix: SQLSTATE[HY000] [2002] Connection refused / No such file or directory — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: SQLSTATE[HY000] [2002] Connection refused / No such file or directory — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "DB_HOST=localhost tries Unix socket instead of TCP 127.0.0.1, or MySQL is stopped.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (PostgreSQL, MySQL & Redis): DB_HOST=localhost tries Unix socket instead of TCP 127.0.0.1, or MySQL is stopped.",
+    "fix": "DB_HOST=127.0.0.1\nDB_PORT=3306"
+  },
+  {
+    "id": "mysql-error-1045-access-denied",
+    "cat": "PostgreSQL, MySQL & Redis",
+    "sig": "ERROR 1045 (28000): Access denied for user 'app'@'%' (using password: YES)",
+    "title_en": "Fix: ERROR 1045 (28000): Access denied for user 'app'@'%' (using password: YES) — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: ERROR 1045 (28000): Access denied for user 'app'@'%' (using password: YES) — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "User host grant created only for 'localhost' instead of '%' or container subnet.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (PostgreSQL, MySQL & Redis): User host grant created only for 'localhost' instead of '%' or container subnet.",
+    "fix": "CREATE USER IF NOT EXISTS 'app'@'%' IDENTIFIED BY 'StrongPass!';\nGRANT ALL PRIVILEGES ON app_db.* TO 'app'@'%';\nFLUSH PRIVILEGES;"
+  },
+  {
+    "id": "mysql-error-1062-duplicate-entry",
+    "cat": "PostgreSQL, MySQL & Redis",
+    "sig": "ERROR 1062 (23000): Duplicate entry for key ' UNIQUE'",
+    "title_en": "Fix: ERROR 1062 (23000): Duplicate entry for key ' UNIQUE' — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: ERROR 1062 (23000): Duplicate entry for key ' UNIQUE' — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "INSERT collided with an existing UNIQUE index key.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (PostgreSQL, MySQL & Redis): INSERT collided with an existing UNIQUE index key.",
+    "fix": "INSERT INTO metrics (slug, hits) VALUES ('home', 1)\nON DUPLICATE KEY UPDATE hits = hits + 1;"
+  },
+  {
+    "id": "mysql-error-1213-deadlock-found",
+    "cat": "PostgreSQL, MySQL & Redis",
+    "sig": "ERROR 1213 (40001): Deadlock found when trying to get lock; try restarting transaction",
+    "title_en": "Fix: ERROR 1213 (40001): Deadlock found when trying to get lock; try restarting transaction — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: ERROR 1213 (40001): Deadlock found when trying to get lock; try restarting transaction — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "InnoDB gap-lock / index-order contention across concurrent transactions.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (PostgreSQL, MySQL & Redis): InnoDB gap-lock / index-order contention across concurrent transactions.",
+    "fix": "SHOW ENGINE INNODB STATUS;\n-- Add missing composite index & retry 40001 transactions"
+  },
+  {
+    "id": "mysql-error-1205-lock-wait-timeout",
+    "cat": "PostgreSQL, MySQL & Redis",
+    "sig": "ERROR 1205 (HY000): Lock wait timeout exceeded; try restarting transaction",
+    "title_en": "Fix: ERROR 1205 (HY000): Lock wait timeout exceeded; try restarting transaction — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: ERROR 1205 (HY000): Lock wait timeout exceeded; try restarting transaction — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Uncommitted long-running transaction held row lock longer than innodb_lock_wait_timeout (50s).",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (PostgreSQL, MySQL & Redis): Uncommitted long-running transaction held row lock longer than innodb_lock_wait_timeout (50s).",
+    "fix": "SELECT * FROM information_schema.innodb_trx;\n-- Keep external HTTP calls outside DB transactions"
+  },
+  {
+    "id": "mysql-error-2006-server-has-gone-away",
+    "cat": "PostgreSQL, MySQL & Redis",
+    "sig": "ERROR 2006 (HY000): MySQL server has gone away",
+    "title_en": "Fix: ERROR 2006 (HY000): MySQL server has gone away — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: ERROR 2006 (HY000): MySQL server has gone away — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Idle pooled connection exceeded wait_timeout or query exceeded max_allowed_packet.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (PostgreSQL, MySQL & Redis): Idle pooled connection exceeded wait_timeout or query exceeded max_allowed_packet.",
+    "fix": "max_allowed_packet = 64M\n# Enable pool connection ping / maxIdleTime < wait_timeout"
+  },
+  {
+    "id": "mysql-error-1366-incorrect-string-utf8mb4",
+    "cat": "PostgreSQL, MySQL & Redis",
+    "sig": "ERROR 1366 (HY000): Incorrect string value: '\\xF0\\x9F...' for column",
+    "title_en": "Fix: ERROR 1366 (HY000): Incorrect string value: '\\xF0\\x9F...' for column — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: ERROR 1366 (HY000): Incorrect string value: '\\xF0\\x9F...' for column — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "4-byte Emoji/Arabic symbol inserted into legacy 3-byte `utf8` column instead of `utf8mb4`.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (PostgreSQL, MySQL & Redis): 4-byte Emoji/Arabic symbol inserted into legacy 3-byte `utf8` column instead of `utf8mb4`.",
+    "fix": "ALTER TABLE posts CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+  },
+  {
+    "id": "mysql-error-1040-too-many-connections",
+    "cat": "PostgreSQL, MySQL & Redis",
+    "sig": "ERROR 1040 (08004): Too many connections",
+    "title_en": "Fix: ERROR 1040 (08004): Too many connections — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: ERROR 1040 (08004): Too many connections — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Active client pool connections exhausted max_connections.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (PostgreSQL, MySQL & Redis): Active client pool connections exhausted max_connections.",
+    "fix": "SET GLOBAL max_connections = 500;\n-- Cap application pool connectionLimit to (max_connections / replicas)"
+  },
+  {
+    "id": "redis-oom-command-not-allowed-maxmemory",
+    "cat": "PostgreSQL, MySQL & Redis",
+    "sig": "OOM command not allowed when used memory > 'maxmemory'",
+    "title_en": "Fix: OOM command not allowed when used memory > 'maxmemory' — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: OOM command not allowed when used memory > 'maxmemory' — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Redis reached maxmemory with `noeviction` policy and keys missing TTL.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (PostgreSQL, MySQL & Redis): Redis reached maxmemory with `noeviction` policy and keys missing TTL.",
+    "fix": "CONFIG SET maxmemory-policy allkeys-lru\n# Always set EX/PX TTL on cache keys"
+  },
+  {
+    "id": "redis-misconf-rdb-snapshot-error",
+    "cat": "PostgreSQL, MySQL & Redis",
+    "sig": "MISCONF Redis is configured to save RDB snapshots, but it is currently not able to persist on disk",
+    "title_en": "Fix: MISCONF Redis is configured to save RDB snapshots, but it is currently not able to persist on disk — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: MISCONF Redis is configured to save RDB snapshots, but it is currently not able to persist on disk — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Disk full or vm.overcommit_memory=0 blocked background BGSAVE fork.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (PostgreSQL, MySQL & Redis): Disk full or vm.overcommit_memory=0 blocked background BGSAVE fork.",
+    "fix": "sysctl vm.overcommit_memory=1\ndf -h /var/lib/redis"
+  },
+  {
+    "id": "redis-noauth-authentication-required",
+    "cat": "PostgreSQL, MySQL & Redis",
+    "sig": "NOAUTH Authentication required",
+    "title_en": "Fix: NOAUTH Authentication required — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: NOAUTH Authentication required — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Redis requirepass ACL enabled whileREDIS_URL omitted username/password.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (PostgreSQL, MySQL & Redis): Redis requirepass ACL enabled whileREDIS_URL omitted username/password.",
+    "fix": "REDIS_URL=redis://default:YOUR_REDIS_PASS@127.0.0.1:6379/0"
+  },
+  {
+    "id": "redis-crossslot-keys-dont-hash-same-slot",
+    "cat": "PostgreSQL, MySQL & Redis",
+    "sig": "CROSSSLOT Keys in request don't hash to the same slot",
+    "title_en": "Fix: CROSSSLOT Keys in request don't hash to the same slot — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: CROSSSLOT Keys in request don't hash to the same slot — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Multi-key command (MGET/EVAL/Pipeline WATCH) spans distinct Redis Cluster hash slots.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (PostgreSQL, MySQL & Redis): Multi-key command (MGET/EVAL/Pipeline WATCH) spans distinct Redis Cluster hash slots.",
+    "fix": "# Wrap related keys in identical hash tags: user:{42}:profile and user:{42}:cart"
+  },
+  {
+    "id": "prisma-p1001-cant-reach-database",
+    "cat": "Prisma, Drizzle & ORMs",
+    "sig": "PrismaClientInitializationError P1001: Can't reach database server",
+    "title_en": "Fix: PrismaClientInitializationError P1001: Can't reach database server — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: PrismaClientInitializationError P1001: Can't reach database server — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Database host unreachable, security group blocked port 5432, or SSL mode missing.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Prisma, Drizzle & ORMs): Database host unreachable, security group blocked port 5432, or SSL mode missing.",
+    "fix": "DATABASE_URL=\"postgresql://user:pass@host:5432/db?sslmode=require&connect_timeout=15\""
+  },
+  {
+    "id": "prisma-p1002-database-timed-out",
+    "cat": "Prisma, Drizzle & ORMs",
+    "sig": "P1002: The database server was reached but timed out",
+    "title_en": "Fix: P1002: The database server was reached but timed out — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: P1002: The database server was reached but timed out — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Cold-start serverless Postgres (Neon/Aurora) or overloaded connection pool.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Prisma, Drizzle & ORMs): Cold-start serverless Postgres (Neon/Aurora) or overloaded connection pool.",
+    "fix": "DATABASE_URL=\"postgresql://user:pass@pooler-host:5432/db?pgbouncer=true&connect_timeout=30\""
+  },
+  {
+    "id": "prisma-p2002-unique-constraint-failed",
+    "cat": "Prisma, Drizzle & ORMs",
+    "sig": "PrismaClientKnownRequestError P2002: Unique constraint failed on the fields",
+    "title_en": "Fix: PrismaClientKnownRequestError P2002: Unique constraint failed on the fields — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: PrismaClientKnownRequestError P2002: Unique constraint failed on the fields — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "create() called with duplicate email/slug instead of upsert().",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Prisma, Drizzle & ORMs): create() called with duplicate email/slug instead of upsert().",
+    "fix": "await prisma.user.upsert({\n  where: { email },\n  update: { lastLoginAt: new Date() },\n  create: { email, name }\n});"
+  },
+  {
+    "id": "prisma-p2003-foreign-key-constraint",
+    "cat": "Prisma, Drizzle & ORMs",
+    "sig": "P2003: Foreign key constraint failed on the field",
+    "title_en": "Fix: P2003: Foreign key constraint failed on the field — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: P2003: Foreign key constraint failed on the field — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Creating child record referencing non-existent parent ID.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Prisma, Drizzle & ORMs): Creating child record referencing non-existent parent ID.",
+    "fix": "// Verify parent exists or use nested connectOrCreate in Prisma"
+  },
+  {
+    "id": "prisma-p2025-record-not-found",
+    "cat": "Prisma, Drizzle & ORMs",
+    "sig": "P2025: An operation failed because it depends on one or more records that were required but not found",
+    "title_en": "Fix: P2025: An operation failed because it depends on one or more records that were required but not found — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: P2025: An operation failed because it depends on one or more records that were required but not found — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "update() or delete() targeted a primary key that was already deleted.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Prisma, Drizzle & ORMs): update() or delete() targeted a primary key that was already deleted.",
+    "fix": "const deleted = await prisma.item.deleteMany({ where: { id } }); // Safe idempotent delete"
+  },
+  {
+    "id": "prisma-p2024-connection-pool-timeout",
+    "cat": "Prisma, Drizzle & ORMs",
+    "sig": "P2024: Timed out fetching a new connection from the connection pool",
+    "title_en": "Fix: P2024: Timed out fetching a new connection from the connection pool — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: P2024: Timed out fetching a new connection from the connection pool — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Multiple `new PrismaClient()` instances created during Next.js HMR or high concurrency.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Prisma, Drizzle & ORMs): Multiple `new PrismaClient()` instances created during Next.js HMR or high concurrency.",
+    "fix": "const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient };\nexport const prisma = globalForPrisma.prisma ?? new PrismaClient();\nif (process.env.NODE_ENV !== 'production') globalForPrisma.prisma = prisma;"
+  },
+  {
+    "id": "prisma-p3009-failed-migrations-found",
+    "cat": "Prisma, Drizzle & ORMs",
+    "sig": "P3009: migrate found failed migrations in the target database",
+    "title_en": "Fix: P3009: migrate found failed migrations in the target database — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: P3009: migrate found failed migrations in the target database — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Previous deployment crashed mid-migration, leaving _prisma_migrations row unfinished.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Prisma, Drizzle & ORMs): Previous deployment crashed mid-migration, leaving _prisma_migrations row unfinished.",
+    "fix": "npx prisma migrate resolve --rolled-back <migration_folder_name>\nnpx prisma migrate deploy"
+  },
+  {
+    "id": "prisma-p3005-database-schema-not-empty",
+    "cat": "Prisma, Drizzle & ORMs",
+    "sig": "P3005: The database schema is not empty",
+    "title_en": "Fix: P3005: The database schema is not empty — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: P3005: The database schema is not empty — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Running `prisma migrate deploy` on an existing production DB without baselining.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Prisma, Drizzle & ORMs): Running `prisma migrate deploy` on an existing production DB without baselining.",
+    "fix": "npx prisma migrate resolve --applied 0_init"
+  },
+  {
+    "id": "prisma-client-not-initialized-generate",
+    "cat": "Prisma, Drizzle & ORMs",
+    "sig": "@prisma/client did not initialize yet. Please run \"prisma generate\"",
+    "title_en": "Fix: @prisma/client did not initialize yet. Please run \"prisma generate\" — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: @prisma/client did not initialize yet. Please run \"prisma generate\" — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "CI/Docker build ran `npm ci` after schema.prisma was copied, skipping postinstall codegen.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Prisma, Drizzle & ORMs): CI/Docker build ran `npm ci` after schema.prisma was copied, skipping postinstall codegen.",
+    "fix": "COPY prisma ./prisma/\nRUN npm ci && npx prisma generate"
+  },
+  {
+    "id": "prisma-decimal-serialization-nextjs",
+    "cat": "Prisma, Drizzle & ORMs",
+    "sig": "Error: Only plain objects can be passed to Client Components from Server Components. Decimal objects are not supported",
+    "title_en": "Fix: Error: Only plain objects can be passed to Client Components from Server Components. Decimal objects are not supported — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: Error: Only plain objects can be passed to Client Components from Server Components. Decimal objects are not supported — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Prisma Decimal / BigInt passed directly across Next.js RSC boundary.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Prisma, Drizzle & ORMs): Prisma Decimal / BigInt passed directly across Next.js RSC boundary.",
+    "fix": "const plain = { ...order, amount: Number(order.amount), id: order.id.toString() };"
+  },
+  {
+    "id": "typeorm-repository-not-found",
+    "cat": "Prisma, Drizzle & ORMs",
+    "sig": "RepositoryNotFoundError: No repository for entity was found",
+    "title_en": "Fix: RepositoryNotFoundError: No repository for entity was found — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: RepositoryNotFoundError: No repository for entity was found — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Entity class missing from DataSource `entities: [...]` array.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Prisma, Drizzle & ORMs): Entity class missing from DataSource `entities: [...]` array.",
+    "fix": "TypeOrmModule.forFeature([UserEntity, OrderEntity])"
+  },
+  {
+    "id": "sequelize-connection-acquire-timeout",
+    "cat": "Prisma, Drizzle & ORMs",
+    "sig": "SequelizeConnectionAcquireTimeoutError: Operation timeout",
+    "title_en": "Fix: SequelizeConnectionAcquireTimeoutError: Operation timeout — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: SequelizeConnectionAcquireTimeoutError: Operation timeout — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Leaked unmanaged transactions never committed/rolled back.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Prisma, Drizzle & ORMs): Leaked unmanaged transactions never committed/rolled back.",
+    "fix": "await sequelize.transaction(async (t) => {\n  await Order.create(payload, { transaction: t });\n}); // Managed transactions auto-commit/rollback"
+  },
+  {
+    "id": "sqlalchemy-timeout-queuepool-limit",
+    "cat": "Prisma, Drizzle & ORMs",
+    "sig": "TimeoutError: QueuePool limit of size 5 overflow 10 reached",
+    "title_en": "Fix: TimeoutError: QueuePool limit of size 5 overflow 10 reached — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: TimeoutError: QueuePool limit of size 5 overflow 10 reached — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "SQLAlchemy Session objects not closed after request lifecycle.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Prisma, Drizzle & ORMs): SQLAlchemy Session objects not closed after request lifecycle.",
+    "fix": "engine = create_engine(DB_URL, pool_pre_ping=True, pool_size=20, max_overflow=20)\n# Always use `with Session(engine) as session:` context manager"
+  },
+  {
+    "id": "sqlalchemy-detached-instance-error",
+    "cat": "Prisma, Drizzle & ORMs",
+    "sig": "DetachedInstanceError: Instance is not bound to a Session; lazy load operation cannot proceed",
+    "title_en": "Fix: DetachedInstanceError: Instance is not bound to a Session; lazy load operation cannot proceed — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: DetachedInstanceError: Instance is not bound to a Session; lazy load operation cannot proceed — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "ORM attribute accessed after session closed without eager `selectinload`.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Prisma, Drizzle & ORMs): ORM attribute accessed after session closed without eager `selectinload`.",
+    "fix": "stmt = select(User).options(selectinload(User.orders))\n# Or configure expire_on_commit=False on async_sessionmaker"
+  },
+  {
+    "id": "alembic-target-database-not-up-to-date",
+    "cat": "Prisma, Drizzle & ORMs",
+    "sig": "FAILED: Target database is not up to date",
+    "title_en": "Fix: FAILED: Target database is not up to date — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: FAILED: Target database is not up to date — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Local Alembic head diverges from database `alembic_version` table or has multiple heads.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Prisma, Drizzle & ORMs): Local Alembic head diverges from database `alembic_version` table or has multiple heads.",
+    "fix": "alembic heads\nalembic upgrade head"
+  },
+  {
+    "id": "django-operationalerror-no-such-table",
+    "cat": "Prisma, Drizzle & ORMs",
+    "sig": "django.db.utils.OperationalError: no such table",
+    "title_en": "Fix: django.db.utils.OperationalError: no such table — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: django.db.utils.OperationalError: no such table — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "App missing from INSTALLED_APPS or migrations not applied to active database.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Prisma, Drizzle & ORMs): App missing from INSTALLED_APPS or migrations not applied to active database.",
+    "fix": "python manage.py makemigrations\npython manage.py migrate"
+  },
+  {
+    "id": "laravel-eloquent-mass-assignment-exception",
+    "cat": "Prisma, Drizzle & ORMs",
+    "sig": "Illuminate\\Database\\Eloquent\\MassAssignmentException: Add [field] to fillable property",
+    "title_en": "Fix: Illuminate\\Database\\Eloquent\\MassAssignmentException: Add [field] to fillable property — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: Illuminate\\Database\\Eloquent\\MassAssignmentException: Add [field] to fillable property — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Model::create() passed attributes not listed in `$fillable`.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Prisma, Drizzle & ORMs): Model::create() passed attributes not listed in `$fillable`.",
+    "fix": "protected $fillable = ['name', 'email', 'role'];"
+  },
+  {
+    "id": "laravel-sqlstate-42s02-base-table-not-found",
+    "cat": "Prisma, Drizzle & ORMs",
+    "sig": "SQLSTATE[42S02]: Base table or view not found",
+    "title_en": "Fix: SQLSTATE[42S02]: Base table or view not found — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: SQLSTATE[42S02]: Base table or view not found — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Pending `php artisan migrate` or cached config pointing to wrong DB_DATABASE.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Prisma, Drizzle & ORMs): Pending `php artisan migrate` or cached config pointing to wrong DB_DATABASE.",
+    "fix": "php artisan config:clear\nphp artisan migrate --force"
+  },
+  {
+    "id": "hibernate-lazyinitializationexception",
+    "cat": "Prisma, Drizzle & ORMs",
+    "sig": "org.hibernate.LazyInitializationException: could not initialize proxy - no Session",
+    "title_en": "Fix: org.hibernate.LazyInitializationException: could not initialize proxy - no Session — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: org.hibernate.LazyInitializationException: could not initialize proxy - no Session — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Lazy `@OneToMany` collection accessed outside `@Transactional` service boundary.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Prisma, Drizzle & ORMs): Lazy `@OneToMany` collection accessed outside `@Transactional` service boundary.",
+    "fix": "@Query(\"SELECT u FROM User u LEFT JOIN FETCH u.roles WHERE u.id = :id\")"
+  },
+  {
+    "id": "drizzle-migration-journal-out-of-sync",
+    "cat": "Prisma, Drizzle & ORMs",
+    "sig": "DrizzleError: Can't find meta/_journal.json or migration hash mismatch",
+    "title_en": "Fix: DrizzleError: Can't find meta/_journal.json or migration hash mismatch — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: DrizzleError: Can't find meta/_journal.json or migration hash mismatch — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Manual edit to generated SQL without `drizzle-kit generate`.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Prisma, Drizzle & ORMs): Manual edit to generated SQL without `drizzle-kit generate`.",
+    "fix": "npx drizzle-kit generate\nnpx drizzle-kit migrate"
+  },
+  {
+    "id": "php-allowed-memory-size-exhausted",
+    "cat": "PHP 8.3 & Laravel 11",
+    "sig": "Fatal error: Allowed memory size of 134217728 bytes exhausted",
+    "title_en": "Fix: Fatal error: Allowed memory size of 134217728 bytes exhausted — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: Fatal error: Allowed memory size of 134217728 bytes exhausted — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Loading huge query result set into RAM instead of streaming with cursor()/lazy().",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (PHP 8.3 & Laravel 11): Loading huge query result set into RAM instead of streaming with cursor()/lazy().",
+    "fix": "// Use lazy chunking in PHP/Laravel:\nforeach (User::lazy(1000) as $user) { /* O(1) RAM */ }"
+  },
+  {
+    "id": "php-maximum-execution-time-exceeded",
+    "cat": "PHP 8.3 & Laravel 11",
+    "sig": "Fatal error: Maximum execution time of 30 seconds exceeded",
+    "title_en": "Fix: Fatal error: Maximum execution time of 30 seconds exceeded — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: Fatal error: Maximum execution time of 30 seconds exceeded — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Synchronous external API loop or heavy PDF/CSV export inside HTTP worker.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (PHP 8.3 & Laravel 11): Synchronous external API loop or heavy PDF/CSV export inside HTTP worker.",
+    "fix": "php artisan make:job ExportReportJob\n// Dispatch heavy tasks to queue worker instead of HTTP thread"
+  },
+  {
+    "id": "php-headers-already-sent-output",
+    "cat": "PHP 8.3 & Laravel 11",
+    "sig": "Warning: Cannot modify header information - headers already sent",
+    "title_en": "Fix: Warning: Cannot modify header information - headers already sent — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: Warning: Cannot modify header information - headers already sent — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "UTF-8 BOM or whitespace/echo emitted before header() or session_start().",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (PHP 8.3 & Laravel 11): UTF-8 BOM or whitespace/echo emitted before header() or session_start().",
+    "fix": "// Remove UTF-8 BOM, omit trailing `?>` in pure PHP files, or call ob_start()"
+  },
+  {
+    "id": "php-call-to-undefined-function-curl-init",
+    "cat": "PHP 8.3 & Laravel 11",
+    "sig": "Fatal error: Uncaught Error: Call to undefined function curl_init()",
+    "title_en": "Fix: Fatal error: Uncaught Error: Call to undefined function curl_init() — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: Fatal error: Uncaught Error: Call to undefined function curl_init() — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "php-curl extension not installed or disabled in active php.ini.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (PHP 8.3 & Laravel 11): php-curl extension not installed or disabled in active php.ini.",
+    "fix": "sudo apt-get install -y php8.3-curl && sudo systemctl restart php8.3-fpm"
+  },
+  {
+    "id": "php-class-not-found-composer-autoload",
+    "cat": "PHP 8.3 & Laravel 11",
+    "sig": "Fatal error: Uncaught Error: Class \"App\\Services\\Billing\" not found",
+    "title_en": "Fix: Fatal error: Uncaught Error: Class \"App\\Services\\Billing\" not found — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: Fatal error: Uncaught Error: Class \"App\\Services\\Billing\" not found — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "PSR-4 namespace/directory casing mismatch or stale Composer classmap.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (PHP 8.3 & Laravel 11): PSR-4 namespace/directory casing mismatch or stale Composer classmap.",
+    "fix": "composer dump-autoload -o"
+  },
+  {
+    "id": "php-typeerror-argument-must-be-of-type",
+    "cat": "PHP 8.3 & Laravel 11",
+    "sig": "TypeError: Argument #1 must be of type array, null given (strict_types=1)",
+    "title_en": "Fix: TypeError: Argument #1 must be of type array, null given (strict_types=1) — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: TypeError: Argument #1 must be of type array, null given (strict_types=1) — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "json_decode() returned null on invalid input and passed to typed array parameter.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (PHP 8.3 & Laravel 11): json_decode() returned null on invalid input and passed to typed array parameter.",
+    "fix": "$data = json_decode($raw, true) ?? [];"
+  },
+  {
+    "id": "php-deprecated-dynamic-property-creation",
+    "cat": "PHP 8.3 & Laravel 11",
+    "sig": "Deprecated: Creation of dynamic property Class::$foo is deprecated (PHP 8.2/8.3)",
+    "title_en": "Fix: Deprecated: Creation of dynamic property Class::$foo is deprecated (PHP 8.2/8.3) — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: Deprecated: Creation of dynamic property Class::$foo is deprecated (PHP 8.2/8.3) — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Undeclared class property assigned at runtime in PHP 8.2+.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (PHP 8.3 & Laravel 11): Undeclared class property assigned at runtime in PHP 8.2+.",
+    "fix": "// Explicitly declare typed property `public string $foo = '';` on the class"
+  },
+  {
+    "id": "php-json-error-utf8-malformed",
+    "cat": "PHP 8.3 & Laravel 11",
+    "sig": "JsonException: Malformed UTF-8 characters, possibly incorrectly encoded",
+    "title_en": "Fix: JsonException: Malformed UTF-8 characters, possibly incorrectly encoded — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: JsonException: Malformed UTF-8 characters, possibly incorrectly encoded — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Binary bytes or Latin-1 string passed into json_encode().",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (PHP 8.3 & Laravel 11): Binary bytes or Latin-1 string passed into json_encode().",
+    "fix": "json_encode($payload, JSON_THROW_ON_ERROR | JSON_INVALID_UTF8_SUBSTITUTE);"
+  },
+  {
+    "id": "laravel-419-page-expired-csrf",
+    "cat": "PHP 8.3 & Laravel 11",
+    "sig": "419 | PAGE EXPIRED (Laravel)",
+    "title_en": "Fix: 419 | PAGE EXPIRED (Laravel) — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: 419 | PAGE EXPIRED (Laravel) — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Missing `@csrf` directive in Blade `<form>` or HTTP/HTTPS SESSION_SECURE_COOKIE mismatch.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (PHP 8.3 & Laravel 11): Missing `@csrf` directive in Blade `<form>` or HTTP/HTTPS SESSION_SECURE_COOKIE mismatch.",
+    "fix": "<form method=\"POST\" action=\"/submit\">\n  @csrf\n</form>"
+  },
+  {
+    "id": "laravel-500-no-application-encryption-key",
+    "cat": "PHP 8.3 & Laravel 11",
+    "sig": "RuntimeException: No application encryption key has been specified",
+    "title_en": "Fix: RuntimeException: No application encryption key has been specified — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: RuntimeException: No application encryption key has been specified — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Missing `APP_KEY` in `.env` or stale config cache.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (PHP 8.3 & Laravel 11): Missing `APP_KEY` in `.env` or stale config cache.",
+    "fix": "php artisan key:generate\nphp artisan config:cache"
+  },
+  {
+    "id": "laravel-stream-or-file-storage-logs-denied",
+    "cat": "PHP 8.3 & Laravel 11",
+    "sig": "UnexpectedValueException: The stream or file \"storage/logs/laravel.log\" could not be opened: Permission denied",
+    "title_en": "Fix: UnexpectedValueException: The stream or file \"storage/logs/laravel.log\" could not be opened: Permission denied — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: UnexpectedValueException: The stream or file \"storage/logs/laravel.log\" could not be opened: Permission denied — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "CLI root cron created log file owned by root, blocking www-data PHP-FPM.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (PHP 8.3 & Laravel 11): CLI root cron created log file owned by root, blocking www-data PHP-FPM.",
+    "fix": "sudo chown -R www-data:www-data storage bootstrap/cache\nsudo chmod -R 775 storage bootstrap/cache"
+  },
+  {
+    "id": "laravel-target-class-controller-does-not-exist",
+    "cat": "PHP 8.3 & Laravel 11",
+    "sig": "BindingResolutionException: Target class [UserController] does not exist",
+    "title_en": "Fix: BindingResolutionException: Target class [UserController] does not exist — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: BindingResolutionException: Target class [UserController] does not exist — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "String controller syntax used in Laravel 11 without full FQCN import.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (PHP 8.3 & Laravel 11): String controller syntax used in Laravel 11 without full FQCN import.",
+    "fix": "use App\\Http\\Controllers\\UserController;\nRoute::get('/users', [UserController::class, 'index']);"
+  },
+  {
+    "id": "laravel-route-login-not-defined",
+    "cat": "PHP 8.3 & Laravel 11",
+    "sig": "Symfony\\Component\\Routing\\Exception\\RouteNotFoundException: Route [login] not defined",
+    "title_en": "Fix: Symfony\\Component\\Routing\\Exception\\RouteNotFoundException: Route [login] not defined — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: Symfony\\Component\\Routing\\Exception\\RouteNotFoundException: Route [login] not defined — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Unauthenticated API request hit `auth` middleware without `Accept: application/json` header.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (PHP 8.3 & Laravel 11): Unauthenticated API request hit `auth` middleware without `Accept: application/json` header.",
+    "fix": "curl -H 'Accept: application/json' https://api.example.com/v1/profile"
+  },
+  {
+    "id": "laravel-vite-manifest-not-found",
+    "cat": "PHP 8.3 & Laravel 11",
+    "sig": "ViteManifestNotFoundException: Vite manifest not found at: public/build/manifest.json",
+    "title_en": "Fix: ViteManifestNotFoundException: Vite manifest not found at: public/build/manifest.json — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: ViteManifestNotFoundException: Vite manifest not found at: public/build/manifest.json — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Frontend assets were not built with `npm run build` during deployment.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (PHP 8.3 & Laravel 11): Frontend assets were not built with `npm run build` during deployment.",
+    "fix": "npm ci && npm run build"
+  },
+  {
+    "id": "laravel-queue-maxattempts-exceeded",
+    "cat": "PHP 8.3 & Laravel 11",
+    "sig": "MaxAttemptsExceededException: Job has been attempted too many times",
+    "title_en": "Fix: MaxAttemptsExceededException: Job has been attempted too many times — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: MaxAttemptsExceededException: Job has been attempted too many times — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Queue worker `--timeout` or `retry_after` shorter than actual job runtime.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (PHP 8.3 & Laravel 11): Queue worker `--timeout` or `retry_after` shorter than actual job runtime.",
+    "fix": "// Ensure config/queue.php `retry_after` (e.g. 190) > Job `$timeout` (e.g. 180)"
+  },
+  {
+    "id": "laravel-cors-blocked-sanctum-stateful",
+    "cat": "PHP 8.3 & Laravel 11",
+    "sig": "Sanctum SPA 401 Unauthenticated / CORS blocked",
+    "title_en": "Fix: Sanctum SPA 401 Unauthenticated / CORS blocked — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: Sanctum SPA 401 Unauthenticated / CORS blocked — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Frontend domain missing from `SANCTUM_STATEFUL_DOMAINS` or `supports_credentials` false.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (PHP 8.3 & Laravel 11): Frontend domain missing from `SANCTUM_STATEFUL_DOMAINS` or `supports_credentials` false.",
+    "fix": "SANCTUM_STATEFUL_DOMAINS=app.example.com\nSESSION_DOMAIN=.example.com"
+  },
+  {
+    "id": "laravel-horizon-redis-connection-refused",
+    "cat": "PHP 8.3 & Laravel 11",
+    "sig": "Predis / PhpRedis ConnectionException: Connection refused [tcp://127.0.0.1:6379]",
+    "title_en": "Fix: Predis / PhpRedis ConnectionException: Connection refused [tcp://127.0.0.1:6379] — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: Predis / PhpRedis ConnectionException: Connection refused [tcp://127.0.0.1:6379] — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Redis daemon down or `REDIS_CLIENT` mismatch (`phpredis` vs `predis`).",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (PHP 8.3 & Laravel 11): Redis daemon down or `REDIS_CLIENT` mismatch (`phpredis` vs `predis`).",
+    "fix": "REDIS_CLIENT=phpredis\nREDIS_HOST=127.0.0.1"
+  },
+  {
+    "id": "composer-memory-limit-platform-reqs",
+    "cat": "PHP 8.3 & Laravel 11",
+    "sig": "Composer failed: Your requirements could not be resolved to an installable set of packages",
+    "title_en": "Fix: Composer failed: Your requirements could not be resolved to an installable set of packages — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: Composer failed: Your requirements could not be resolved to an installable set of packages — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "PHP minor version or missing ext-* differs between local machine and server.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (PHP 8.3 & Laravel 11): PHP minor version or missing ext-* differs between local machine and server.",
+    "fix": "php -m\ncomposer diagnose && composer update --with-all-dependencies"
+  },
+  {
+    "id": "php-fpm-server-reached-pm-max-children",
+    "cat": "PHP 8.3 & Laravel 11",
+    "sig": "WARNING: [pool www] server reached pm.max_children setting (5), consider raising it",
+    "title_en": "Fix: WARNING: [pool www] server reached pm.max_children setting (5), consider raising it — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: WARNING: [pool www] server reached pm.max_children setting (5), consider raising it — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Default PHP-FPM `pm.max_children = 5` saturated under concurrent traffic.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (PHP 8.3 & Laravel 11): Default PHP-FPM `pm.max_children = 5` saturated under concurrent traffic.",
+    "fix": "; /etc/php/8.3/fpm/pool.d/www.conf\npm = dynamic\npm.max_children = 40\npm.start_servers = 8"
+  },
+  {
+    "id": "php-pdoexception-could-not-find-driver",
+    "cat": "PHP 8.3 & Laravel 11",
+    "sig": "PDOException: could not find driver",
+    "title_en": "Fix: PDOException: could not find driver — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: PDOException: could not find driver — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Missing `pdo_pgsql`, `pdo_mysql`, or `pdo_sqlite` PHP extension.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (PHP 8.3 & Laravel 11): Missing `pdo_pgsql`, `pdo_mysql`, or `pdo_sqlite` PHP extension.",
+    "fix": "sudo apt-get install -y php8.3-mysql php8.3-pgsql php8.3-sqlite3"
+  },
+  {
+    "id": "python-modulenotfounderror-no-module",
+    "cat": "Python, FastAPI & AI/LLM",
+    "sig": "ModuleNotFoundError: No module named 'app'",
+    "title_en": "Fix: ModuleNotFoundError: No module named 'app' — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: ModuleNotFoundError: No module named 'app' — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Running script outside package root or virtualenv not activated.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Python, FastAPI & AI/LLM): Running script outside package root or virtualenv not activated.",
+    "fix": "python -m venv .venv && source .venv/bin/activate\nPYTHONPATH=. pytest"
+  },
+  {
+    "id": "python-externally-managed-environment-pep668",
+    "cat": "Python, FastAPI & AI/LLM",
+    "sig": "error: externally-managed-environment (PEP 668)",
+    "title_en": "Fix: error: externally-managed-environment (PEP 668) — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: error: externally-managed-environment (PEP 668) — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Debian/Ubuntu 24.04 blocks global `pip install` into system Python.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Python, FastAPI & AI/LLM): Debian/Ubuntu 24.04 blocks global `pip install` into system Python.",
+    "fix": "uv venv && uv pip install -r requirements.txt\n# Or CLI tools: pipx install <tool>"
+  },
+  {
+    "id": "python-unicodedecodeerror-utf8-codec",
+    "cat": "Python, FastAPI & AI/LLM",
+    "sig": "UnicodeDecodeError: 'utf-8' codec can't decode byte in position",
+    "title_en": "Fix: UnicodeDecodeError: 'utf-8' codec can't decode byte in position — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: UnicodeDecodeError: 'utf-8' codec can't decode byte in position — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Windows default `cp1252` encoding or reading non-UTF8 CSV/log file.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Python, FastAPI & AI/LLM): Windows default `cp1252` encoding or reading non-UTF8 CSV/log file.",
+    "fix": "with open('data.txt', 'r', encoding='utf-8', errors='replace') as f:\n    text = f.read()"
+  },
+  {
+    "id": "python-recursionerror-maximum-depth",
+    "cat": "Python, FastAPI & AI/LLM",
+    "sig": "RecursionError: maximum recursion depth exceeded",
+    "title_en": "Fix: RecursionError: maximum recursion depth exceeded — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: RecursionError: maximum recursion depth exceeded — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Cyclic object graph serialization or deep tree traversal without iterative stack.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Python, FastAPI & AI/LLM): Cyclic object graph serialization or deep tree traversal without iterative stack.",
+    "fix": "# Replace recursive DFS with explicit `stack = [root]` while-loop"
+  },
+  {
+    "id": "python-asyncio-event-loop-is-closed",
+    "cat": "Python, FastAPI & AI/LLM",
+    "sig": "RuntimeError: Event loop is closed / This event loop is already running",
+    "title_en": "Fix: RuntimeError: Event loop is closed / This event loop is already running — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: RuntimeError: Event loop is closed / This event loop is already running — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Calling `asyncio.run()` inside an already running FastAPI/Jupyter async loop.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Python, FastAPI & AI/LLM): Calling `asyncio.run()` inside an already running FastAPI/Jupyter async loop.",
+    "fix": "# Inside async def endpoint, directly `await async_fn()` instead of asyncio.run()"
+  },
+  {
+    "id": "fastapi-422-unprocessable-entity-pydantic",
+    "cat": "Python, FastAPI & AI/LLM",
+    "sig": "FastAPI 422 Unprocessable Entity (Pydantic validation error)",
+    "title_en": "Fix: FastAPI 422 Unprocessable Entity (Pydantic validation error) — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: FastAPI 422 Unprocessable Entity (Pydantic validation error) — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Query param vs JSON Body mismatch or wrong field type in request payload.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Python, FastAPI & AI/LLM): Query param vs JSON Body mismatch or wrong field type in request payload.",
+    "fix": "# Inspect response JSON `detail: [{loc, msg, type}]` to pinpoint invalid field"
+  },
+  {
+    "id": "pydantic-validationerror-field-required",
+    "cat": "Python, FastAPI & AI/LLM",
+    "sig": "pydantic_core._pydantic_core.ValidationError: Field required [type=missing]",
+    "title_en": "Fix: pydantic_core._pydantic_core.ValidationError: Field required [type=missing] — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: pydantic_core._pydantic_core.ValidationError: Field required [type=missing] — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Required model field lacks default value or Optional[...] = None in Pydantic v2.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Python, FastAPI & AI/LLM): Required model field lacks default value or Optional[...] = None in Pydantic v2.",
+    "fix": "from pydantic import BaseModel\nclass Item(BaseModel):\n    notes: str | None = None"
+  },
+  {
+    "id": "uvicorn-error-loading-asgi-app",
+    "cat": "Python, FastAPI & AI/LLM",
+    "sig": "ERROR: Error loading ASGI app. Could not import module \"main\"",
+    "title_en": "Fix: ERROR: Error loading ASGI app. Could not import module \"main\" — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: ERROR: Error loading ASGI app. Could not import module \"main\" — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Working directory does not match `module:variable` path passed to uvicorn.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Python, FastAPI & AI/LLM): Working directory does not match `module:variable` path passed to uvicorn.",
+    "fix": "uvicorn app.main:app --host 0.0.0.0 --port 8000"
+  },
+  {
+    "id": "pytorch-cuda-out-of-memory",
+    "cat": "Python, FastAPI & AI/LLM",
+    "sig": "torch.cuda.OutOfMemoryError: CUDA out of memory",
+    "title_en": "Fix: torch.cuda.OutOfMemoryError: CUDA out of memory — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: torch.cuda.OutOfMemoryError: CUDA out of memory — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Batch size or FP32 activations exceeded VRAM capacity.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Python, FastAPI & AI/LLM): Batch size or FP32 activations exceeded VRAM capacity.",
+    "fix": "with torch.inference_mode(), torch.autocast('cuda', dtype=torch.bfloat16):\n    out = model(inputs)"
+  },
+  {
+    "id": "openai-429-insufficient-quota-rate-limit",
+    "cat": "Python, FastAPI & AI/LLM",
+    "sig": "RateLimitError: Error code: 429 - insufficient_quota / rate_limit_exceeded",
+    "title_en": "Fix: RateLimitError: Error code: 429 - insufficient_quota / rate_limit_exceeded — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: RateLimitError: Error code: 429 - insufficient_quota / rate_limit_exceeded — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Prepaid API billing balance is $0 or RPM/TPM tier threshold exceeded.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Python, FastAPI & AI/LLM): Prepaid API billing balance is $0 or RPM/TPM tier threshold exceeded.",
+    "fix": "# Distinguish `insufficient_quota` (top up billing) vs `rate_limit_exceeded` (backoff)"
+  },
+  {
+    "id": "llm-context-length-exceeded-max-tokens",
+    "cat": "Python, FastAPI & AI/LLM",
+    "sig": "BadRequestError: This model's maximum context length is exceeded",
+    "title_en": "Fix: BadRequestError: This model's maximum context length is exceeded — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: BadRequestError: This model's maximum context length is exceeded — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Prompt + `max_output_tokens` + RAG chunks exceeded model context window.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Python, FastAPI & AI/LLM): Prompt + `max_output_tokens` + RAG chunks exceeded model context window.",
+    "fix": "# Budget input chunks with token estimator & summarize older conversation turns"
+  },
+  {
+    "id": "gemini-400-invalid-argument-schema",
+    "cat": "Python, FastAPI & AI/LLM",
+    "sig": "google.genai.errors.ClientError: 400 INVALID_ARGUMENT (response_schema)",
+    "title_en": "Fix: google.genai.errors.ClientError: 400 INVALID_ARGUMENT (response_schema) — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: google.genai.errors.ClientError: 400 INVALID_ARGUMENT (response_schema) — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "JSON Schema passed to `response_schema` uses unsupported `$ref` or `additionalProperties`.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Python, FastAPI & AI/LLM): JSON Schema passed to `response_schema` uses unsupported `$ref` or `additionalProperties`.",
+    "fix": "# Inline `$ref` definitions and declare explicit `properties` + `required`"
+  },
+  {
+    "id": "anthropic-529-overloaded-error",
+    "cat": "Python, FastAPI & AI/LLM",
+    "sig": "APIStatusError: 529 Overloaded",
+    "title_en": "Fix: APIStatusError: 529 Overloaded — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: APIStatusError: 529 Overloaded — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Temporary upstream GPU cluster saturation on LLM provider.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Python, FastAPI & AI/LLM): Temporary upstream GPU cluster saturation on LLM provider.",
+    "fix": "# Retry HTTP 529 with jittered exponential backoff (1s, 2s, 4s) or fallback model"
+  },
+  {
+    "id": "mcp-jsonrpc-parse-error-32700",
+    "cat": "Python, FastAPI & AI/LLM",
+    "sig": "MCP JSON-RPC Error -32700: Parse error on stdio transport",
+    "title_en": "Fix: MCP JSON-RPC Error -32700: Parse error on stdio transport — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: MCP JSON-RPC Error -32700: Parse error on stdio transport — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "`console.log` / `print()` wrote debug text to `stdout`, corrupting JSON-RPC frames.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Python, FastAPI & AI/LLM): `console.log` / `print()` wrote debug text to `stdout`, corrupting JSON-RPC frames.",
+    "fix": "# Log all diagnostics to `stderr` (`console.error` / `sys.stderr`), NEVER `stdout`!"
+  },
+  {
+    "id": "mcp-transport-stdio-broken-pipe",
+    "cat": "Python, FastAPI & AI/LLM",
+    "sig": "MCP Server Transport closed unexpectedly (EOF / BrokenPipeError)",
+    "title_en": "Fix: MCP Server Transport closed unexpectedly (EOF / BrokenPipeError) — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: MCP Server Transport closed unexpectedly (EOF / BrokenPipeError) — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "MCP server crashed on startup due to missing env var or relative working directory.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Python, FastAPI & AI/LLM): MCP server crashed on startup due to missing env var or relative working directory.",
+    "fix": "# Test MCP server directly: `echo '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{}}' | node server.mjs`"
+  },
+  {
+    "id": "pip-ssl-cert-verification-failed",
+    "cat": "Python, FastAPI & AI/LLM",
+    "sig": "SSLError(SSLCertVerificationError: certificate verify failed)",
+    "title_en": "Fix: SSLError(SSLCertVerificationError: certificate verify failed) — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: SSLError(SSLCertVerificationError: certificate verify failed) — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Outdated `certifi` CA bundle or corporate TLS inspection proxy.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Python, FastAPI & AI/LLM): Outdated `certifi` CA bundle or corporate TLS inspection proxy.",
+    "fix": "python -m pip install --upgrade pip certifi"
+  },
+  {
+    "id": "gunicorn-worker-timeout-sigkill",
+    "cat": "Python, FastAPI & AI/LLM",
+    "sig": "[CRITICAL] WORKER TIMEOUT (pid:...) — Gunicorn",
+    "title_en": "Fix: [CRITICAL] WORKER TIMEOUT (pid:...) — Gunicorn — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: [CRITICAL] WORKER TIMEOUT (pid:...) — Gunicorn — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Synchronous Gunicorn worker blocked >30s on slow LLM/HTTP call.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Python, FastAPI & AI/LLM): Synchronous Gunicorn worker blocked >30s on slow LLM/HTTP call.",
+    "fix": "gunicorn app.main:app -k uvicorn.workers.UvicornWorker -w 4 --timeout 120"
+  },
+  {
+    "id": "celery-kombu-operationalerror-broker",
+    "cat": "Python, FastAPI & AI/LLM",
+    "sig": "kombu.exceptions.OperationalError: Error 111 connecting to localhost:6379",
+    "title_en": "Fix: kombu.exceptions.OperationalError: Error 111 connecting to localhost:6379 — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: kombu.exceptions.OperationalError: Error 111 connecting to localhost:6379 — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Celery `broker_url` defaults to guest AMQP/localhost instead of Redis container.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Python, FastAPI & AI/LLM): Celery `broker_url` defaults to guest AMQP/localhost instead of Redis container.",
+    "fix": "app = Celery('tasks', broker=os.environ['REDIS_URL'], backend=os.environ['REDIS_URL'])"
+  },
+  {
+    "id": "numpy-abi-incompatibility-dtype-size",
+    "cat": "Python, FastAPI & AI/LLM",
+    "sig": "ValueError: numpy.dtype size changed, may indicate binary incompatibility",
+    "title_en": "Fix: ValueError: numpy.dtype size changed, may indicate binary incompatibility — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: ValueError: numpy.dtype size changed, may indicate binary incompatibility — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "C-extension wheel compiled against NumPy 1.x loaded with NumPy 2.x.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Python, FastAPI & AI/LLM): C-extension wheel compiled against NumPy 1.x loaded with NumPy 2.x.",
+    "fix": "pip install --upgrade --force-reinstall numpy scipy pandas"
+  },
+  {
+    "id": "sqlite3-operationalerror-database-is-locked",
+    "cat": "Python, FastAPI & AI/LLM",
+    "sig": "sqlite3.OperationalError: database is locked",
+    "title_en": "Fix: sqlite3.OperationalError: database is locked — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: sqlite3.OperationalError: database is locked — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Concurrent writers on SQLite without WAL journal mode and busy_timeout.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Python, FastAPI & AI/LLM): Concurrent writers on SQLite without WAL journal mode and busy_timeout.",
+    "fix": "PRAGMA journal_mode=WAL;\nPRAGMA synchronous=NORMAL;\nPRAGMA busy_timeout=5000;"
+  },
+  {
+    "id": "flutter-renderflex-overflowed-by-pixels",
+    "cat": "Flutter, Dart & Mobile",
+    "sig": "A RenderFlex overflowed by XX pixels on the right / bottom",
+    "title_en": "Fix: A RenderFlex overflowed by XX pixels on the right / bottom — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: A RenderFlex overflowed by XX pixels on the right / bottom — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Unconstrained Text/Row/Column exceeded parent screen bounds.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Flutter, Dart & Mobile): Unconstrained Text/Row/Column exceeded parent screen bounds.",
+    "fix": "Row(\n  children: [\n    Expanded(child: Text(longTitle, overflow: TextOverflow.ellipsis)),\n  ],\n)"
+  },
+  {
+    "id": "flutter-vertical-viewport-unbounded-height",
+    "cat": "Flutter, Dart & Mobile",
+    "sig": "Vertical viewport was given unbounded height",
+    "title_en": "Fix: Vertical viewport was given unbounded height — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: Vertical viewport was given unbounded height — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "ListView placed directly inside Column without Expanded or shrinkWrap.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Flutter, Dart & Mobile): ListView placed directly inside Column without Expanded or shrinkWrap.",
+    "fix": "Column(\n  children: [\n    const HeaderCard(),\n    Expanded(child: ListView.builder(itemCount: 50, itemBuilder: ...)),\n  ],\n)"
+  },
+  {
+    "id": "flutter-setstate-called-after-dispose",
+    "cat": "Flutter, Dart & Mobile",
+    "sig": "FlutterError: setState() called after dispose()",
+    "title_en": "Fix: FlutterError: setState() called after dispose() — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: FlutterError: setState() called after dispose() — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Async Future completed after user navigated away from StatefulWidget.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Flutter, Dart & Mobile): Async Future completed after user navigated away from StatefulWidget.",
+    "fix": "if (!mounted) return;\nsetState(() => _loading = false);"
+  },
+  {
+    "id": "flutter-navigator-operation-requested-context",
+    "cat": "Flutter, Dart & Mobile",
+    "sig": "Navigator operation requested with a context that does not include a Navigator",
+    "title_en": "Fix: Navigator operation requested with a context that does not include a Navigator — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: Navigator operation requested with a context that does not include a Navigator — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Calling `Navigator.of(context)` using the root App widget's `context` above `MaterialApp`.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Flutter, Dart & Mobile): Calling `Navigator.of(context)` using the root App widget's `context` above `MaterialApp`.",
+    "fix": "// Wrap home child in a separate Widget or `Builder(builder: (ctx) => ...)` below MaterialApp"
+  },
+  {
+    "id": "flutter-missingpluginexception-no-implementation",
+    "cat": "Flutter, Dart & Mobile",
+    "sig": "MissingPluginException(No implementation found for method on channel)",
+    "title_en": "Fix: MissingPluginException(No implementation found for method on channel) — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: MissingPluginException(No implementation found for method on channel) — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Added native plugin in pubspec.yaml and ran Hot Reload instead of full cold rebuild.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Flutter, Dart & Mobile): Added native plugin in pubspec.yaml and ran Hot Reload instead of full cold rebuild.",
+    "fix": "flutter clean && flutter pub get && flutter run"
+  },
+  {
+    "id": "flutter-boxconstraints-forces-infinite-width",
+    "cat": "Flutter, Dart & Mobile",
+    "sig": "BoxConstraints forces an infinite width / height",
+    "title_en": "Fix: BoxConstraints forces an infinite width / height — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: BoxConstraints forces an infinite width / height — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Container/ElevatedButton with `width: double.infinity` placed inside horizontal Row/ListView.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Flutter, Dart & Mobile): Container/ElevatedButton with `width: double.infinity` placed inside horizontal Row/ListView.",
+    "fix": "// Inside Row, wrap full-width child in `Expanded` instead of `double.infinity`"
+  },
+  {
+    "id": "flutter-looking-up-deactivated-widget-ancestor",
+    "cat": "Flutter, Dart & Mobile",
+    "sig": "Looking up a deactivated widget's ancestor is unsafe",
+    "title_en": "Fix: Looking up a deactivated widget's ancestor is unsafe — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: Looking up a deactivated widget's ancestor is unsafe — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Accessing `ScaffoldMessenger.of(context)` after `await` gap or inside `dispose()`.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Flutter, Dart & Mobile): Accessing `ScaffoldMessenger.of(context)` after `await` gap or inside `dispose()`.",
+    "fix": "final messenger = ScaffoldMessenger.of(context);\nawait api.save();\nif (!mounted) return;\nmessenger.showSnackBar(const SnackBar(content: Text('Saved!')));"
+  },
+  {
+    "id": "dart-null-check-operator-used-on-null",
+    "cat": "Flutter, Dart & Mobile",
+    "sig": "Null check operator used on a null value",
+    "title_en": "Fix: Null check operator used on a null value — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: Null check operator used on a null value — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Bang operator `value!` executed on nullable variable before initialization or missing JSON key.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Flutter, Dart & Mobile): Bang operator `value!` executed on nullable variable before initialization or missing JSON key.",
+    "fix": "final title = json['title'] as String? ?? 'Untitled';"
+  },
+  {
+    "id": "dart-type-string-is-not-subtype-of-int",
+    "cat": "Flutter, Dart & Mobile",
+    "sig": "type 'String' is not a subtype of type 'int' of 'index'",
+    "title_en": "Fix: type 'String' is not a subtype of type 'int' of 'index' — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: type 'String' is not a subtype of type 'int' of 'index' — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "API returned numeric field as JSON string `\"42\"` instead of integer `42`.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Flutter, Dart & Mobile): API returned numeric field as JSON string `\"42\"` instead of integer `42`.",
+    "fix": "final price = num.tryParse('${json['price']}')?.toDouble() ?? 0.0;"
+  },
+  {
+    "id": "dart-bad-state-stream-has-already-been-listened",
+    "cat": "Flutter, Dart & Mobile",
+    "sig": "Bad state: Stream has already been listened to",
+    "title_en": "Fix: Bad state: Stream has already been listened to — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: Bad state: Stream has already been listened to — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Single-subscription Stream attached to multiple StreamBuilders.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Flutter, Dart & Mobile): Single-subscription Stream attached to multiple StreamBuilders.",
+    "fix": "final controller = StreamController<Event>.broadcast();"
+  },
+  {
+    "id": "android-gradle-jvm-target-incompatibility",
+    "cat": "Flutter, Dart & Mobile",
+    "sig": "Inconsistent JVM-target compatibility detected for tasks 'compileDebugJavaWithJavac' and 'compileDebugKotlin'",
+    "title_en": "Fix: Inconsistent JVM-target compatibility detected for tasks 'compileDebugJavaWithJavac' and 'compileDebugKotlin' — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: Inconsistent JVM-target compatibility detected for tasks 'compileDebugJavaWithJavac' and 'compileDebugKotlin' — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Java compileOptions (e.g., 17) differs from Kotlin `jvmTarget` in `build.gradle`.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Flutter, Dart & Mobile): Java compileOptions (e.g., 17) differs from Kotlin `jvmTarget` in `build.gradle`.",
+    "fix": "compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }\nkotlinOptions { jvmTarget = '17' }"
+  },
+  {
+    "id": "android-dex-archive-merger-64k-multidex",
+    "cat": "Flutter, Dart & Mobile",
+    "sig": "Cannot fit requested classes in a single dex file (# methods > 65536)",
+    "title_en": "Fix: Cannot fit requested classes in a single dex file (# methods > 65536) — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: Cannot fit requested classes in a single dex file (# methods > 65536) — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Total method references exceed 64K DEX limit on minSdk < 21.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Flutter, Dart & Mobile): Total method references exceed 64K DEX limit on minSdk < 21.",
+    "fix": "defaultConfig { multiDexEnabled true }"
+  },
+  {
+    "id": "android-cleartext-http-traffic-not-permitted",
+    "cat": "Flutter, Dart & Mobile",
+    "sig": "java.io.IOException: Cleartext HTTP traffic to ... not permitted",
+    "title_en": "Fix: java.io.IOException: Cleartext HTTP traffic to ... not permitted — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: java.io.IOException: Cleartext HTTP traffic to ... not permitted — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Android 9+ blocks plain `http://` requests by default.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Flutter, Dart & Mobile): Android 9+ blocks plain `http://` requests by default.",
+    "fix": "// Use HTTPS endpoints in production; allow localhost only in debug network_security_config.xml"
+  },
+  {
+    "id": "android-keystore-signature-mismatch-install",
+    "cat": "Flutter, Dart & Mobile",
+    "sig": "INSTALL_FAILED_UPDATE_INCOMPATIBLE: Package signatures do not match",
+    "title_en": "Fix: INSTALL_FAILED_UPDATE_INCOMPATIBLE: Package signatures do not match — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: INSTALL_FAILED_UPDATE_INCOMPATIBLE: Package signatures do not match — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Debug build installed on device while trying to install Release-signed APK.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Flutter, Dart & Mobile): Debug build installed on device while trying to install Release-signed APK.",
+    "fix": "adb uninstall com.example.app && flutter run --release"
+  },
+  {
+    "id": "android-manifest-exported-required-api31",
+    "cat": "Flutter, Dart & Mobile",
+    "sig": "Apps targeting Android 12 and higher are required to specify an explicit value for `android:exported`",
+    "title_en": "Fix: Apps targeting Android 12 and higher are required to specify an explicit value for `android:exported` — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: Apps targeting Android 12 and higher are required to specify an explicit value for `android:exported` — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Activity/Service/Receiver with `<intent-filter>` missing `android:exported=\"true|false\"`.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Flutter, Dart & Mobile): Activity/Service/Receiver with `<intent-filter>` missing `android:exported=\"true|false\"`.",
+    "fix": "<activity android:name=\".MainActivity\" android:exported=\"true\">"
+  },
+  {
+    "id": "ios-cocoapods-pod-install-arch-arm64",
+    "cat": "Flutter, Dart & Mobile",
+    "sig": "CocoaPods could not find compatible versions for pod (iOS Deployment Target)",
+    "title_en": "Fix: CocoaPods could not find compatible versions for pod (iOS Deployment Target) — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: CocoaPods could not find compatible versions for pod (iOS Deployment Target) — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Podfile `platform :ios` version is older than plugin minimum (e.g., iOS 13.0+).",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Flutter, Dart & Mobile): Podfile `platform :ios` version is older than plugin minimum (e.g., iOS 13.0+).",
+    "fix": "# ios/Podfile:\nplatform :ios, '14.0'\n# Run: cd ios && pod install --repo-update"
+  },
+  {
+    "id": "ios-provisioning-profile-team-id-error",
+    "cat": "Flutter, Dart & Mobile",
+    "sig": "Signing for Runner requires a development team",
+    "title_en": "Fix: Signing for Runner requires a development team — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: Signing for Runner requires a development team — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Xcode Signing & Capabilities Team not selected or Bundle ID collision.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Flutter, Dart & Mobile): Xcode Signing & Capabilities Team not selected or Bundle ID collision.",
+    "fix": "# Open ios/Runner.xcworkspace -> Runner Target -> Signing & Capabilities -> Select Team"
+  },
+  {
+    "id": "flutter-web-cors-xmlhttprequest-error",
+    "cat": "Flutter, Dart & Mobile",
+    "sig": "ClientException: XMLHttpRequest error (Flutter Web)",
+    "title_en": "Fix: ClientException: XMLHttpRequest error (Flutter Web) — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: ClientException: XMLHttpRequest error (Flutter Web) — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Browser blocked cross-origin API or image fetch because server lacks CORS headers.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Flutter, Dart & Mobile): Browser blocked cross-origin API or image fetch because server lacks CORS headers.",
+    "fix": "# Add `Access-Control-Allow-Origin: *` on API/CDN response headers"
+  },
+  {
+    "id": "flutter-pub-version-solving-failed",
+    "cat": "Flutter, Dart & Mobile",
+    "sig": "Because app depends on pkg_a and pkg_b, version solving failed",
+    "title_en": "Fix: Because app depends on pkg_a and pkg_b, version solving failed — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: Because app depends on pkg_a and pkg_b, version solving failed — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Incompatible transitive constraints in pubspec.yaml.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Flutter, Dart & Mobile): Incompatible transitive constraints in pubspec.yaml.",
+    "fix": "flutter pub outdated\nflutter pub upgrade --major-versions"
+  },
+  {
+    "id": "flutter-scaffoldmessenger-no-scaffold",
+    "cat": "Flutter, Dart & Mobile",
+    "sig": "No ScaffoldMessenger widget found / No Scaffold widget found",
+    "title_en": "Fix: No ScaffoldMessenger widget found / No Scaffold widget found — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: No ScaffoldMessenger widget found / No Scaffold widget found — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Calling `Scaffold.of(context)` above `MaterialApp`.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Flutter, Dart & Mobile): Calling `Scaffold.of(context)` above `MaterialApp`.",
+    "fix": "// Ensure MaterialApp wraps your screen widget tree"
+  },
+  {
+    "id": "git-non-fast-forward-updates-rejected",
+    "cat": "Git, GitHub Actions & CI/CD",
+    "sig": "! [rejected] main -> main (non-fast-forward)",
+    "title_en": "Fix: ! [rejected] main -> main (non-fast-forward) — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: ! [rejected] main -> main (non-fast-forward) — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Remote branch has new commits not present in local working branch.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Git, GitHub Actions & CI/CD): Remote branch has new commits not present in local working branch.",
+    "fix": "git pull --rebase origin main\ngit push origin main"
+  },
+  {
+    "id": "git-detached-head-state-recovery",
+    "cat": "Git, GitHub Actions & CI/CD",
+    "sig": "You are in 'detached HEAD' state — recovering commits",
+    "title_en": "Fix: You are in 'detached HEAD' state — recovering commits — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: You are in 'detached HEAD' state — recovering commits — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Checked out a raw commit SHA or tag and made commits outside a named branch.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Git, GitHub Actions & CI/CD): Checked out a raw commit SHA or tag and made commits outside a named branch.",
+    "fix": "git switch -c rescue-branch\ngit checkout main && git merge rescue-branch"
+  },
+  {
+    "id": "git-rpc-failed-http-400-postbuffer",
+    "cat": "Git, GitHub Actions & CI/CD",
+    "sig": "error: RPC failed; HTTP 400 curl 22 The requested URL returned error: 400",
+    "title_en": "Fix: error: RPC failed; HTTP 400 curl 22 The requested URL returned error: 400 — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: error: RPC failed; HTTP 400 curl 22 The requested URL returned error: 400 — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Large packfile push exceeded default Git HTTP buffer or proxy chunk limit.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Git, GitHub Actions & CI/CD): Large packfile push exceeded default Git HTTP buffer or proxy chunk limit.",
+    "fix": "git config http.postBuffer 524288000"
+  },
+  {
+    "id": "git-permission-denied-publickey-ssh",
+    "cat": "Git, GitHub Actions & CI/CD",
+    "sig": "git@github.com: Permission denied (publickey)",
+    "title_en": "Fix: git@github.com: Permission denied (publickey) — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: git@github.com: Permission denied (publickey) — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "SSH key not loaded in ssh-agent or public key not added to GitHub Settings.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Git, GitHub Actions & CI/CD): SSH key not loaded in ssh-agent or public key not added to GitHub Settings.",
+    "fix": "ssh-add ~/.ssh/id_ed25519\nssh -T git@github.com"
+  },
+  {
+    "id": "git-merge-conflict-unmerged-paths",
+    "cat": "Git, GitHub Actions & CI/CD",
+    "sig": "error: Merging is not possible because you have unmerged files",
+    "title_en": "Fix: error: Merging is not possible because you have unmerged files — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: error: Merging is not possible because you have unmerged files — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Unresolved `<<<<<<< HEAD` conflict markers remain in working tree.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Git, GitHub Actions & CI/CD): Unresolved `<<<<<<< HEAD` conflict markers remain in working tree.",
+    "fix": "git status\n# Resolve conflict markers, then: git add <files> && git commit"
+  },
+  {
+    "id": "git-refusing-to-merge-unrelated-histories",
+    "cat": "Git, GitHub Actions & CI/CD",
+    "sig": "fatal: refusing to merge unrelated histories",
+    "title_en": "Fix: fatal: refusing to merge unrelated histories — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: fatal: refusing to merge unrelated histories — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Local `git init` repo has no common ancestor with initialized remote repo.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Git, GitHub Actions & CI/CD): Local `git init` repo has no common ancestor with initialized remote repo.",
+    "fix": "git pull origin main --allow-unrelated-histories"
+  },
+  {
+    "id": "git-lf-will-be-replaced-by-crlf",
+    "cat": "Git, GitHub Actions & CI/CD",
+    "sig": "warning: in the working copy, LF will be replaced by CRLF",
+    "title_en": "Fix: warning: in the working copy, LF will be replaced by CRLF — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: warning: in the working copy, LF will be replaced by CRLF — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Windows autocrlf rewriting Unix shell/Dockerfile line endings.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Git, GitHub Actions & CI/CD): Windows autocrlf rewriting Unix shell/Dockerfile line endings.",
+    "fix": "# Add `.gitattributes` at repo root:\n* text=auto eol=lf"
+  },
+  {
+    "id": "git-push-declined-gh013-secret-scanning",
+    "cat": "Git, GitHub Actions & CI/CD",
+    "sig": "remote: error: GH013: Repository rule violations found (Push Protection — Secret detected)",
+    "title_en": "Fix: remote: error: GH013: Repository rule violations found (Push Protection — Secret detected) — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: remote: error: GH013: Repository rule violations found (Push Protection — Secret detected) — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Commit history contains an API token or realistic secret literal.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Git, GitHub Actions & CI/CD): Commit history contains an API token or realistic secret literal.",
+    "fix": "# Rotate compromised secret, rewrite commit via `git commit --amend` or git-filter-repo, use env vars"
+  },
+  {
+    "id": "git-large-files-detected-gh001-100mb",
+    "cat": "Git, GitHub Actions & CI/CD",
+    "sig": "remote: error: GH001: Large files detected. File exceeds GitHub's file size limit of 100.00 MB",
+    "title_en": "Fix: remote: error: GH001: Large files detected. File exceeds GitHub's file size limit of 100.00 MB — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: remote: error: GH001: Large files detected. File exceeds GitHub's file size limit of 100.00 MB — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Binary artifact (.zip/.mp4/.weights) committed directly into Git history instead of Git LFS / Releases.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Git, GitHub Actions & CI/CD): Binary artifact (.zip/.mp4/.weights) committed directly into Git history instead of Git LFS / Releases.",
+    "fix": "git lfs install && git lfs track \"*.bin\"\n# Or attach large binaries to GitHub Releases assets"
+  },
+  {
+    "id": "gha-resource-not-accessible-by-integration",
+    "cat": "Git, GitHub Actions & CI/CD",
+    "sig": "HttpError: Resource not accessible by integration (GitHub Actions 403)",
+    "title_en": "Fix: HttpError: Resource not accessible by integration (GitHub Actions 403) — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: HttpError: Resource not accessible by integration (GitHub Actions 403) — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Default `GITHUB_TOKEN` has read-only workflow permissions when creating comments/releases.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Git, GitHub Actions & CI/CD): Default `GITHUB_TOKEN` has read-only workflow permissions when creating comments/releases.",
+    "fix": "permissions:\n  contents: write\n  pull-requests: write"
+  },
+  {
+    "id": "gha-process-completed-exit-code-1",
+    "cat": "Git, GitHub Actions & CI/CD",
+    "sig": "Error: Process completed with exit code 1 (GitHub Actions)",
+    "title_en": "Fix: Error: Process completed with exit code 1 (GitHub Actions) — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: Error: Process completed with exit code 1 (GitHub Actions) — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Linter, unit test, or build command returned non-zero status in CI.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Git, GitHub Actions & CI/CD): Linter, unit test, or build command returned non-zero status in CI.",
+    "fix": "# Expand failing step log & reproduce locally with identical Node/Python matrix version"
+  },
+  {
+    "id": "gha-npm-ci-lockfile-out-of-sync",
+    "cat": "Git, GitHub Actions & CI/CD",
+    "sig": "npm error `npm ci` can only install packages when your package.json and package-lock.json are in sync",
+    "title_en": "Fix: npm error `npm ci` can only install packages when your package.json and package-lock.json are in sync — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: npm error `npm ci` can only install packages when your package.json and package-lock.json are in sync — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "package.json was edited manually without running `npm install` to update package-lock.json.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Git, GitHub Actions & CI/CD): package.json was edited manually without running `npm install` to update package-lock.json.",
+    "fix": "npm install\ngit add package.json package-lock.json && git commit -m \"chore: sync lockfile\""
+  },
+  {
+    "id": "gha-docker-buildx-cache-export-failed",
+    "cat": "Git, GitHub Actions & CI/CD",
+    "sig": "ERROR: failed to solve: cache export feature is currently not supported for docker driver",
+    "title_en": "Fix: ERROR: failed to solve: cache export feature is currently not supported for docker driver — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: ERROR: failed to solve: cache export feature is currently not supported for docker driver — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Using `cache-to: type=gha` without initializing `docker/setup-buildx-action`.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Git, GitHub Actions & CI/CD): Using `cache-to: type=gha` without initializing `docker/setup-buildx-action`.",
+    "fix": "- uses: docker/setup-buildx-action@v3"
+  },
+  {
+    "id": "gha-oidc-aws-credentials-not-configured",
+    "cat": "Git, GitHub Actions & CI/CD",
+    "sig": "Could not load credentials from any providers (GitHub Actions AWS OIDC)",
+    "title_en": "Fix: Could not load credentials from any providers (GitHub Actions AWS OIDC) — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: Could not load credentials from any providers (GitHub Actions AWS OIDC) — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Missing `id-token: write` permission in workflow YAML.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Git, GitHub Actions & CI/CD): Missing `id-token: write` permission in workflow YAML.",
+    "fix": "permissions:\n  id-token: write\n  contents: read"
+  },
+  {
+    "id": "gha-artifact-upload-v3-deprecated",
+    "cat": "Git, GitHub Actions & CI/CD",
+    "sig": "Error: This request has been automatically failed because it uses a deprecated version of `actions/upload-artifact: v3`",
+    "title_en": "Fix: Error: This request has been automatically failed because it uses a deprecated version of `actions/upload-artifact: v3` — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: Error: This request has been automatically failed because it uses a deprecated version of `actions/upload-artifact: v3` — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "GitHub retired Artifacts v3 API in favor of v4.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Git, GitHub Actions & CI/CD): GitHub retired Artifacts v3 API in favor of v4.",
+    "fix": "- uses: actions/upload-artifact@v4"
+  },
+  {
+    "id": "gha-rate-limit-secondary-api-403",
+    "cat": "Git, GitHub Actions & CI/CD",
+    "sig": "You have exceeded a secondary rate limit (GitHub REST/GraphQL 403)",
+    "title_en": "Fix: You have exceeded a secondary rate limit (GitHub REST/GraphQL 403) — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: You have exceeded a secondary rate limit (GitHub REST/GraphQL 403) — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Parallel matrix jobs fired burst mutations without concurrency throttling.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Git, GitHub Actions & CI/CD): Parallel matrix jobs fired burst mutations without concurrency throttling.",
+    "fix": "concurrency:\n  group: ${{ github.workflow }}-${{ github.ref }}\n  cancel-in-progress: true"
+  },
+  {
+    "id": "terraform-error-acquiring-state-lock",
+    "cat": "Git, GitHub Actions & CI/CD",
+    "sig": "Error: Error acquiring the state lock (ConditionalCheckFailedException)",
+    "title_en": "Fix: Error: Error acquiring the state lock (ConditionalCheckFailedException) — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: Error: Error acquiring the state lock (ConditionalCheckFailedException) — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Interrupted CI run left a stale lock entry in DynamoDB / S3 backend.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Git, GitHub Actions & CI/CD): Interrupted CI run left a stale lock entry in DynamoDB / S3 backend.",
+    "fix": "# Verify no active run is executing, then:\nterraform force-unlock <LOCK_ID>"
+  },
+  {
+    "id": "cloudflare-wrangler-code-10021-script-size",
+    "cat": "Git, GitHub Actions & CI/CD",
+    "sig": "Uncaught Error [code: 10021]: Worker exceeded size limit",
+    "title_en": "Fix: Uncaught Error [code: 10021]: Worker exceeded size limit — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: Uncaught Error [code: 10021]: Worker exceeded size limit — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Unminified dependencies or Node polyfills bloated Worker bundle beyond compressed cap.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Git, GitHub Actions & CI/CD): Unminified dependencies or Node polyfills bloated Worker bundle beyond compressed cap.",
+    "fix": "# Bundle with tree-shaking (`minify = true` in wrangler.toml) & inspect metafile"
+  },
+  {
+    "id": "vercel-function-invocation-timeout-504",
+    "cat": "Git, GitHub Actions & CI/CD",
+    "sig": "FUNCTION_INVOCATION_TIMEOUT (504)",
+    "title_en": "Fix: FUNCTION_INVOCATION_TIMEOUT (504) — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: FUNCTION_INVOCATION_TIMEOUT (504) — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Serverless route exceeded configured `maxDuration` limit.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Git, GitHub Actions & CI/CD): Serverless route exceeded configured `maxDuration` limit.",
+    "fix": "export const maxDuration = 60; // Or stream LLM responses via ReadableStream"
+  },
+  {
+    "id": "systemd-service-start-request-repeated-quickly",
+    "cat": "Git, GitHub Actions & CI/CD",
+    "sig": "systemd: Start request repeated too quickly / Failed with result 'exit-code'",
+    "title_en": "Fix: systemd: Start request repeated too quickly / Failed with result 'exit-code' — Root Cause & Production Solution",
+    "title_ar": "حل خطأ: systemd: Start request repeated too quickly / Failed with result 'exit-code' — التشخيص الدقيق وكود الإصلاح الفوري",
+    "cause_en": "Service crashed 5 times within `StartLimitIntervalSec`, hitting restart circuit breaker.",
+    "cause_ar": "السبب الهندسي المباشر في بيئة (Git, GitHub Actions & CI/CD): Service crashed 5 times within `StartLimitIntervalSec`, hitting restart circuit breaker.",
+    "fix": "journalctl -u myapp.service -n 80 --no-pager\nsudo systemctl reset-failed myapp.service && sudo systemctl restart myapp.service"
+  }
+]
