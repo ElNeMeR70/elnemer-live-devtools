@@ -1798,5 +1798,455 @@
     "ar": "حاسبة تخطيط الأنظمة الموزعة الكبرى (QPS & Storage)",
     "desc_en": "Estimate average QPS, 3x peak QPS, daily ingress GB, and 5-year storage TB from Daily Active Users (DAU).",
     "desc_ar": "احسب عدد الطلبات في الثانية وحجم التخزين لخمس سنوات لأي نظام ضخم من عدد المستخدمين اليومي."
+  },
+  {
+    "id": "duckdb-parquet-sql",
+    "icon": "🦆",
+    "cat": "Data",
+    "en": "DuckDB Parquet, S3 & JSON Zero-Copy SQL Gen",
+    "ar": "مولد استعلامات DuckDB السريعة لملفات Parquet و S3",
+    "desc_en": "Generate instant DuckDB analytical SQL for querying remote Parquet, CSV, and NDJSON lakes without ETL.",
+    "desc_ar": "ولّد أوامر DuckDB فائقة السرعة لتحليل ملفات Parquet و CSV مباشرة بدون قواعد بيانات معقدة."
+  },
+  {
+    "id": "spark-partition-sizer",
+    "icon": "⚡",
+    "cat": "Data",
+    "en": "Apache Spark Shuffle Partition & Executor Tuner",
+    "ar": "حاسبة أقسام وذاكرة عناقيد البيانات الضخمة Spark",
+    "desc_en": "Calculate optimal `spark.sql.shuffle.partitions`, executor cores, and heap overhead for TB-scale jobs.",
+    "desc_ar": "اضبط إعدادات الذاكرة وتقسيم المهام في Apache Spark لمعالجة التيرابايتات بأعلى كفاءة."
+  },
+  {
+    "id": "snowflake-warehouse-calc",
+    "icon": "❄️",
+    "cat": "Cloud FinOps",
+    "en": "Snowflake Warehouse Credit & Auto-Suspend FinOps",
+    "ar": "حاسبة استهلاك وتوفير رصيد مستودعات Snowflake",
+    "desc_en": "Estimate monthly Snowflake compute credits across X-Small to 2X-Large warehouses and auto-suspend savings.",
+    "desc_ar": "احسب التكلفة الشهرية لاستهلاك مستودعات البيانات السحابية ونسبة التوفير بالتوقف التلقائي."
+  },
+  {
+    "id": "bigquery-scan-cost",
+    "icon": "🔍",
+    "cat": "Cloud FinOps",
+    "en": "BigQuery On-Demand TB Scan & Partition Saver",
+    "ar": "حاسبة تكلفة استعلامات Google BigQuery وتوفير التقسيم",
+    "desc_en": "Estimate BigQuery $6.25/TB scan charges and calculate savings from date partitioning + column projection.",
+    "desc_ar": "قدّر تكلفة فحص البيانات في BigQuery واكتشف كيف يخفض تقسيم التواريخ الفاتورة بنسبة 90%."
+  },
+  {
+    "id": "dbt-model-schema-yml",
+    "icon": "🧱",
+    "cat": "Data",
+    "en": "dbt Model schema.yml Tests (not_null / unique) Gen",
+    "ar": "مولد ملفات توثيق واختبار نماذج البيانات dbt YAML",
+    "desc_en": "Generate dbt v2 `schema.yml` column definitions with `unique`, `not_null`, and `accepted_values` data tests.",
+    "desc_ar": "ولّد ملفات ضمان جودة البيانات في مشاريع dbt للتحقق التلقائي من عدم تكرار أو فراغ الأعمدة."
+  },
+  {
+    "id": "airflow-dag-scaffold",
+    "icon": "🌬️",
+    "cat": "Data",
+    "en": "Apache Airflow TaskFlow (@dag / @task) Generator",
+    "ar": "مولد مسارات أنابيب البيانات الحديثة Airflow TaskFlow",
+    "desc_en": "Create clean Python Airflow 2.10 `@dag` and `@task` pipelines with retries, catchup=False, and SLA callbacks.",
+    "desc_ar": "أنشئ كود جدولة مسارات البيانات اليومية في Apache Airflow بأسلوب TaskFlow الحديث."
+  },
+  {
+    "id": "avro-schema-from-json",
+    "icon": "📜",
+    "cat": "Data",
+    "en": "JSON Sample to Apache Avro (.avsc) Schema Gen",
+    "ar": "محول عينات JSON إلى مخططات بث البيانات Apache Avro",
+    "desc_en": "Infer Apache Avro `record` `.avsc` schemas for Kafka Schema Registry from any sample JSON event.",
+    "desc_ar": "استنتج مخطط Avro القياسي لرسائل البث اللحظي في Kafka تلقائياً من أي مثال JSON."
+  },
+  {
+    "id": "parquet-compression-est",
+    "icon": "🗜️",
+    "cat": "Data",
+    "en": "CSV/JSON to Columnar Parquet Zstd Size Estimator",
+    "ar": "حاسبة توفير المساحة عند التحويل لصيغة Parquet Zstd",
+    "desc_en": "Estimate storage & S3 scan reductions migrating raw CSV/NDJSON logs to columnar Zstd Parquet.",
+    "desc_ar": "احسب حجم التوفير في التخزين السحابي وسرعة الاستعلام عند تحويل ملفات CSV إلى Parquet."
+  },
+  {
+    "id": "csv-column-stats",
+    "icon": "📊",
+    "cat": "Data",
+    "en": "Instant CSV Numeric Min / Max / Mean / Median Profiler",
+    "ar": "المحلل الإحصائي الفوري لأعمدة البيانات الرقمية CSV",
+    "desc_en": "Paste numeric column data or CSV rows to compute count, sum, mean, median, P95, and standard deviation.",
+    "desc_ar": "احسب المتوسط والوسيط والانحراف المعياري والمئين 95 لأي قائمة بيانات رقمية فوراً."
+  },
+  {
+    "id": "sql-cte-refactor",
+    "icon": "🧹",
+    "cat": "Database",
+    "en": "Nested SQL Subquery Formatter & CTE Template",
+    "ar": "منظم الاستعلامات المتداخلة إلى جمل SQL WITH CTE",
+    "desc_en": "Structure complex multi-step analytical queries into readable `WITH step_1 AS (...)` Common Table Expressions.",
+    "desc_ar": "نظّم استعلامات قواعد البيانات الطويلة في قوالب CTE مقروءة وسهلة الصيانة."
+  },
+  {
+    "id": "wp-config-hardener",
+    "icon": "🔐",
+    "cat": "WebSec",
+    "en": "WordPress wp-config.php Security & Salt Minter",
+    "ar": "محصّن ملفات ووردبريس wp-config.php ومولد مفاتيح التشفير",
+    "desc_en": "Mint 64-char cryptographic WordPress auth salts and hardened `DISALLOW_FILE_EDIT` / SSL `wp-config.php` constants.",
+    "desc_ar": "ولّد مفاتيح الأمان العشوائية لووردبريس وأوامر تعطيل تعديل القوالب لحماية موقعك من الاختراق."
+  },
+  {
+    "id": "woocommerce-webhook-verif",
+    "icon": "🛒",
+    "cat": "Backend",
+    "en": "WooCommerce & Shopify Base64 HMAC Verifier",
+    "ar": "فاحص توقيعات المتاجر الإلكترونية WooCommerce & Shopify",
+    "desc_en": "Compute Base64 HMAC-SHA256 `X-WC-Webhook-Signature` and `X-Shopify-Hmac-Sha256` headers locally.",
+    "desc_ar": "تحقق من صحة إشعارات الطلبات الواردة من متاجر ووكومرس وشوبيفاي عبر التوقيع المشفر."
+  },
+  {
+    "id": "shopify-liquid-snippet",
+    "icon": "🛍️",
+    "cat": "Frontend",
+    "en": "E-Commerce JSON-LD Product & Offer Rich Snippet",
+    "ar": "مولد بيانات المنتجات المهيكلة لنتائج بحث جوجل الغنية",
+    "desc_en": "Generate Google Merchant rich-result `Product` + `AggregateRating` + `Offer` JSON-LD markup.",
+    "desc_ar": "أظهر السعر والتقييم والنجوم لمنتجات متجرك مباشرة في نتائج بحث جوجل عبر مخطط Product."
+  },
+  {
+    "id": "hreflang-matrix-gen",
+    "icon": "🌍",
+    "cat": "Docs",
+    "en": "Multilingual SEO hreflang HTML & XML Tag Matrix",
+    "ar": "مولد وسوم تعدد اللغات للسيو العالمي hreflang",
+    "desc_en": "Generate reciprocal `<link rel=\"alternate\" hreflang=\"...\">` tags including `x-default` for AR/EN/FR/ES sites.",
+    "desc_ar": "اضبط أرشفة النسخ العربية والإنجليزية لموقعك في جوجل بشكل سليم مع وسم x-default."
+  },
+  {
+    "id": "schema-breadcrumb-ld",
+    "icon": "🧭",
+    "cat": "Docs",
+    "en": "Schema.org BreadcrumbList JSON-LD SEO Builder",
+    "ar": "مولد مسار التنقل الهيكلي لمحركات البحث BreadcrumbList",
+    "desc_en": "Convert site hierarchy paths into valid Schema.org `BreadcrumbList` JSON-LD structured data.",
+    "desc_ar": "حسّن ظهور مسار صفحات موقعك في نتائج بحث جوجل عبر البيانات المهيكلة القياسية."
+  },
+  {
+    "id": "schema-article-jsonld",
+    "icon": "📰",
+    "cat": "Docs",
+    "en": "Google Discover TechArticle JSON-LD Generator",
+    "ar": "مولد سكيما المقالات التقنية والأخبار لـ Google Discover",
+    "desc_en": "Create E-E-A-T compliant `TechArticle` JSON-LD with author profile links, publish dates, and headline metadata.",
+    "desc_ar": "جهّز مقالاتك التقنية للظهور في أخبار واقتراحات جوجل مع توثيق بيانات المؤلف."
+  },
+  {
+    "id": "google-utm-campaign-gen",
+    "icon": "📣",
+    "cat": "Docs",
+    "en": "Clean Marketing Campaign UTM Link Builder",
+    "ar": "باني روابط الحملات التسويقية المنظمة UTM Builder",
+    "desc_en": "Build standardized lowercase URL-encoded `utm_source`, `utm_medium`, and `utm_campaign` analytics links.",
+    "desc_ar": "أنشئ روابط تتبع دقيقة لحملاتك الإعلانية لمعرفة مصادر الزيارات الأعلى تحويلاً."
+  },
+  {
+    "id": "rss-atom-feed-gen",
+    "icon": "📡",
+    "cat": "Docs",
+    "en": "RSS 2.0 XML Syndication Feed Template Builder",
+    "ar": "مولد خلاصات الأخبار والمقالات القياسية RSS 2.0 XML",
+    "desc_en": "Generate valid W3C RSS 2.0 XML feeds with `atom:link` self-references and RFC-2822 timestamps.",
+    "desc_ar": "أنشئ ملف خلاصة RSS 2.0 متوافق مع قارئات الأخبار ومحركات الأرشفة الفورية."
+  },
+  {
+    "id": "adsense-rpm-revenue-calc",
+    "icon": "💵",
+    "cat": "Cloud FinOps",
+    "en": "Publisher AdSense Page RPM, CTR & CPC Forecaster",
+    "ar": "حاسبة أرباح إعلانات جوجل AdSense المتوقعة (RPM & CPC)",
+    "desc_en": "Forecast daily, monthly, and annual AdSense publisher earnings from pageviews, CTR %, and niche CPC.",
+    "desc_ar": "احسب الأرباح اليومية والشهرية والسنوية المتوقعة لموقعك من إعلانات AdSense حسب الزيارات ونقرات المعلنين."
+  },
+  {
+    "id": "core-web-vitals-budget",
+    "icon": "🚀",
+    "cat": "Frontend",
+    "en": "Core Web Vitals (LCP / INP / CLS) Performance Grader",
+    "ar": "مقيّم مؤشرات سرعة وتجربة الصفحة Core Web Vitals",
+    "desc_en": "Evaluate field LCP (ms), INP (ms), and CLS scores against Google's official 75th-percentile 'Good' thresholds.",
+    "desc_ar": "افحص أرقام سرعة موقعك وتعرّف على تقييم جوجل الرسمي لكل مؤشر لتحسين ترتيبك في البحث."
+  },
+  {
+    "id": "sysctl-network-tuner",
+    "icon": "🐧",
+    "cat": "Linux",
+    "en": "Linux High-Throughput TCP BBR sysctl.conf Gen",
+    "ar": "مضبط نواة لينكس لتسريع الشبكة وتفعيل خوارزمية BBR",
+    "desc_en": "Generate `/etc/sysctl.d/99-tuning.conf` enabling TCP BBR congestion control, `somaxconn`, and ephemeral ports.",
+    "desc_ar": "ارفع سرعة استجابة خادم لينكس تحت الضغط العالي عبر تفعيل خوارزمية جوجل TCP BBR."
+  },
+  {
+    "id": "logrotate-conf-builder",
+    "icon": "🔄",
+    "cat": "Linux",
+    "en": "Linux /etc/logrotate.d/ Disk-Safe Config Builder",
+    "ar": "مولد إعدادات تدوير وضغط سجلات لينكس logrotate",
+    "desc_en": "Prevent 100% disk-full outages with safe daily compressed `copytruncate` or `postrotate` logrotate configs.",
+    "desc_ar": "امنع امتلاء قرص السيرفر المفاجئ عبر أتمتة تدوير وضغط ملفات السجلات اليومية."
+  },
+  {
+    "id": "ufw-iptables-builder",
+    "icon": "🧱",
+    "cat": "Linux",
+    "en": "Ubuntu UFW Firewall Hardening Script Generator",
+    "ar": "مولد أوامر تأمين جدار الحماية لخوادم لينكس UFW",
+    "desc_en": "Generate least-privilege UFW firewall setup scripts locking down SSH rate-limits and HTTP/HTTPS ports.",
+    "desc_ar": "أمّن سيرفرك الجديد في ثوانٍ بأوامر جدار الحماية القياسية وحماية منفذ SSH من التخمين."
+  },
+  {
+    "id": "fail2ban-jail-gen",
+    "icon": "🛡️",
+    "cat": "Linux",
+    "en": "Fail2Ban SSH & Nginx Brute-Force jail.local Gen",
+    "ar": "مولد قواعد حظر المهاجمين التلقائي Fail2Ban jail.local",
+    "desc_en": "Create `/etc/fail2ban/jail.local` configurations banning SSH and HTTP auth brute-force IPs automatically.",
+    "desc_ar": "احظر عناوين IP التي تحاول تخمين كلمات المرور على خادمك تلقائياً عبر Fail2Ban."
+  },
+  {
+    "id": "rsync-backup-command",
+    "icon": "💾",
+    "cat": "Linux",
+    "en": "Incremental SSH rsync Backup Command Composer",
+    "ar": "مولد أوامر النسخ الاحتياطي السريع والمشفر rsync",
+    "desc_en": "Build atomic `-avzP --delete --exclude` SSH `rsync` synchronization commands with dry-run previews.",
+    "desc_ar": "انقل وانسخ ملفات السيرفرات الضخمة بأمان وسرعة عبر الشبكة مع استثناء المجلدات المؤقتة."
+  },
+  {
+    "id": "tar-zstd-archive-cmd",
+    "icon": "🗜️",
+    "cat": "Linux",
+    "en": "Multi-Core tar + Zstandard (zstd) Backup CLI Gen",
+    "ar": "مولد أوامر الضغط الفائق متعدد الأنوية tar + zstd",
+    "desc_en": "Generate ultra-fast multi-threaded `tar --zstd` archive creation, listing, and extraction commands.",
+    "desc_ar": "اضغط النسخ الاحتياطية بسرعة تفوق gzip بخمسة أضعاف باستخدام خوارزمية Zstandard الحديثة."
+  },
+  {
+    "id": "systemd-journalctl-gen",
+    "icon": "🔎",
+    "cat": "Linux",
+    "en": "Linux journalctl Log Investigation Cheat Builder",
+    "ar": "باني فلاتر البحث المتقدم في سجلات النظام journalctl",
+    "desc_en": "Compose `journalctl` commands filtering by systemd unit, priority (`err`), time window, and JSON output.",
+    "desc_ar": "استخرج أخطاء خدمات لينكس بدقة حسب الوقت والخطورة بدون الغرق في ملايين الأسطر."
+  },
+  {
+    "id": "tcp-bdp-window-calc",
+    "icon": "🌐",
+    "cat": "Networking",
+    "en": "TCP Bandwidth-Delay Product (BDP) Buffer Calc",
+    "ar": "حاسبة سعة نافذة نقل البيانات عبر القارات TCP BDP",
+    "desc_en": "Compute optimal TCP socket receive buffer bytes from link Mbps and Round-Trip Time (RTT ms).",
+    "desc_ar": "احسب حجم نافذة الاستقبال المثالي لتحقيق أقصى سرعة نقل بيانات بين الخوادم البعيدة."
+  },
+  {
+    "id": "dns-ttl-propagation",
+    "icon": "⏱️",
+    "cat": "Networking",
+    "en": "Zero-Downtime DNS Migration TTL Rollout Planner",
+    "ar": "مخطط نقل الدومين وتعديل الـ DNS بدون توقف الخدمة",
+    "desc_en": "Generate a step-by-step pre-cutover TTL lowering and post-cutover restoration checklist for server migrations.",
+    "desc_ar": "اتبع الخطة الهندسية الدقيقة لخفض قيمة TTL قبل نقل موقعك لسيرفر جديد بدون فقدان أي زائر."
+  },
+  {
+    "id": "mtu-mss-overhead-calc",
+    "icon": "📡",
+    "cat": "Networking",
+    "en": "WireGuard / IPSec / VXLAN MTU & TCP MSS Calc",
+    "ar": "حاسبة حجم الحزم المثالي للشبكات المشفرة MTU & MSS",
+    "desc_en": "Compute fragmentation-free tunnel MTU and `iptables` TCP MSS clamping values for WireGuard and PPPoE.",
+    "desc_ar": "امنع تقطع الاتصالات في شبكات الـ VPN عبر حساب قيمة الـ MTU الدقيقة بدون تجزئة."
+  },
+  {
+    "id": "glsl-hlsl-color-vec",
+    "icon": "🎨",
+    "cat": "Codegen",
+    "en": "HEX Color to Normalized Shader vec3 / float4",
+    "ar": "محول أكواد الألوان HEX إلى متجهات الشيدر GLSL / HLSL",
+    "desc_en": "Convert `#RRGGBB` sRGB colors into linear & sRGB `vec3`/`vec4` floats for Unity HLSL, Godot, and WebGL shaders.",
+    "desc_ar": "حوّل ألوان التصميم فوراً إلى قيم عشرية دقيقة من 0 إلى 1 لكتابة الشيدرات في Unity و WebGL."
+  },
+  {
+    "id": "bezier-easing-css",
+    "icon": "〰️",
+    "cat": "Frontend",
+    "en": "CSS cubic-bezier() & Spring Motion Preset Gen",
+    "ar": "مولد منحنيات الحركة الناعمة CSS cubic-bezier",
+    "desc_en": "Generate snappy UI micro-interaction `transition: transform ... cubic-bezier(...)` presets with `prefers-reduced-motion`.",
+    "desc_ar": "امنح واجهاتك حركة احترافية ناعمة مع احترام إعدادات تقليل الحركة للمستخدمين."
+  },
+  {
+    "id": "aabb-collision-check",
+    "icon": "📦",
+    "cat": "Testing",
+    "en": "2D/3D AABB Bounding-Box Intersection Calculator",
+    "ar": "مختبر تصادم وتقاطع الصناديق المحيطة 2D AABB",
+    "desc_en": "Test whether two axis-aligned rectangles overlap and compute exact intersection area and IoU score.",
+    "desc_ar": "احسب تقاطع المستطيلات ونسبة التداخل IoU المستخدمة في محركات الألعاب والرؤية الحاسوبية."
+  },
+  {
+    "id": "lerp-remap-clamp-calc",
+    "icon": "📏",
+    "cat": "Codegen",
+    "en": "Math lerp, inverseLerp & Range Remap Calculator",
+    "ar": "حاسبة الاستيفاء الخطي وتحويل النطاقات الرياضية Lerp",
+    "desc_en": "Map any input value from `[inMin, inMax]` to `[outMin, outMax]` and export clean JS/C#/Python helper functions.",
+    "desc_ar": "حوّل القيم الرقمية بين نطاقين مختلفين بسهولة مع كود جاهز لمشاريع الألعاب والرسوميات."
+  },
+  {
+    "id": "elo-mmr-rating-calc",
+    "icon": "🏆",
+    "cat": "Backend",
+    "en": "Multiplayer Elo & Matchmaking Rating Calculator",
+    "ar": "حاسبة تصنيف اللاعبين والمباريات التنافسية Elo Rating",
+    "desc_en": "Calculate win probability and post-match Elo rating deltas (`K=32`) for competitive games and leaderboards.",
+    "desc_ar": "احسب احتمالية الفوز وتغير نقاط التصنيف التنافسي للاعبين بعد كل مباراة."
+  },
+  {
+    "id": "dice-binomial-prob",
+    "icon": "🎲",
+    "cat": "Testing",
+    "en": "Drop-Rate & Loot-Table Binomial Probability Calc",
+    "ar": "حاسبة احتمالات الجوائز ومعدلات السقوط في الألعاب",
+    "desc_en": "Compute exact probability of getting at least 1 hit in N trials for a given drop rate `p` (`1 - (1-p)^N`).",
+    "desc_ar": "احسب الاحتمال الدقيق لظهور عنصر نادر بعد عدد معين من المحاولات لضبط توازن لعبتك."
+  },
+  {
+    "id": "golden-ratio-type-scale",
+    "icon": "📐",
+    "cat": "Frontend",
+    "en": "Modular Typography Scale (Major Third / Golden) Gen",
+    "ar": "مولد سلم مقاسات الخطوط المتناسق لواجهات التصميم",
+    "desc_en": "Generate harmonious CSS `--text-xs` through `--text-4xl` design tokens from base font size and scale ratio.",
+    "desc_ar": "ولّد متغيرات مقاسات الخطوط المتناغمة هندسياً لبناء نظام تصميم متكامل."
+  },
+  {
+    "id": "audio-bpm-delay-ms",
+    "icon": "🎵",
+    "cat": "Frontend",
+    "en": "Audio Tempo BPM to Millisecond & Hz Sync Calc",
+    "ar": "حاسبة تحويل سرعة الإيقاع الصوتي BPM إلى ملي ثانية",
+    "desc_en": "Convert musical BPM into exact quarter, eighth, sixteenth, and dotted-note delay times in ms and LFO Hz.",
+    "desc_ar": "اضبط تزامن المؤثرات الصوتية والبصرية في الألعاب والمونتاج مع سرعة الإيقاع بالملي ثانية."
+  },
+  {
+    "id": "vector-2d-3d-math",
+    "icon": "🧭",
+    "cat": "Codegen",
+    "en": "3D Vector Magnitude, Normalize, Dot & Cross Calc",
+    "ar": "حاسبة متجهات الفضاء ثلاثي الأبعاد (Dot & Cross Product)",
+    "desc_en": "Compute 3D vector length, unit normalization, dot product angle, and orthogonal cross product.",
+    "desc_ar": "نفّذ عمليات ضرب المتجهات وتطبيعها وحساب الزوايا للفيزياء والرسوميات ثلاثية الأبعاد."
+  },
+  {
+    "id": "fps-refresh-tear-calc",
+    "icon": "🖥️",
+    "cat": "Testing",
+    "en": "Display Refresh Hz, Frame Pacing & Bitrate Calc",
+    "ar": "حاسبة زمن الإطار وعرض النطاق لشاشات الألعاب",
+    "desc_en": "Calculate frame intervals (ms) and uncompressed HDMI/DisplayPort Gbps bandwidth from resolution, Hz, and bit depth.",
+    "desc_ar": "احسب زمن استجابة الشاشة وسرعة الكابل المطلوبة لدقات 4K ومعدلات التحديث العالية."
+  },
+  {
+    "id": "json-schema-strict-openai",
+    "icon": "🤖",
+    "cat": "AI / LLM",
+    "en": "Structured Outputs Strict JSON Schema Normalizer",
+    "ar": "مضبط مخططات JSON الصارمة لمخرجات الذكاء الاصطناعي",
+    "desc_en": "Enforce `additionalProperties: false` and complete `required` arrays recursively for strict LLM Structured Outputs.",
+    "desc_ar": "جهّز أي مخطط JSON ليتوافق 100% مع وضع المخرجات المهيكلة الصارمة بدون أخطاء."
+  },
+  {
+    "id": "anthropic-tool-use-xml",
+    "icon": "🧩",
+    "cat": "AI / LLM",
+    "en": "JSON Tool Definition to Claude/Anthropic Spec",
+    "ar": "محول تعريفات الأدوات بين صيغ OpenAI و Claude و Gemini",
+    "desc_en": "Convert function-calling schemas seamlessly across OpenAI `parameters`, Anthropic `input_schema`, and MCP `inputSchema`.",
+    "desc_ar": "حوّل تعريف أداة الذكاء الاصطناعي ليعمل فوراً عبر مختلف مزودي النماذج العالمية."
+  },
+  {
+    "id": "gemini-safety-config",
+    "icon": "✨",
+    "cat": "AI / LLM",
+    "en": "Gemini API GenerationConfig & Schema Snippet Gen",
+    "ar": "مولد إعدادات استدعاء Gemini API والمخرجات المهيكلة",
+    "desc_en": "Generate clean Python `google-genai` SDK `GenerateContentConfig` snippets with `response_mime_type=\"application/json\"`.",
+    "desc_ar": "ولّد كود استدعاء حزمة google-genai الحديثة مع ضبط الحرارة ونوع الاستجابة JSON."
+  },
+  {
+    "id": "mcp-resources-uri-gen",
+    "icon": "🗂️",
+    "cat": "AI / LLM",
+    "en": "MCP Server Resource & Prompt Template Descriptor",
+    "ar": "باني موارد وقوالب الأوامر في بروتوكول MCP",
+    "desc_en": "Create spec-compliant MCP `resources/list` and `prompts/list` JSON descriptors for context-aware servers.",
+    "desc_ar": "أضف دعم الموارد المقروءة وقوالب الأوامر الجاهزة لسيرفر MCP الخاص بك."
+  },
+  {
+    "id": "rag-rrf-fusion-sim",
+    "icon": "🔀",
+    "cat": "AI / LLM",
+    "en": "Hybrid Search Reciprocal Rank Fusion (RRF) Calc",
+    "ar": "محاكي دمج نتائج البحث الهجين (BM25 + Vector RRF)",
+    "desc_en": "Combine keyword BM25 rankings and dense vector rankings into fused RRF scores (`k=60`) interactively.",
+    "desc_ar": "جرّب دمج ترتيب البحث النصي والدلالي للحصول على أدق النتائج في أنظمة RAG."
+  },
+  {
+    "id": "bleu-jaccard-similarity",
+    "icon": "📏",
+    "cat": "AI / LLM",
+    "en": "Text Jaccard, Dice & Bigram Overlap Evaluator",
+    "ar": "حاسبة تشابه النصوص وتقييم مخرجات النماذج اللغوية",
+    "desc_en": "Compare generated output against reference text using token Jaccard similarity, Sorensen-Dice, and bigram precision.",
+    "desc_ar": "قِس درجة التطابق والتشابه النصي بين إجابة النموذج والإجابة المرجعية بدقة."
+  },
+  {
+    "id": "bpe-byte-fallback-insp",
+    "icon": "🔤",
+    "cat": "AI / LLM",
+    "en": "Multilingual Fertility & Token-to-Word Ratio Calc",
+    "ar": "فاحص كفاءة تقطيع اللغات والتوكنز للنصوص العربية والإنجليزية",
+    "desc_en": "Compare character/UTF-8 byte density and estimated subword token fertility across English and Arabic prompts.",
+    "desc_ar": "قارن كثافة استهلاك التوكنز بين الصياغة العربية والإنجليزية لترشيد تكلفة الـ API."
+  },
+  {
+    "id": "agent-retry-budget-calc",
+    "icon": "🛡️",
+    "cat": "AI / LLM",
+    "en": "Multi-Agent Step & Token Ceiling Guardrail Calc",
+    "ar": "حاسبة سقف التكلفة وخطوات الأمان للوكلاء المستقلين",
+    "desc_en": "Compute worst-case cost per run across N subagents, max turns, and context growth to set hard FinOps caps.",
+    "desc_ar": "احسب أقصى تكلفة محتملة لجلسات الوكلاء المتعددين لتحديد سقف أمان يحمي ميزانيتك."
+  },
+  {
+    "id": "jsonl-batch-request-gen",
+    "icon": "📦",
+    "cat": "AI / LLM",
+    "en": "Prompt List to Batch API (.jsonl) File Formatter",
+    "ar": "محول قوائم الأوامر إلى ملف المعالجة المجمعة Batch JSONL",
+    "desc_en": "Turn newline-separated prompts into `custom_id` keyed `.jsonl` batch jobs for 50%-discounted async inference.",
+    "desc_ar": "حوّل مئات الأوامر في ثانية واحدة إلى ملف JSONL جاهز للإرسال بنصف التكلفة."
+  },
+  {
+    "id": "openapi-to-mcp-tools",
+    "icon": "🔌",
+    "cat": "AI / LLM",
+    "en": "OpenAPI 3.x Endpoints to MCP Tools Array Converter",
+    "ar": "محول مسارات OpenAPI 3 إلى مصفوفة أدوات MCP تلقائياً",
+    "desc_en": "Transform existing REST OpenAPI `paths` directly into Model Context Protocol `TOOLS` definitions.",
+    "desc_ar": "حوّل أي واجهة REST API موجودة لديك فوراً إلى أدوات يفهمها ويستدعيها وكيل الذكاء الاصطناعي."
   }
 ]

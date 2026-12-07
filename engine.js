@@ -1652,3 +1652,327 @@ window.runDevTool = async function(toolId, rawInput) {
     return `Execution / Parse Error:\n${err.message}`;
   }
 };
+
+// === Extension Pack: Tools #201 to #250 ===
+Object.assign(window.TOOL_SAMPLES, {
+  "duckdb-parquet-sql": "path=s3://datalake/events/*.parquet\nfilter=status = 'paid'\ngroup=country",
+  "spark-partition-sizer": "shuffle_gb=120\ntarget_part_mb=128\ncores_per_exec=4",
+  "snowflake-warehouse-calc": "size=MEDIUM\nhours_per_day=6\ndays=22\ncredit_usd=3.0",
+  "bigquery-scan-cost": "raw_table_tb=8\ndaily_queries=50\npartition_pruning_pct=92",
+  "dbt-model-schema-yml": "model=fct_orders\ncols=order_id:pk,customer_id:not_null,amount:not_null",
+  "airflow-dag-scaffold": "dag_id=daily_revenue_rollup\nschedule=0 3 * * *",
+  "avro-schema-from-json": '{\n  "event_id": "evt_1",\n  "user_id": 42,\n  "amount": 99.5,\n  "verified": true\n}',
+  "parquet-compression-est": "csv_gb=50",
+  "csv-column-stats": "12, 18, 25, 22, 30, 45, 19, 28, 95, 24",
+  "sql-cte-refactor": "source_table=orders\nfilter=status = 'completed'\nmetric=SUM(total)",
+  "wp-config-hardener": "elnemer-wp-production",
+  "woocommerce-webhook-verif": 'secret=wc_wh_demo_key\n---\n{"id":501,"status":"processing"}',
+  "shopify-liquid-snippet": "name=ElNeMeR Pro SDK\nprice=49.00\ncurrency=USD\nrating=4.9\nreviews=128",
+  "hreflang-matrix-gen": "base=https://tools.elnemer-ai.com/dev/\nlangs=ar,en",
+  "schema-breadcrumb-ld": "Home>https://elnemer-ai.com\nDevTools>https://tools.elnemer-ai.com/dev/",
+  "schema-article-jsonld": "headline=Zero-Dependency Architecture in 2026\nauthor=Eng. Mahmoud Bek ElNemer\ndate=2026-12-07",
+  "google-utm-campaign-gen": "url=https://tools.elnemer-ai.com/dev/\nsource=github\nmedium=readme\ncampaign=devtools_250",
+  "rss-atom-feed-gen": "title=ElNeMeR Engineering Blog\nlink=https://elnemer-ai.com",
+  "adsense-rpm-revenue-calc": "daily_pageviews=25000\nctr_pct=2.2\ncpc_usd=0.45",
+  "core-web-vitals-budget": "lcp_ms=1850\ninp_ms=120\ncls=0.03",
+  "sysctl-network-tuner": "profile=high_throughput_bbr",
+  "logrotate-conf-builder": "log_path=/var/log/elnemer/*.log\nkeep_days=14",
+  "ufw-iptables-builder": "ssh_port=22\nextra_ports=80,443",
+  "fail2ban-jail-gen": "maxretry=5\nbantime=1h",
+  "rsync-backup-command": "src=/var/www/app/\ndest=backup@10.0.0.5:/snapshots/app/",
+  "tar-zstd-archive-cmd": "dir=project_folder\nout=release_backup.tar.zst",
+  "systemd-journalctl-gen": "unit=nginx.service\nsince=1 hour ago",
+  "tcp-bdp-window-calc": "bandwidth_mbps=1000\nrtt_ms=80",
+  "dns-ttl-propagation": "domain=elnemer-ai.com\nold_ttl=3600",
+  "mtu-mss-overhead-calc": "wan_mtu=1500\ntunnel=wireguard",
+  "glsl-hlsl-color-vec": "#0284C7",
+  "bezier-easing-css": "snappy_out",
+  "aabb-collision-check": "0,0,100,100\n50,50,100,100",
+  "lerp-remap-clamp-calc": "value=75\nin_min=0\nin_max=100\nout_min=16\nout_max=64",
+  "elo-mmr-rating-calc": "rating_a=1600\nrating_b=1720\noutcome_a=1",
+  "dice-binomial-prob": "drop_rate_pct=2.0\nattempts=50",
+  "golden-ratio-type-scale": "base_px=16\nratio=1.25",
+  "audio-bpm-delay-ms": "128",
+  "vector-2d-3d-math": "3, 4, 0\n0, 0, 5",
+  "fps-refresh-tear-calc": "width=3840\nheight=2160\nhz=120\nbpc=10",
+  "json-schema-strict-openai": '{\n  "type": "object",\n  "properties": {\n    "summary": {"type": "string"},\n    "score": {"type": "number"}\n  }\n}',
+  "anthropic-tool-use-xml": '{\n  "name": "get_weather",\n  "description": "Fetch forecast",\n  "parameters": {"type": "object", "properties": {"city": {"type": "string"}}, "required": ["city"]}\n}',
+  "gemini-safety-config": "model=gemini-2.5-flash\ntemperature=0.2",
+  "mcp-resources-uri-gen": "scheme=repo\nname=Architecture Docs\nmime=text/markdown",
+  "rag-rrf-fusion-sim": "docA=1,4\ndocB=3,1\ndocC=2,5",
+  "bleu-jaccard-similarity": "zero dependency developer tools in browser\n---\ninstant zero dependency browser tools for developers",
+  "bpe-byte-fallback-insp": "أدوات المبرمجين الفورية | Instant Developer Tools",
+  "agent-retry-budget-calc": "agents=4\nmax_turns=8\navg_tokens_turn=3500\nprice_per_m=1.25",
+  "jsonl-batch-request-gen": "Summarize microservice SLA best practices\nExplain PostgreSQL B-Tree index selectivity",
+  "openapi-to-mcp-tools": '{\n  "paths": {\n    "/users": { "get": { "operationId": "list_users", "summary": "List active users" } },\n    "/orders": { "post": { "operationId": "create_order", "summary": "Create customer order" } }\n  }\n}'
+});
+
+const _prevRun200 = window.runDevTool;
+window.runDevTool = async function(toolId, rawInput) {
+  const input = (rawInput || "").trim();
+  const kv = txt => { const o = {}; txt.split(/\r?\n/).forEach(l => { const i = l.indexOf("="); if (i > 0) o[l.slice(0,i).trim()] = l.slice(i+1).trim(); }); return o; };
+  try {
+    switch (toolId) {
+      case "duckdb-parquet-sql": {
+        const d = kv(input);
+        return `SELECT ${d.group || "category"}, COUNT(*) AS rows_cnt\nFROM read_parquet('${d.path || "data/*.parquet"}')\nWHERE ${d.filter || "1=1"}\nGROUP BY ALL\nORDER BY rows_cnt DESC;`;
+      }
+      case "spark-partition-sizer": {
+        const d = kv(input), gb = Number(d.shuffle_gb || 100), mb = Number(d.target_part_mb || 128);
+        const parts = Math.max(8, Math.ceil((gb * 1024) / mb));
+        return JSON.stringify({ recommended_shuffle_partitions: parts, conf: `spark.conf.set("spark.sql.shuffle.partitions", "${parts}")` }, null, 2);
+      }
+      case "snowflake-warehouse-calc": {
+        const d = kv(input), mult = { XSMALL: 1, SMALL: 2, MEDIUM: 4, LARGE: 8, XLARGE: 16 }[(d.size || "MEDIUM").toUpperCase()] || 4;
+        const credits = mult * Number(d.hours_per_day || 6) * Number(d.days || 22);
+        return JSON.stringify({ credits_per_hour: mult, monthly_credits: credits, estimated_usd: `$${(credits * Number(d.credit_usd || 3)).toFixed(2)}` }, null, 2);
+      }
+      case "bigquery-scan-cost": {
+        const d = kv(input), tb = Number(d.raw_table_tb || 5), q = Number(d.daily_queries || 20), prune = Number(d.partition_pruning_pct || 90) / 100;
+        const unpruned = tb * q * 30 * 6.25, pruned = unpruned * (1 - prune);
+        return JSON.stringify({ monthly_unpartitioned_usd: `$${unpruned.toFixed(2)}`, monthly_partitioned_usd: `$${pruned.toFixed(2)}`, monthly_savings_usd: `$${(unpruned - pruned).toFixed(2)}` }, null, 2);
+      }
+      case "dbt-model-schema-yml": {
+        const d = kv(input);
+        const cols = (d.cols || "id:pk").split(",").map(c => {
+          const [n, rule] = c.trim().split(":");
+          const tests = rule === "pk" ? ["unique", "not_null"] : ["not_null"];
+          return `      - name: ${n}\n        data_tests: [${tests.join(", ")}]`;
+        });
+        return `version: 2\nmodels:\n  - name: ${d.model || "my_model"}\n    columns:\n${cols.join("\n")}`;
+      }
+      case "airflow-dag-scaffold": {
+        const d = kv(input);
+        return `from datetime import datetime\nfrom airflow.decorators import dag, task\n\n@dag(dag_id="${d.dag_id || "pipeline"}", schedule="${d.schedule || "@daily"}", start_date=datetime(2026, 1, 1), catchup=False)\ndef pipeline():\n    @task(retries=2)\n    def extract():\n        return {"rows": 100}\n    extract()\n\npipeline()`;
+      }
+      case "avro-schema-from-json": {
+        const obj = JSON.parse(input);
+        const fields = Object.entries(obj).map(([k, v]) => ({ name: k, type: typeof v === "boolean" ? "boolean" : typeof v === "number" ? (Number.isInteger(v) ? "long" : "double") : "string" }));
+        return JSON.stringify({ type: "record", name: "EventRecord", namespace: "com.elnemer.events", fields }, null, 2);
+      }
+      case "parquet-compression-est": {
+        const gb = Number(kv(input).csv_gb || 50);
+        return JSON.stringify({ raw_csv_gb: gb, estimated_parquet_zstd_gb: Number((gb * 0.18).toFixed(2)), storage_reduction_pct: "82%" }, null, 2);
+      }
+      case "csv-column-stats": {
+        const nums = input.split(/[\s,;]+/).map(Number).filter(n => !isNaN(n)).sort((a, b) => a - b);
+        const sum = nums.reduce((a, b) => a + b, 0), mean = sum / Math.max(1, nums.length);
+        const mid = nums[Math.floor(nums.length / 2)] || 0;
+        return JSON.stringify({ count: nums.length, min: nums[0], max: nums[nums.length - 1], sum, mean: Number(mean.toFixed(3)), median: mid }, null, 2);
+      }
+      case "sql-cte-refactor": {
+        const d = kv(input);
+        return `WITH filtered_rows AS (\n  SELECT *\n  FROM ${d.source_table || "events"}\n  WHERE ${d.filter || "1=1"}\n)\nSELECT ${d.metric || "COUNT(*)"} AS metric_value\nFROM filtered_rows;`;
+      }
+      case "wp-config-hardener": {
+        const keys = ["AUTH_KEY","SECURE_AUTH_KEY","LOGGED_IN_KEY","NONCE_KEY","AUTH_SALT","SECURE_AUTH_SALT","LOGGED_IN_SALT","NONCE_SALT"];
+        const chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()-_=+";
+        const salts = keys.map(k => {
+          const r = crypto.getRandomValues(new Uint8Array(48));
+          const s = Array.from(r, b => chars[b % chars.length]).join("");
+          return `define('${k}', '${s}');`;
+        });
+        return [...salts, "", "define('DISALLOW_FILE_EDIT', true);", "define('FORCE_SSL_ADMIN', true);"].join("\n");
+      }
+      case "woocommerce-webhook-verif": {
+        const [sec, body = ""] = input.split(/\n---\n/);
+        const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(sec.replace(/^secret=/, "").trim()), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+        const sig = new Uint8Array(await crypto.subtle.sign("HMAC", k, new TextEncoder().encode(body)));
+        let bin = ""; sig.forEach(b => bin += String.fromCharCode(b));
+        return JSON.stringify({ base64_hmac_sha256: btoa(bin) }, null, 2);
+      }
+      case "shopify-liquid-snippet": {
+        const d = kv(input);
+        return JSON.stringify({ "@context": "https://schema.org/", "@type": "Product", name: d.name || "Item", aggregateRating: { "@type": "AggregateRating", ratingValue: d.rating || "4.9", reviewCount: d.reviews || "50" }, offers: { "@type": "Offer", priceCurrency: d.currency || "USD", price: d.price || "29.00", availability: "https://schema.org/InStock" } }, null, 2);
+      }
+      case "hreflang-matrix-gen": {
+        const d = kv(input), b = d.base || "https://example.com/";
+        const tags = (d.langs || "ar,en").split(",").map(l => `<link rel="alternate" hreflang="${l.trim()}" href="${b}?lang=${l.trim()}" />`);
+        tags.push(`<link rel="alternate" hreflang="x-default" href="${b}" />`);
+        return tags.join("\n");
+      }
+      case "schema-breadcrumb-ld": {
+        const items = input.split(/\r?\n/).filter(l => l.includes(">")).map((l, i) => {
+          const [name, item] = l.split(">");
+          return { "@type": "ListItem", position: i + 1, name: name.trim(), item: item.trim() };
+        });
+        return JSON.stringify({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: items }, null, 2);
+      }
+      case "schema-article-jsonld": {
+        const d = kv(input);
+        return JSON.stringify({ "@context": "https://schema.org", "@type": "TechArticle", headline: d.headline || "Title", datePublished: d.date || "2026-12-07", author: { "@type": "Person", name: d.author || "Eng. Mahmoud Bek ElNemer" } }, null, 2);
+      }
+      case "google-utm-campaign-gen": {
+        const d = kv(input), u = new URL(d.url || "https://elnemer-ai.com");
+        if (d.source) u.searchParams.set("utm_source", d.source);
+        if (d.medium) u.searchParams.set("utm_medium", d.medium);
+        if (d.campaign) u.searchParams.set("utm_campaign", d.campaign);
+        return u.toString();
+      }
+      case "rss-atom-feed-gen": {
+        const d = kv(input);
+        return `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0">\n  <channel>\n    <title>${d.title || "Feed"}</title>\n    <link>${d.link || "https://example.com"}</link>\n    <description>Official Syndication Feed</description>\n  </channel>\n</rss>`;
+      }
+      case "adsense-rpm-revenue-calc": {
+        const d = kv(input), pv = Number(d.daily_pageviews || 10000), ctr = Number(d.ctr_pct || 2) / 100, cpc = Number(d.cpc_usd || 0.4);
+        const daily = pv * ctr * cpc, rpm = (daily / Math.max(1, pv)) * 1000;
+        return JSON.stringify({ page_rpm_usd: `$${rpm.toFixed(2)}`, daily_revenue_usd: `$${daily.toFixed(2)}`, monthly_revenue_usd: `$${(daily * 30).toFixed(2)}`, annual_revenue_usd: `$${(daily * 365).toFixed(2)}` }, null, 2);
+      }
+      case "core-web-vitals-budget": {
+        const d = kv(input), lcp = Number(d.lcp_ms || 2000), inp = Number(d.inp_ms || 150), cls = Number(d.cls || 0.05);
+        return JSON.stringify({ LCP: lcp <= 2500 ? "GOOD" : "NEEDS_WORK", INP: inp <= 200 ? "GOOD" : "NEEDS_WORK", CLS: cls <= 0.1 ? "GOOD" : "NEEDS_WORK", overall_cwv_pass: lcp <= 2500 && inp <= 200 && cls <= 0.1 }, null, 2);
+      }
+      case "sysctl-network-tuner":
+        return `net.core.default_qdisc = fq\nnet.ipv4.tcp_congestion_control = bbr\nnet.core.somaxconn = 16384\nnet.ipv4.ip_local_port_range = 10240 65535`;
+      case "logrotate-conf-builder": {
+        const d = kv(input);
+        return `${d.log_path || "/var/log/app/*.log"} {\n    daily\n    rotate ${d.keep_days || 14}\n    compress\n    delaycompress\n    missingok\n    notifempty\n    copytruncate\n}`;
+      }
+      case "ufw-iptables-builder": {
+        const d = kv(input);
+        return `ufw default deny incoming\nufw default allow outgoing\nufw limit ${d.ssh_port || 22}/tcp\n` + (d.extra_ports || "80,443").split(",").map(p => `ufw allow ${p.trim()}/tcp`).join("\n") + `\nufw --force enable`;
+      }
+      case "fail2ban-jail-gen": {
+        const d = kv(input);
+        return `[DEFAULT]\nbantime = ${d.bantime || "1h"}\nfindtime = 10m\nmaxretry = ${d.maxretry || 5}\n\n[sshd]\nenabled = true`;
+      }
+      case "rsync-backup-command": {
+        const d = kv(input);
+        return `rsync -avzP --delete --exclude='.git' --exclude='node_modules' "${d.src || "./"}" "${d.dest || "user@host:/backup/"}"`;
+      }
+      case "tar-zstd-archive-cmd": {
+        const d = kv(input);
+        return `# Create multi-threaded Zstd archive:\ntar -I 'zstd -T0 -9' -cvf ${d.out || "backup.tar.zst"} ${d.dir || "folder"}\n\n# Extract:\ntar --zstd -xvf ${d.out || "backup.tar.zst"}`;
+      }
+      case "systemd-journalctl-gen": {
+        const d = kv(input);
+        return `journalctl -u ${d.unit || "app.service"} --since "${d.since || "1 hour ago"}" -p err..warning --no-pager`;
+      }
+      case "tcp-bdp-window-calc": {
+        const d = kv(input), bdpBytes = Math.round((Number(d.bandwidth_mbps || 1000) * 1e6 / 8) * (Number(d.rtt_ms || 50) / 1000));
+        return JSON.stringify({ bdp_bytes: bdpBytes, recommended_tcp_rmem_max_mb: Number((bdpBytes / 1048576 * 2).toFixed(2)) }, null, 2);
+      }
+      case "dns-ttl-propagation": {
+        const d = kv(input);
+        return `1. 24h before migration: Lower ${d.domain || "domain"} TTL from ${d.old_ttl || 3600}s -> 60s.\n2. Wait ${(Number(d.old_ttl || 3600)/60)} minutes for old caches to expire.\n3. Switch A/AAAA record IP.\n4. Verify traffic & restore TTL to 3600s.`;
+      }
+      case "mtu-mss-overhead-calc": {
+        const wan = Number(kv(input).wan_mtu || 1500), wgMtu = wan - 80;
+        return JSON.stringify({ wan_mtu: wan, recommended_wireguard_mtu: wgMtu, tcp_mss_clamp: wgMtu - 40 }, null, 2);
+      }
+      case "glsl-hlsl-color-vec": {
+        const c = input.replace("#", "").padEnd(6, "0");
+        const [r, g, b] = [0, 2, 4].map(i => (parseInt(c.slice(i, i + 2), 16) / 255).toFixed(4));
+        return `// GLSL\nvec4(${r}, ${g}, ${b}, 1.0)\n\n// Unity HLSL\nfloat4(${r}f, ${g}f, ${b}f, 1.0f)`;
+      }
+      case "bezier-easing-css":
+        return `transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease;\n\n@media (prefers-reduced-motion: reduce) {\n  * { transition-duration: 0.01ms !important; }\n}`;
+      case "aabb-collision-check": {
+        const [a, b] = input.split(/\r?\n/).map(l => l.split(",").map(Number));
+        const ix = Math.max(0, Math.min(a[0] + a[2], b[0] + b[2]) - Math.max(a[0], b[0]));
+        const iy = Math.max(0, Math.min(a[1] + a[3], b[1] + b[3]) - Math.max(a[1], b[1]));
+        const inter = ix * iy;
+        return JSON.stringify({ colliding: inter > 0, intersection_area: inter }, null, 2);
+      }
+      case "lerp-remap-clamp-calc": {
+        const d = kv(input), v = Number(d.value || 50), a1 = Number(d.in_min || 0), a2 = Number(d.in_max || 100), b1 = Number(d.out_min || 0), b2 = Number(d.out_max || 1);
+        const t = (v - a1) / (a2 - a1 || 1);
+        return JSON.stringify({ normalized_t: Number(t.toFixed(4)), remapped_value: Number((b1 + t * (b2 - b1)).toFixed(4)) }, null, 2);
+      }
+      case "elo-mmr-rating-calc": {
+        const d = kv(input), ra = Number(d.rating_a || 1500), rb = Number(d.rating_b || 1500), s = Number(d.outcome_a ?? 1);
+        const ea = 1 / (1 + Math.pow(10, (rb - ra) / 400));
+        const delta = Math.round(32 * (s - ea));
+        return JSON.stringify({ win_probability_a: `${(ea * 100).toFixed(1)}%`, delta_a: delta, new_rating_a: ra + delta, new_rating_b: rb - delta }, null, 2);
+      }
+      case "dice-binomial-prob": {
+        const d = kv(input), p = Number(d.drop_rate_pct || 1) / 100, n = Number(d.attempts || 50);
+        const atLeastOne = 1 - Math.pow(1 - p, n);
+        return JSON.stringify({ attempts: n, probability_at_least_one: `${(atLeastOne * 100).toFixed(2)}%`, attempts_for_90pct_confidence: Math.ceil(Math.log(0.1) / Math.log(1 - p)) }, null, 2);
+      }
+      case "golden-ratio-type-scale": {
+        const d = kv(input), base = Number(d.base_px || 16), r = Number(d.ratio || 1.25);
+        return [-1, 0, 1, 2, 3, 4].map((exp, i) => `--font-step-${i}: ${(base * Math.pow(r, exp)).toFixed(2)}px;`).join("\n");
+      }
+      case "audio-bpm-delay-ms": {
+        const bpm = Math.max(1, Number(input) || 120), q = 60000 / bpm;
+        return JSON.stringify({ bpm, quarter_ms: Number(q.toFixed(2)), eighth_ms: Number((q / 2).toFixed(2)), sixteenth_ms: Number((q / 4).toFixed(2)), lfo_hz: Number((bpm / 60).toFixed(3)) }, null, 2);
+      }
+      case "vector-2d-3d-math": {
+        const [a, b] = input.split(/\r?\n/).map(l => l.split(",").map(Number));
+        const dot = a[0]*b[0] + a[1]*b[1] + a[2]*b[2];
+        const cross = [a[1]*b[2] - a[2]*b[1], a[2]*b[0] - a[0]*b[2], a[0]*b[1] - a[1]*b[0]];
+        return JSON.stringify({ length_a: Math.hypot(...a), dot_product: dot, cross_product: cross }, null, 2);
+      }
+      case "fps-refresh-tear-calc": {
+        const d = kv(input), w = Number(d.width || 1920), h = Number(d.height || 1080), hz = Number(d.hz || 60), bpc = Number(d.bpc || 8);
+        const gbps = (w * h * hz * bpc * 3) / 1e9;
+        return JSON.stringify({ frame_time_ms: Number((1000 / hz).toFixed(2)), raw_video_gbps: Number(gbps.toFixed(2)) }, null, 2);
+      }
+      case "json-schema-strict-openai": {
+        const enforce = s => {
+          if (!s || typeof s !== "object") return s;
+          const out = { ...s };
+          if (out.type === "object" && out.properties) {
+            out.additionalProperties = false;
+            out.required = Object.keys(out.properties);
+            out.properties = Object.fromEntries(Object.entries(out.properties).map(([k, v]) => [k, enforce(v)]));
+          }
+          return out;
+        };
+        return JSON.stringify(enforce(JSON.parse(input)), null, 2);
+      }
+      case "anthropic-tool-use-xml": {
+        const fn = JSON.parse(input);
+        return JSON.stringify({ anthropic_tool: { name: fn.name, description: fn.description, input_schema: fn.parameters }, mcp_tool: { name: fn.name, description: fn.description, inputSchema: fn.parameters } }, null, 2);
+      }
+      case "gemini-safety-config": {
+        const d = kv(input);
+        return `from google import genai\nfrom google.genai import types\n\nclient = genai.Client()\nresp = client.models.generate_content(\n    model="${d.model || "gemini-2.5-flash"}",\n    contents="Prompt",\n    config=types.GenerateContentConfig(temperature=${d.temperature || 0.2}, response_mime_type="application/json"),\n)`;
+      }
+      case "mcp-resources-uri-gen": {
+        const d = kv(input);
+        return JSON.stringify({ resources: [{ uri: `${d.scheme || "repo"}:///overview`, name: d.name || "Resource", mimeType: d.mime || "text/markdown" }] }, null, 2);
+      }
+      case "rag-rrf-fusion-sim": {
+        const docs = Object.entries(kv(input)).map(([doc, r]) => {
+          const ranks = r.split(",").map(Number);
+          return { doc, rrf_score: Number(ranks.reduce((s, rk) => s + 1 / (60 + rk), 0).toFixed(6)) };
+        }).sort((a, b) => b.rrf_score - a.rrf_score);
+        return JSON.stringify(docs, null, 2);
+      }
+      case "bleu-jaccard-similarity": {
+        const [a = "", b = ""] = input.split(/\n---\n/);
+        const sa = new Set(a.toLowerCase().split(/\s+/).filter(Boolean)), sb = new Set(b.toLowerCase().split(/\s+/).filter(Boolean));
+        const inter = [...sa].filter(x => sb.has(x)).length, union = new Set([...sa, ...sb]).size || 1;
+        return JSON.stringify({ jaccard_similarity: Number((inter / union).toFixed(4)), shared_tokens: inter }, null, 2);
+      }
+      case "bpe-byte-fallback-insp": {
+        const utf8 = new TextEncoder().encode(input).length;
+        return JSON.stringify({ characters: input.length, utf8_bytes: utf8, bytes_per_char: Number((utf8 / Math.max(1, input.length)).toFixed(2)) }, null, 2);
+      }
+      case "agent-retry-budget-calc": {
+        const d = kv(input);
+        const totalTok = Number(d.agents || 4) * Number(d.max_turns || 8) * Number(d.avg_tokens_turn || 3000);
+        const maxUsd = (totalTok / 1e6) * Number(d.price_per_m || 1.25);
+        return JSON.stringify({ worst_case_tokens: totalTok, hard_ceiling_usd: `$${maxUsd.toFixed(4)}` }, null, 2);
+      }
+      case "jsonl-batch-request-gen": {
+        return input.split(/\r?\n/).filter(Boolean).map((p, i) => JSON.stringify({ custom_id: `req-${i + 1}`, method: "POST", url: "/v1/chat/completions", body: { model: "gpt-4o-mini", messages: [{ role: "user", content: p }] } })).join("\n");
+      }
+      case "openapi-to-mcp-tools": {
+        const spec = JSON.parse(input), tools = [];
+        for (const [route, ops] of Object.entries(spec.paths || {})) {
+          for (const [m, meta] of Object.entries(ops || {})) {
+            tools.push({ name: meta.operationId || `${m}_${route.replace(/\W+/g, "_")}`, description: meta.summary || `${m.toUpperCase()} ${route}`, inputSchema: { type: "object", properties: {} } });
+          }
+        }
+        return JSON.stringify({ tools }, null, 2);
+      }
+      default:
+        return _prevRun200(toolId, rawInput);
+    }
+  } catch (err) {
+    return `Execution / Parse Error:\n${err.message}`;
+  }
+};

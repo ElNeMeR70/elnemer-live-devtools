@@ -21,14 +21,14 @@ $isAr = ($lang === 'ar');
         <div class="brand-icon">🚀</div>
         <div>
           <h1><?= $isAr ? 'مختبر الـ API ومولد الأكواد بـ 7 لغات' : 'ElNeMeR Polyglot API Lab (7 Languages)' ?></h1>
-          <p><?= $isAr ? 'استوديو الـ 200 أداة للمبرمجين · تنفيذ وتوليد لحظي' : '200-Tool Developer Workbench · Instant SDK Snippets' ?></p>
+          <p><?= $isAr ? 'استوديو الـ 250 أداة للمبرمجين · تنفيذ وتوليد لحظي' : '250-Tool Developer Workbench · Instant SDK Snippets' ?></p>
         </div>
       </a>
       <div class="nav-btns">
         <a href="api-lab.php?lang=<?= $isAr ? 'en' : 'ar' ?>" class="btn">🌐 <?= $isAr ? 'English' : 'العربية' ?></a>
         <a href="mcp-builder.php?lang=<?= $lang ?>" class="btn">🔌 MCP Studio</a>
         <a href="readme-studio.php?lang=<?= $lang ?>" class="btn">🌟 GitHub Studio</a>
-        <a href="index.php?lang=<?= $lang ?>" class="btn btn-primary">⚡ <?= $isAr ? 'الـ 200 أداة' : 'All 200 Tools' ?></a>
+        <a href="index.php?lang=<?= $lang ?>" class="btn btn-primary">⚡ <?= $isAr ? 'الـ 250 أداة' : 'All 250 Tools' ?></a>
       </div>
     </div>
   </header>
